@@ -5,27 +5,15 @@
 #include <sounddata.hpp>
 
 SoundEngine::SoundEngine(float a2)
-	: soundSystem() {
-	this->field_40 = 0;
-	this->field_A14 = 0.0;
-	this->field_A18 = 0.0;
-	this->field_A1C = 0.0;
-	this->field_A20 = 0.0;
-	this->field_A24 = 1.0 / a2;
-	this->minecraft = 0;
+	: soundSystem(), field_40(0),
+	listenerX(0), listenerY(0), listenerZ(0), listenerYaw(0),
+	field_A24(1.0f/a2), minecraft(0){
 }
-float SoundEngine::_getVolumeMult(float a2, float a3, float a4) {
-	float v5; // s13
-	float v6; // s15
-
-	v5 = sqrt((float)((float)((float)((float)(a3 - this->field_A18) * (float)(a3 - this->field_A18)) + (float)((float)(a2 - this->field_A14) * (float)(a2 - this->field_A14))) + (float)((float)(a4 - this->field_A1C) * (float)(a4 - this->field_A1C))));
-	v6 = 1.1 - (float)(v5 * this->field_A24);
-	if(v6 > 1.0) {
-		return 1.0;
-	}
-	if(v6 <= -1.0) {
-		return -1.0;
-	}
+float SoundEngine::_getVolumeMult(float x, float y, float z) {
+	float v5 = sqrt((x - this->listenerX)*(x - this->listenerX) + (y - this->listenerY)*(y - this->listenerY) + (z - this->listenerZ)*(z - this->listenerZ));
+	float v6 = 1.1f - (v5 * this->field_A24);
+	if(v6 > 1.0f) v6 = 1.0f;
+	if(v6 <= -1.0f) v6 = -1.0f;
 	return v6;
 }
 void SoundEngine::destroy(void) {
@@ -160,12 +148,9 @@ void SoundEngine::play(const std::string& a2, float a3, float a4, float a5, floa
 	}
 }
 void SoundEngine::playUI(const std::string& a2, float a3, float a4) {
-	float soundVolume; // s15
-	float v6;		   // s16
-
-	soundVolume = this->options->soundVolume;
-	v6 = a3 * soundVolume;
-	if((float)(a3 * soundVolume) > 0.0) {
+	float soundVolume = this->options->soundVolume;
+	float v6 = a3 * soundVolume;
+	if((a3 * soundVolume) > 0.0) {
 		if(v6 > 1.0) {
 			if(soundVolume == 0.0) {
 				return;
@@ -175,22 +160,21 @@ void SoundEngine::playUI(const std::string& a2, float a3, float a4) {
 		}
 		if(v6 > 0.0 && soundVolume != 0.0 && v6 > 0.0) {
 LABEL_6:
-			SoundDesc v8; // [sp+10h] [bp-38h] BYREF
+			SoundDesc v8;
 			if(this->sounds.get(a2, v8)) {
 				this->soundSystem.playAt(v8, 0, 0, 0, v6, a4);
 			}
 		}
 	}
 }
-void SoundEngine::update(struct Mob* a2, float a3) {
+void SoundEngine::update(struct Mob* listener, float a3) {
 	if(this->options->soundVolume != 0.0) {
-		if(a2) {
-			this->field_A14 = a2->prevX + (float)((float)(a2->posX - a2->prevX) * a3);
-			this->field_A18 = a2->prevY + (float)((float)(a2->posY - a2->prevY) * a3);
-			this->field_A1C = a2->prevZ + (float)((float)(a2->posZ - a2->prevZ) * a3);
-			float v3 = a2->prevYaw + (float)((float)(a2->yaw - a2->prevYaw) * a3);
-			this->field_A20 = v3;
-			this->soundSystem.setListenerAngle(v3);
+		if(listener) {
+			this->listenerX = listener->prevX + (listener->posX - listener->prevX) * a3;
+			this->listenerY = listener->prevY + (listener->posY - listener->prevY) * a3;
+			this->listenerZ = listener->prevZ + (listener->posZ - listener->prevZ) * a3;
+			this->listenerYaw = listener->prevYaw + ((listener->yaw - listener->prevYaw) * a3);
+			this->soundSystem.setListenerAngle(this->listenerYaw);
 		}
 	}
 }

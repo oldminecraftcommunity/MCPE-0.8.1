@@ -21,10 +21,10 @@ struct SoundEngine
 	struct Options* options;
 	int32_t field_40;
 	Random randomInstance;
-	float field_A14;
-	float field_A18;
-	float field_A1C;
-	float field_A20;
+	float listenerX;
+	float listenerY;
+	float listenerZ;
+	float listenerYaw;
 	float field_A24;
 	SoundRepository sounds;
 	struct Minecraft* minecraft;

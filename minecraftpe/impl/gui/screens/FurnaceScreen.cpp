@@ -21,7 +21,7 @@
 #include <I18n.hpp>
 #include <inventory/FurnaceMenu.hpp>
 
-FurnaceScreen::FurnaceScreen(Player* a2, FurnaceTileEntity* a3): field_84(4, ""), field_F4(0), field_124(1), field_154(2), field_184(5, "Furnace"), field_1BC(0, 0, 1, 1) {
+FurnaceScreen::FurnaceScreen(Player* a2, FurnaceTileEntity* a3): field_84(4, ""), field_F4(0), field_124(1), field_154(2), field_184(5, "Furnace"), field_1BC() {
 	this->field_50 = new FurnaceMenu(a3);
 	this->field_80 = 90.0;
 	this->field_1B8 = 0;
@@ -348,11 +348,11 @@ void FurnaceScreen::init() {
 	a2.xOff = 0;
 	a2.height = 18.0;
 	a2.width = 18.0;
-	a2.texYStart = 0;
-	a2.texXStart = 60;
+	a2.tex.minY = 0;
+	a2.tex.minX= 60;
 	a2.yOff = 1;
-	a2.texWidth = 18;
-	a2.texHeight = 18;
+	a2.tex.width = 18;
+	a2.tex.height = 18;
 	a2.initialized = 1;
 	this->field_84.setImageDef(a2, 1);
 	this->field_84.field_64 = 0;

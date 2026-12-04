@@ -141,11 +141,7 @@ MCOServerListItemElement::~MCOServerListItemElement() {
 
 MCOServerListItemElement::MCOServerListItemElement(Minecraft* mc, const MCOServerListItem& item, bool_t a4, std::function<void(MCOServerListItem&, bool_t)> func)
 	: GuiElement(1, 1, 0, 0, 24, 24)
-	, field_2C(0), field_30(item) {
-	this->field_78 = 0;
-	this->field_7C = 0;
-	this->field_80 = func;
-	this->field_90 = 0;
+	, field_2C(0), field_30(item), field_78(0), field_7C(0), field_80(func), field_90(0) {
 	this->height = 32;
 	Touch::TButton* v7 = new Touch::TButton(1, "", 0);
 	v7->init(mc, "gui/spritesheet.png", IntRectangle{8, 32, 8, 8}, {0, 32, 8, 8}, 2, 2, 120, 32);
@@ -153,15 +149,7 @@ MCOServerListItemElement::MCOServerListItemElement(Minecraft* mc, const MCOServe
 	if(a4) {
 		this->field_78 = new ImageWithBackground(2);
 		this->field_78->init(mc->texturesPtr, 32, 32, {112, 0, 8, 67}, {120, 0, 8, 67}, 2, 2, "gui/spritesheet.png");
-		ImageDef v21;
-		v21.texture = "gui/touchgui.png";
-		v21.initialized = 1;
-		v21.width = 22.0;
-		v21.texYStart = 0;
-		v21.height = 21.0;
-		v21.texXStart = 218;
-		v21.texWidth = 22;
-		v21.texHeight = 21;
+		ImageDef v21("gui/touchgui.png", IntRectangle(218, 0, 22, 21));
 		this->field_78->setImageDef(v21, 0);
 		this->field_78->width = 32;
 		this->field_78->height = 32;

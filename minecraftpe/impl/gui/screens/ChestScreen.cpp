@@ -22,7 +22,7 @@
 ChestScreen::ChestScreen(Player* a2, ChestTileEntity* a3)
 	: field_60(4, "")
 	, field_D0(5, "Inventory")
-	, field_104(6, a3->pair ? "Large Chest" : "Chest"), field_140(0, 0, 1, 1) {
+	, field_104(6, a3->pair ? "Large Chest" : "Chest"), field_140() {
 	this->field_50 = new ChestMenu(a3);
 	this->field_138 = 0;
 	this->field_13C = 0;
@@ -277,11 +277,11 @@ void ChestScreen::init() {
 	a2.xOff = 0;
 	a2.height = 18.0;
 	a2.width = 18.0;
-	a2.texYStart = 0;
-	a2.texXStart = 60;
+	a2.tex.minY = 0;
+	a2.tex.minX = 60;
 	a2.yOff = 1;
-	a2.texWidth = 18;
-	a2.texHeight = 18;
+	a2.tex.width = 18;
+	a2.tex.height = 18;
 	a2.initialized = 1;
 	this->field_60.setImageDef(a2, 1);
 	this->field_60.field_64 = 0;

@@ -36,10 +36,10 @@ void FurnaceTile::setLit(bool_t a1, Level* level, int32_t x, int32_t y, int32_t 
 	}
 }
 
-TextureUVCoordinateSet* FurnaceTile::getTexture(int32_t a2) {
-	if(a2 == 1) return &this->topBottomTexture;
-	if(a2 == 0) return &this->topBottomTexture;
-	if(a2 == 3) return &this->faceTexture;
+TextureUVCoordinateSet* FurnaceTile::getTexture(int32_t side) {
+	if(side == 1) return &this->topBottomTexture;
+	if(side == 0) return &this->topBottomTexture;
+	if(side == 3) return &this->faceTexture;
 	return &this->sideTexture;
 }
 TextureUVCoordinateSet* FurnaceTile::getTexture(LevelSource* level, int32_t x, int32_t y, int32_t z, int32_t a6) {

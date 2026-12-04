@@ -27,8 +27,8 @@ void DeathScreen::render(int32_t a2, int32_t a3, float a4) {
 void DeathScreen::init() {
 	this->respawnButton = new Touch::TButton(1, "Respawn!", 0);
 	this->quitButton = new Touch::TButton(2, "Main menu", 0);
-	this->respawnButton->init(this->minecraft);
-	this->quitButton->init(this->minecraft);
+	((Touch::TButton*)this->respawnButton)->init(this->minecraft);
+	((Touch::TButton*)this->quitButton)->init(this->minecraft);
 	this->buttons.push_back(this->respawnButton);
 	this->buttons.push_back(this->quitButton);
 	this->field_2C.push_back(this->respawnButton);

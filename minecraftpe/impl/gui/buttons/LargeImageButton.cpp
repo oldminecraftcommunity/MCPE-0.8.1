@@ -62,21 +62,21 @@ void LargeImageButton::render(struct Minecraft* mc, int32_t x, int32_t y){
 				if(v19){
 					TextureData* td = mc->texturesPtr->loadAndGetTextureData(this->image.texture);
 					if(td){
-						int32_t v24 = this->image.texXStart;
+						int32_t v24 = this->image.tex.minX;
 						int32_t v25;
-						if(active) v25 = this->image.texWidth;
+						if(active) v25 = this->image.tex.width;
 						else v25 = 0;
 
 						float width = td->image.width;
 						int32_t v27 = v24+v25;
-						int32_t v28 = this->image.texWidth;
+						int32_t v28 = this->image.tex.width;
 						float v29 = (float)v27/width;
 
 						if(active) v28 *= 2;
-						int32_t v30 = this->image.texYStart;
+						int32_t v30 = this->image.tex.minY;
 						float v31 = (float)(v24+v28) / width;
 						float height = td->image.height;
-						float v33 = (float)(v30 + this->image.texHeight)/height;
+						float v33 = (float)(v30 + this->image.tex.height)/height;
 						float v34 = v17-v22;
 
 						Tesselator::instance.vertexUV(v16-v21, v17-v22, this->zLayer, v29, (float)v30/height);

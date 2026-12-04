@@ -11,7 +11,7 @@ struct AvailableGamesList: ScrolledSelectionList
 	int32_t selectedItem;
 	std::vector<PingedCompatibleServer> servers;
 	AvailableGamesList(Minecraft* mc, int32_t w, int32_t h) :
-			ScrolledSelectionList(mc, w, h, 24, w - 30, 28) {
+			ScrolledSelectionList(mc, w, h, 24, h - 30, 28) {
 	}
 
 	virtual ~AvailableGamesList() {

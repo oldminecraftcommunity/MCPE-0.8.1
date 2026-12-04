@@ -1,13 +1,10 @@
 #pragma once
 #include <gui/Screen.hpp>
-namespace Touch {
-	struct TButton;
-}
 struct Button;
 struct ProgressScreen: Screen
 {
 	int32_t tickCounter;
-	Touch::TButton* cancelButton;
+	Button* cancelButton;
 
 	ProgressScreen();
 	void exitScreen();

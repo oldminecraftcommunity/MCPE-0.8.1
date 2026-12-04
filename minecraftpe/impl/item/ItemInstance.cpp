@@ -219,14 +219,8 @@ bool_t ItemInstance::isStackedByData() const {
 	return this->itemClass->isStackedByData();
 }
 void ItemInstance::load(CompoundTag* a2) {
-	int16_t id = a2->getShort("id");
-	this->_setItem(id);
-	if(a2->contains("Count", 1)) {
-		this->count = (uint8_t) ((ByteTag*)a2->get("Count"))->value;
-	} else {
-		this->count = 0;
-	}
-
+	this->_setItem(a2->getShort("id"));
+	this->count = a2->getByte("Count");
 	this->metadata = a2->getShort("Damage");
 }
 bool_t ItemInstance::matches(const ItemInstance* a2) const {
@@ -277,10 +271,11 @@ bool_t ItemInstance::sameItemAndAux(ItemInstance* a2) const{
 	}
 	return 0;
 }
-void ItemInstance::save(CompoundTag* a2) {
+CompoundTag* ItemInstance::save(CompoundTag* a2) {
 	a2->putShort("id", this->getId());
-	a2->putByte("Count", this->count);
+	a2->putByte("Count", this->count & 0xff);
 	a2->putShort("Damage", this->metadata);
+	return a2;
 }
 void ItemInstance::setAuxValue(int32_t a2) {
 	this->metadata = a2;

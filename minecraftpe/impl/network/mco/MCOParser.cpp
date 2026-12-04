@@ -25,7 +25,8 @@ LoginInformation MCOParser::parseMCOAccountValidSessionReturnValue(const std::st
 	v11.parse(a3, v7, 1);
 	ret.accessToken = v7.get("accessToken", Json::Value("")).asString();
 	ret.clientId = v7.get("clientToken", Json::Value("")).asString();
-	ret.profileId = v7.get("selectedProfile", Json::Value(7)).asString();
+	Json::Value selected = v7.get("selectedProfile", Json::Value(Json::ValueType::objectValue));
+	ret.profileId = selected.get("id", Json::Value("")).asString();
 	ret.profileName = v7.get("name", Json::Value("")).asString();
 	return ret;
 }

@@ -292,60 +292,45 @@ void ItemInHandRenderer::renderFire(float a2) {
 	glColor4f(1.0, 1.0, 1.0, 1.0);
 }
 void ItemInHandRenderer::renderItem(struct Mob* a2, ItemInstance* a3) {
-	Tile* tileClass;	  // r4
-	RenderCall* v7;		  // r4
-	int graphics;		  // r7
-	Minecraft* minecraft; // r3
-	GLenum v12;			  // r0
-	unsigned int frameId; // r0
-
-	tileClass = a3->tileClass;
-	if(tileClass && tileClass->getRenderShape() == 22) {
-		EntityTileRenderer::instance->render(tileClass, a3->getAuxValue(), 1.0);
+	if(a3->tileClass && a3->tileClass->getRenderShape() == 22) {
+		EntityTileRenderer::instance->render(a3->tileClass, a3->getAuxValue(), 1.0);
 	} else {
-		frameId = this->_getFrameID(a2, a3);
+		unsigned int frameId = this->_getFrameID(a2, a3);
 		auto&& p = this->field_90.find(frameId);
-		if(p == this->field_90.end()) {
-			this->rebuildItem(a2, *a3); //TODO check
-			p = this->field_90.find(frameId);
+		RenderCall* v7;
+		if(p == this->field_90.end() || !(v7 = p->second.get())) {
+			v7 = this->rebuildItem(a2, *a3); //TODO check
 		}
-		v7 = p->second.get();
+
 		glPushMatrix();
 		if(v7->field_30) {
-			glScalef(1.5, 1.5, 1.5);
-			glRotatef(50.0, 0.0, 1.0, 0.0);
-			glRotatef(335.0, 0.0, 0.0, 1.0);
-			glTranslatef(0.075, -0.245, -0.1);
-			glScalef(0.0625, 0.0625, 0.0625);
-			glRotatef(90.0, 0.0, 0.0, 1.0);
-			glRotatef(90.0, 1.0, 0.0, 0.0);
-			glRotatef(-180.0, 1.0, 0.0, 0.0);
-			glRotatef(-90.0, 0.0, 1.0, 0.0);
-			glTranslatef(0.0, 0.0, -16.0);
+			glScalef(1.5f, 1.5f, 1.5f);
+			glRotatef(50, 0, 1, 0);
+			glRotatef(335, 0, 0, 1);
+			glTranslatef(0.07499999f, -0.245f, -0.1f);
+			glScalef(0.0625f, 0.0625f, 0.0625f);
+			glRotatef(90, 0, 0, 1);
+			glRotatef(90, 1, 0, 0);
+			glRotatef(-180, 1, 0, 0);
+			glRotatef(-90, 0, 1, 0);
+			glTranslatef(0, 0, -16);
 		}
 		this->minecraft->texturesPtr->loadAndBindTexture(v7->field_2C);
 
 		{
 			EnableState v8(v7->field_31 ? GL_ALPHA_TEST : 0);
 			DisableState v18(v7->field_31 ? GL_CULL_FACE : 0);
-			graphics = v7->field_31;
-			if(v7->field_31) {
-				minecraft = this->minecraft;
-				graphics = minecraft->options.graphics;
-				if(minecraft->options.graphics) {
-					glLightModelf(0xB52u, 1.0);
-					graphics = 1;
-				}
+			bool graphics = 0;
+			if(v7->field_31 && this->minecraft->options.graphics) {
+				glLightModelf(GL_LIGHT_MODEL_TWO_SIDE, 1.0f);
+				graphics = 1;
 			}
-			if(v7->field_32 && this->minecraft->options.graphics) {
-				v12 = 2896;
-			} else {
-				v12 = 0;
+			{
+				DisableState v19(v7->field_32 && this->minecraft->options.graphics ? GL_LIGHTING : 0);
+				v7->field_4.render();
 			}
-			DisableState v19(v12);
-			v7->field_4.render();
 			if(graphics) {
-				glLightModelf(0xB52u, 0.0);
+				glLightModelf(GL_LIGHT_MODEL_TWO_SIDE, 0.0f);
 			}
 		}
 
@@ -355,16 +340,7 @@ void ItemInHandRenderer::renderItem(struct Mob* a2, ItemInstance* a3) {
 void ItemInHandRenderer::renderScreenEffect(float a2) {
 	Minecraft* minecraft; // r2
 	Player* player;		  // r3
-	float v7;			  // s15
-	int32_t v9;			  // r6
-	bool_t v10;			  // fnf
-	float v11;			  // s15
-	int32_t v12;		  // r5
-	bool_t v13;			  // fnf
-	float v14;			  // s15
-	int32_t v15;		  // r3
 	Tile* v16;			  // r0
-	int32_t v18;		  // [sp+4h] [bp-2Ch]
 
 	if(this->minecraft->player->isOnFire()) {
 		this->minecraft->texturesPtr->loadAndBindTexture("terrain-atlas.tga");
@@ -373,53 +349,34 @@ void ItemInHandRenderer::renderScreenEffect(float a2) {
 	if(this->minecraft->player->isInWall()) {
 		minecraft = this->minecraft;
 		player = minecraft->player;
-		v7 = player->posX;
-		v9 = (int32_t)v7;
-		v10 = v7 < (float)(int32_t)v7;
-		v11 = player->posY;
-		v12 = (int32_t)v11;
-		if(v10) {
-			--v9;
-		}
-		v13 = v11 < (float)(int32_t)v11;
-		v14 = player->posZ;
-		v15 = (int32_t)v14;
-		if(v13) {
-			--v12;
-		}
-		if(v14 < (float)(int32_t)v14) {
-			--v15;
-		}
-		v18 = v15;
+		int x = Mth::floor(player->posX);
+		int y = Mth::floor(player->posY);
+		int z = Mth::floor(player->posZ);
 		minecraft->texturesPtr->loadAndBindTexture("terrain-atlas.tga");
-		v16 = Tile::tiles[this->minecraft->level->getTile(v9, v12, v18)];
+		v16 = Tile::tiles[this->minecraft->level->getTile(x, y, z)];
 		if(v16) {
 			this->renderTex(a2, *v16->getTexture(2));
 		}
 	}
 }
 void ItemInHandRenderer::renderTex(float a2, const TextureUVCoordinateSet& a3) {
-	struct xy
-	{
-		float x, y, z;
-	};
 	DisableState v12(GL_BLEND);
 	glDepthFunc(GL_ALWAYS);
-	glColor4f(0.3, 0.3, 0.3, 0.5);
+	glColor4f(0.3f, 0.3f, 0.3f, 0.5f);
 	float minX = a3.minX;
 	float minY = a3.minY;
-	float maxX = a3.maxX + 0.0;
-	float maxY = a3.maxY + 0.0;
-
+	float maxX = a3.maxX + 0.0f;
+	float maxY = a3.maxY + 0.0f;
+	static Vec3 texcoords[] = {Vec3{-1, -1, 0}, Vec3{0, -1, 0}, Vec3{0, 0, 0}, Vec3{-1, 0, 0}};
 	Tesselator::instance.begin(16);
-	for(auto&& p: {xy{-1.0f, -1.0f, 0.0f}, xy{0.0f, -1.0f, 0.0f}, xy{0.0f, 0.0f, 0.0f}, xy{-1.0f, 0.0f, 0.0f}}) {
-		Tesselator::instance.vertexUV(p.x + 0.0, p.y + 0.0, -0.5, maxX, maxY);
-		Tesselator::instance.vertexUV(p.x + 1.0, p.y + 0.0, -0.5, minX, maxY);
-		Tesselator::instance.vertexUV(p.x + 1.0, p.y + 1.0, -0.5, minX, minY);
-		Tesselator::instance.vertexUV(p.x + 0.0, p.y + 1.0, -0.5, maxX, minY);
+	for(auto&& p: texcoords) {
+		Tesselator::instance.vertexUV(p.x + 0, p.y + 0, -0.5f, maxX, maxY);
+		Tesselator::instance.vertexUV(p.x + 1, p.y + 0, -0.5f, minX, maxY);
+		Tesselator::instance.vertexUV(p.x + 1, p.y + 1, -0.5f, minX, minY);
+		Tesselator::instance.vertexUV(p.x + 0, p.y + 1, -0.5f, maxX, minY);
 	}
 	Tesselator::instance.draw(1);
-	glColor4f(1.0, 1.0, 1.0, 1.0);
+	glColor4f(1, 1, 1, 1);
 	glDepthFunc(GL_LEQUAL);
 }
 void ItemInHandRenderer::renderWater(float a2) {
@@ -450,25 +407,19 @@ void ItemInHandRenderer::renderWater(float a2) {
 	glPopMatrix();
 }
 void ItemInHandRenderer::tick() {
-	ItemInstance* sel; // r0
-	float v11;		   // s14
-	float v12;		   // s15
-
 	this->prevField_1C = this->field_1C;
-	sel = this->minecraft->player->inventory->getSelected();
+	ItemInstance* sel = this->minecraft->player->inventory->getSelected();
 	if(sel && sel->count > 0) {
 		this->field_4 = *sel;
 	} else {
 		this->field_4 = ItemInstance();
 	}
-	v11 = this->field_1C;
-	v12 = 1.0 - v11;
-	if((float)(1.0 - v11) < -0.4) {
-		v12 = -0.4;
-	} else if(v12 > 0.4) {
-		v12 = 0.4;
-	}
-	this->field_1C = v11 + v12;
+
+	float v12 = 1.0 - this->field_1C;
+	if(v12 < -0.4f) v12 = -0.4f;
+	if(v12 > 0.4f) v12 = 0.4f;
+
+	this->field_1C += v12;
 }
 
 ItemInHandRenderer::~ItemInHandRenderer() {

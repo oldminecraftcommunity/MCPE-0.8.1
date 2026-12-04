@@ -28,7 +28,7 @@
 int32_t _t_keepPic = -1;
 GameRenderer::GameRenderer(struct Minecraft* a2)
 	: field_74(0, 0, 0, 0)
-	, field_84(0, 0, 0, 0), scissorRect(0, 0, 1, 1) {
+	, field_84(0, 0, 0, 0), scissorRect() {
 	this->minecraft = a2;
 	this->field_C = 0;
 	this->viewVector.x = 1;
@@ -860,9 +860,9 @@ void GameRenderer::setupFog(int32_t a2) {
 	glColor4f(1.0, 1.0, 1.0, 1.0);
 	if(viewEntityMaybe->isUnderLiquid(Material::water)) {
 #ifdef USEGLES
-		glFogx(GL_FOG_MODE, 2048);
+		glFogx(GL_FOG_MODE, GL_EXP);
 #else
-		glFogi(GL_FOG_MODE, 2048);
+		glFogi(GL_FOG_MODE, GL_EXP);
 #endif
 		v6 = 0.1;
 LABEL_8:
@@ -872,9 +872,9 @@ LABEL_8:
 	}
 	if(viewEntityMaybe->isUnderLiquid(Material::lava)) {
 #ifdef USEGLES
-		glFogx(GL_FOG_MODE, 2048);
+		glFogx(GL_FOG_MODE, GL_EXP);
 #else
-		glFogi(GL_FOG_MODE, 2048);
+		glFogi(GL_FOG_MODE, GL_EXP);
 #endif
 		v6 = 2.0;
 		goto LABEL_8;

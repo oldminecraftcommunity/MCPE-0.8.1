@@ -94,7 +94,7 @@ void ProgressScreen::render(int32_t a2, int32_t a3, float a4) {
 }
 void ProgressScreen::init() {
 	this->cancelButton = new Touch::TButton(0, "Cancel", 0);
-	this->cancelButton->init(this->minecraft);
+	((Touch::TButton*)this->cancelButton)->init(this->minecraft);
 	this->buttons.push_back(this->cancelButton);
 }
 void ProgressScreen::setupPositions() {

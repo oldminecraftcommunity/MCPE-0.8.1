@@ -16,7 +16,6 @@ struct ClientSideNetworkHandler: NetEventCallback
 	RakNet::RakPeer* rakPeer;
 	int8_t field_14, field_15, field_16, field_17;
 	RakNet::RakNetGUID field_18;
-	int8_t field_24, field_25, field_26, field_27;
 	std::vector<SBufferedBlockUpdate> field_28;
 	int32_t loadedChunks;
 	int32_t timeToSet;

@@ -144,14 +144,13 @@ void Screen::mouseReleased(int32_t a2, int32_t a3, int32_t a4) {
 void Screen::renderDirtBackground(int32_t a2){
 	this->minecraft->texturesPtr->loadAndBindTexture("gui/background.png");
 	glColor4f(1, 1, 1, 1);
-	float v5 = a2;
+	float tex = a2;
 	Tesselator::instance.begin(4);
 	Tesselator::instance.color(0x404040);
-	Tesselator::instance.vertexUV(0, this->height, 0, 0, v5 + (float)this->height*0.03125);
-	Tesselator::instance.vertexUV(this->width, this->height, 0, (float)this->width*0.03125, v5 + (float)this->height*0.03125);
-	float v6 = v5+0;
-	Tesselator::instance.vertexUV(this->width, 0, 0, (float)this->width*0.03125, v6);
-	Tesselator::instance.vertexUV(0, 0, 0, 0, v6);
+	Tesselator::instance.vertexUV(0, this->height, 0, 0, tex + this->height*0.03125f);
+	Tesselator::instance.vertexUV(this->width, this->height, 0, this->width*0.03125f, tex + this->height*0.03125f);
+	Tesselator::instance.vertexUV(this->width, 0, 0, this->width*0.03125f, tex+0);
+	Tesselator::instance.vertexUV(0, 0, 0, 0, tex+0);
 	Tesselator::instance.draw(1);
 }
 void Screen::mouseEvent(void) {
@@ -226,18 +225,18 @@ void Screen::renderMenuBackground(float a2){
 		this->minecraft->texturesPtr->loadTexture(img, 1, 1);
 	}
 	{
-		DisableState be2(0xBE2);
-		DisableState b44(0xB44);
-		DisableState b71(0xB71);
-		glMatrixMode(0x1701);
+		DisableState be2(GL_BLEND);
+		DisableState b44(GL_CULL_FACE);
+		DisableState b71(GL_DEPTH_TEST);
+		glMatrixMode(GL_PROJECTION);
 		glPushMatrix();
 		glLoadIdentity();
-		gluPerspective(120.0, 1.0, 0.05, 10.0);
-		glMatrixMode(0x1700u);
+		gluPerspective(120, 1, 0.05f, 10);
+		glMatrixMode(GL_MODELVIEW);
 		glPushMatrix();
 		glLoadIdentity();
-		glColor4f(1.0, 1.0, 1.0, 1.0);
-		glRotatef(180.0, 1.0, 0.0, 0.0);
+		glColor4f(1, 1, 1, 1);
+		glRotatef(180, 1, 0, 0);
 		glRotatef(Mth::sin((float)(a2+dword_D6E05C20) / 400)*25 + 20, 1, 0, 0);
 		glRotatef(-(float)((float)(a2+dword_D6E05C20) * 0.1), 0.0, 1.0, 0.0);
 		for(int v8 = 0; v8 != 6; ++v8){
@@ -258,9 +257,9 @@ void Screen::renderMenuBackground(float a2){
 			Tesselator::instance.draw(1);
 			glPopMatrix();
 		}
-		glMatrixMode(0x1701u);
+		glMatrixMode(GL_PROJECTION);
 		glPopMatrix();
-		glMatrixMode(0x1700u);
+		glMatrixMode(GL_MODELVIEW);
 		glPopMatrix();
 	} //disablestate constructors are called here
 

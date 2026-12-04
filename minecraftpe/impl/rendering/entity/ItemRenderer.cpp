@@ -387,7 +387,7 @@ void ItemRenderer::render(Entity* e_, float x, float y, float z, float a6, float
 	p_itemInstance = &e->itemInstance;
 	e->setupLighting(this->isFancy(), a7);
 	glPushMatrix();
-	v13 = (float)e->field_130 + a7;
+	v13 = (float)e->despawnCounter + a7;
 	hoverStart = e->hoverStart;
 	count = e->itemInstance.count;
 	if(count > 20) {

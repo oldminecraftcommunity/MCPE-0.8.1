@@ -298,19 +298,10 @@ TextureAtlasTextureItem* Item::getTextureItem(const std::string& a1) {
 	return Item::_itemTextureAtlas->getTextureItem(a1);
 }
 
-Item::Item(int32_t id) {
-	this->maxStackSize = 64;
-	this->itemTexture = "items-opaque.png";
-	this->field_C = 1;
-	this->field_10 = 1;
-	this->maxItemdamage = 0;
-	this->handEquipped_ = 0;
-	this->stackedByData = 0;
-	this->field_40 = 0;
-	this->iconUV.minX = this->iconUV.minY = this->iconUV.maxX = this->iconUV.maxY = 0;
-	this->itemID = id + 256;
-	this->field_38 = -1;
-	this->descriptionID = "";
+Item::Item(int32_t id) :
+	maxStackSize(64), itemTexture("items-opaque.png"), field_C(1),
+	field_10(1), maxItemdamage(0), handEquipped_(0),
+	stackedByData(0), field_40(0), iconUV(), itemID(id+256), field_38(-1){
 	if(Item::items[id + 256]) {
 		printf("Item conflict id @ %d! Id already used\n", id + 256);
 	}

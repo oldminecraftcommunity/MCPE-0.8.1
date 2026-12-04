@@ -73,13 +73,38 @@ void Dimension::init() {
 }
 
 Color4 Dimension::getFogColor(float a3, float a4) {
-	float v = Mth::cos((a3 * Mth::PI) * 2);
-	float v5 = 0.5f + v*2;
+	float v5 = Mth::cos((a3 * Mth::PI) * 2)*2 + 0.5f;
 	if(v5 > 1.0f) v5 = 1.0f;
 	if(v5 <= 0.0f) v5 = 0.0f;
 
 	float v6 = (v5 * 0.94f) + 0.06f;
-	return Color4(v6 * 0.50196f, v6 * 0.8549f, v6, 1);
+	//ida is so evil </3
+	//it shows 0.50196 and 0.8549 in disassembled output
+	//and correct values in decompiled output
+	//> disassembler for 1k$ that doesnt show correct float values in disassembled output
+	//*oh wait ida 9.5 logo has f5 now so it is a decompiler now <3*
+	//*then why doesnt decompiler always show float suffixes*
+	//*took 20 years to implement this simple feature </3*
+	//*and it sometimes doesnt work*
+	//well mcp(not minecraft(mod) coder pack) must be def more important than a small setting to disable float value truncation
+	//and also very useful features such as ida teams and malware analysis and c++ constants in decompiler~
+	//and also something related to rust and golang and swift~
+	//and yet names that are exported and in read-only section are converted into constants in the decompiled output
+	//unless u mark the section non read-only(which breaks strings) or mark variable as volatile
+	//but in that case it will create a local variable for the constant which makes output uglier
+	//
+	//well i guess its better than ghidra which may evaluate math expression in pseudocode
+	//and convert blx __aeabi_idiv into __aeabi_idiv(a, b) instead of figuring out that it is a / b
+	//(also both of them fail to decompile a function related to world generation <3)
+
+	//*well maybe if i were to give ida 100k$/year they would share their top secret
+	//ida pro ultimate speical edition for fbi nsa cia ai+ 10.0 <3
+	//okie im tired i wanna play hypixel miniwalls now
+	//the function probably matches(IF gcc inlines Mth::cos here(too lazy to add forceinline thingy to check </3))
+	//so hopefully i wont see this comment again~ *oh wait Dimension::getSunriseColor and Dimension::updateLightRamp </3*
+	//whatever
+	//brb in 2038
+	return Color4(v6 * 0.5019608f, v6 * 0.85490197f, v6, 1);
 }
 
 
@@ -107,10 +132,7 @@ int32_t Dimension::getMoonPhase(long a2) {
 	return a2 / 19200 % 8;
 }
 Dimension* Dimension::getNew(int32_t id) {
-	if(id == 10) {
-		return new NormalDayCycleDimension();
-	} else if(id == 0) {
-		return new Dimension();
-	}
+	if(id == 0) return new Dimension();
+	if(id == 10) return new NormalDayCycleDimension();
 	return 0;
 }

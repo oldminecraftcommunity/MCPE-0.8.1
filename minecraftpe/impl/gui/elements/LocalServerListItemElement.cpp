@@ -32,15 +32,7 @@ LocalServerListItemElement::LocalServerListItemElement(Minecraft* a2, ExternalSe
 	if(editing) {
 		this->deleteElementButton = new ImageWithBackground(-1);
 		this->deleteElementButton->init(a2->texturesPtr, 32, 32, {112, 0, 8, 67}, {120, 0, 8, 67}, 2, 2, "gui/spritesheet.png");
-		ImageDef v16;
-		v16.texture = "gui/gui.png";
-		v16.initialized = 1;
-		v16.width = 11.0;
-		v16.height = 11.0;
-		v16.texXStart = 182;
-		v16.texYStart = 10;
-		v16.texWidth = 11;
-		v16.texHeight = 11;
+		ImageDef v16("gui/gui.png", IntRectangle(182, 10, 11, 11));
 		this->deleteElementButton->setImageDef(v16, 0);
 		this->deleteElementButton->width = 32;
 		this->deleteElementButton->height = 32;
@@ -58,15 +50,7 @@ LocalServerListItemElement::LocalServerListItemElement(Minecraft* a2, const Leve
 	if(a4) {
 		this->deleteElementButton = new ImageWithBackground(-1);
 		this->deleteElementButton->init(a2->texturesPtr, 32, 32, IntRectangle(112, 0, 8, 67), IntRectangle(120, 0, 8, 67), 2, 2, "gui/spritesheet.png");
-		ImageDef v15;
-		v15.texture = "gui/gui.png";
-		v15.initialized = 1;
-		v15.width = 11.0;
-		v15.height = 11.0;
-		v15.texXStart = 182;
-		v15.texYStart = 10;
-		v15.texWidth = 11;
-		v15.texHeight = 11;
+		ImageDef v15("gui/gui.png", IntRectangle(182, 10, 11, 11));
 		this->deleteElementButton->setImageDef(v15, 0);
 		this->deleteElementButton->width = 32;
 		this->deleteElementButton->height = 32;

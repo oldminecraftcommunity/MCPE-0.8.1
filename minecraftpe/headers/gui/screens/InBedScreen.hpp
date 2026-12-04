@@ -1,13 +1,9 @@
 #pragma once
 #include <gui/Screen.hpp>
 
-namespace Touch {
-	struct TButton;
-}
-
 struct InBedScreen: Screen
 {
-	Touch::TButton* leaveBedButton;
+	Button* leaveBedButton;
 
 	InBedScreen();
 

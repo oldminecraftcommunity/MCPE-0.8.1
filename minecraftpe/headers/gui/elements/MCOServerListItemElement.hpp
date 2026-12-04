@@ -16,12 +16,10 @@ struct MCOServerListItemElement: GuiElement
 	float field_28;
 	Button* field_2C;
 	MCOServerListItem field_30;
-	int32_t field_74;
 	ImageWithBackground* field_78;
 	Touch::TButton* field_7C;
 	std::function<void (MCOServerListItem&, bool_t)> field_80;
-	int8_t field_90, field_91, field_92, field_93;
-	int32_t field_94;
+	bool field_90;
 
 	MCOServerListItemElement(Minecraft*, const MCOServerListItem&, bool_t, std::function<void (MCOServerListItem&, bool_t)>);
 

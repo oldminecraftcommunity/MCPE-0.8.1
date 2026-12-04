@@ -14,7 +14,7 @@ Touch::IngameBlockSelectionScreen::IngameBlockSelectionScreen()
 	, backButton(3, "Back", 0)
 	, craftButton(1, "Craft", 0)
 	, armorButton(4, "Armor", 0)
-	, menuButton(2, "Menu", 0), field_58(0), field_5C(0), field_60(0), field_178(0, 0, 1, 1) {
+	, menuButton(2, "Menu", 0), field_58(0), field_5C(0), field_60(0), field_178() {
 };
 int32_t Touch::IngameBlockSelectionScreen::getSlotPosX(int32_t a2) {
 	return -10 * this->field_190 + this->width / 2 + 20 * a2 + 2;

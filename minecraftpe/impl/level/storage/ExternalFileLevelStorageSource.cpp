@@ -180,9 +180,10 @@ void ExternalFileLevelStorageSource::renameLevel(const std::string& oldName, con
 {
 	std::string fullPath = this->getFullPath(oldName);
 	if(!FUNC_ACCESS(fullPath.c_str(), 0)) {
-		std::string v22 = Util::stringTrim(newName);
+		std::string trimmed = Util::stringTrim(newName);
+		std::string v22 = trimmed;
 		for(int v6 = 0; v6 != 15; ++v6) {
-			//TODO
+			v22 = *Util::stringReplace(v22, std::string(1, "\x2f\x0a\x0d\x09\x00\x0c\x60\x3f\x2a\x5c\x3c\x3e\x7c\x22\x3a"[v6]), "", -1);
 		}
 		std::vector<LevelSummary> levels;
 		this->getLevelList(levels);
@@ -191,6 +192,8 @@ void ExternalFileLevelStorageSource::renameLevel(const std::string& oldName, con
 		for(int v9 = 0; v9 < levels.size(); ++v9) {
 			levelslookup.insert(levels[v9].levelName);
 		}
+		std::string v30 = v22;
+
 
 		//TODO
 	}

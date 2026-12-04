@@ -9,7 +9,7 @@ CraftButton::CraftButton(int32_t a2)
 	this->field_78 = 0;
 }
 IntRectangle CraftButton::getItemPos(int32_t) {
-	return {0, 0, 1, 1};
+	return IntRectangle();
 }
 void CraftButton::init(Textures* a2) {
 	NinePatchFactory a1(a2, "gui/spritesheet.png");

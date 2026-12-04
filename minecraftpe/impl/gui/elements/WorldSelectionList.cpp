@@ -17,7 +17,7 @@ void WorldSelectionList::commit() {
 		LevelSummary* v3 = &this->field_74[i];
 		std::stringstream v13;
 		v13 << v3->levelName << "/preview.png";
-		this->field_8C.push_back("gui/default_world.png");
+		this->bgTextures.push_back("gui/default_world.png");
 		std::vector<std::string> v12;
 		v12.push_back(v3->levelName);
 		v12.push_back(this->minecraft->platform()->getDateString(v3->lastPlayed));
@@ -28,12 +28,9 @@ void WorldSelectionList::commit() {
 	}
 }
 void WorldSelectionList::stepLeft() {
-	float v1; // s14
-	float v2; // s15
-
 	if(this->field_6C > 0) {
-		v1 = (float)this->field_10;
-		v2 = this->field_2C;
+		float v1 = this->field_10;
+		float v2 = this->field_2C;
 		this->field_64 = v2;
 		this->field_5C = 0.0;
 		this->field_60 = 8.0;
@@ -176,53 +173,29 @@ float WorldSelectionList::getPos(float a2) {
 }
 
 void WorldSelectionList::renderItem(int32_t a2, int32_t a3, int32_t a4, int32_t a5, Tesselator& a6) {
-	int32_t v9;	 // r8
-	int32_t v10; // r3
-	float v11;	 // s15
-	int32_t v12; // r7
-	int32_t v13; // r9
-	float v14;	 // s17
-	int32_t v15; // s18
-	int32_t v16; // r8
-	float v17;	 // s18
-	Font* font;	 // [sp+Ch] [bp-54h]
-	Font* v19;	 // [sp+Ch] [bp-54h]
-	Font* v20;	 // [sp+Ch] [bp-54h]
-	Font* v21;	 // [sp+Ch] [bp-54h]
-
-	v9 = a3 + this->field_10 / 2;
-	v10 = this->field_14 / 2 - v9;
+	int v9 = a3 + this->field_10 / 2;
+	int v10 = this->field_14 / 2 - v9;
 	if(v10 < 0) {
 		v10 = v9 - this->field_14 / 2;
 	}
-	v11 = 1.1 - (float)((float)v10 * 0.0055);
-	if(v11 <= 0.2) {
-		v11 = 0.2;
-	} else if(v11 > 1.0) {
-		v11 = 1.0;
-	}
-	v12 = a3 + 5;
-	v13 = 65793 * (int32_t)(float)(v11 * 140.0);
+	float v11 = 1.1f - (v10 * 0.0055f);
+	if(v11 <= 0.2f) v11 = 0.2f;
+	if(v11 > 1) v11 = 1;
+
 	std::vector<std::string> v23(this->field_80[a2]);
-	font = this->minecraft->font;
-	this->drawString(font, v23[0], v12, a4 + 42, 65793 * (int32_t)(float)(v11 * 255.0));
-	v19 = this->minecraft->font;
-	this->drawString(v19, v23[1], v12, a4 + 52, v13);
-	v20 = this->minecraft->font;
-	this->drawString(v20, v23[2], v12, a4 + 62, v13);
-	v21 = this->minecraft->font;
-	this->drawString(v21, v23[3], v12, a4 + 72, v13);
-	this->minecraft->texturesPtr->loadAndBindTexture(this->field_8C[a2]);
+
+	this->drawString(this->minecraft->font, v23[0], a3 + 5, a4 + 42, 0x10101 * (int)(v11 * 255));
+	this->drawString(this->minecraft->font, v23[1], a3 + 5, a4 + 52, 0x10101 * (int)(v11 * 140));
+	this->drawString(this->minecraft->font, v23[2], a3 + 5, a4 + 62, 0x10101 * (int)(v11 * 140));
+	this->drawString(this->minecraft->font, v23[3], a3 + 5, a4 + 72, 0x10101 * (int)(v11 * 140));
+	this->minecraft->texturesPtr->loadAndBindTexture(this->bgTextures[a2]);
 	a6.color(0.3f, 1.0f, 0.2f);
-	v14 = (float)a4 - 8.0;
+	float yStart = a4 - 8;
 	a6.begin(4);
-	a6.color(65793 * (int32_t)(float)(v11 * 255.0));
-	v15 = v9 - 32;
-	v16 = v9 + 32;
-	v17 = (float)v15;
-	a6.vertexUV(v17, v14, this->zLayer, 0.0, 0.0);
-	a6.vertexUV(v17, v14 + 48.0, this->zLayer, 0.0, 1.0);
-	a6.vertexUV((float)v16, v14 + 48.0, this->zLayer, 1.0, 1.0);
-	a6.vertexUV((float)v16, v14, this->zLayer, 1.0, 0.0);
+	a6.color(0x10101 * (int32_t)(float)(v11 * 255.0));
+	a6.vertexUV(v9 - 32, yStart, this->zLayer, 0, 0);
+	a6.vertexUV(v9 - 32, yStart + 48, this->zLayer, 0, 1);
+	a6.vertexUV(v9 + 32, yStart + 48, this->zLayer, 1, 1);
+	a6.vertexUV(v9 + 32, yStart, this->zLayer, 1, 0);
 	a6.draw(1);
 }

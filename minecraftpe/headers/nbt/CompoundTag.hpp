@@ -27,10 +27,8 @@ struct CompoundTag : public Tag{
 		return this->value.find(name) != this->value.end();
 	}
 	bool_t contains(const std::string& name, int32_t id) const {
-		Tag* t = this->get(name);
-		if(!t) return 0;
-		if(t->getId() != id) return 0;
-		return 1;
+		Tag* t = this->get(name); //why is this compiled into cbz and not into cmp ??, #0 beq.n sometimes </3
+		return t && t->getId() == id;
 	}
 	virtual Tag* copy(void) const {
 		CompoundTag* cp = new CompoundTag(this->getName());
@@ -167,6 +165,8 @@ struct CompoundTag : public Tag{
 		StringTag* tag = (StringTag*) (this->get(name));
 		return tag->value;
 	}
+
+
 	void put(const std::string& name, Tag* tag){
 		//i wonder is there some easier way to do it
 		this->value.insert(std::move<std::pair<std::string, Tag*>>({name, tag->setName(name)}));
@@ -184,12 +184,17 @@ struct CompoundTag : public Tag{
 		this->value.insert(std::move<std::pair<std::string, IntTag*>>({name, new IntTag(name, n)}));
 	}
 	void putLong(const std::string& name, long n) {
-		this->value.insert(std::move < std::pair<std::string, LongTag*> > ( {name, new LongTag(name, n)}));
+		this->value.insert(std::move<std::pair<std::string, LongTag*>>({name, new LongTag(name, n)}));
 	}
 	void putShort(const std::string& name, int16_t n){
 		this->value.insert(std::move<std::pair<std::string, ShortTag*>>({name, new ShortTag(name, n)}));
 	}
 	void putString(const std::string& name, const std::string& s){
 		this->value.insert(std::move<std::pair<std::string, StringTag*>>({name, new StringTag(name, s)}));
+	}
+
+	//name taken from non-obfuscated b1.2_02
+	void putCompound(const std::string& name, CompoundTag* tag) {
+		this->value.insert(std::move<std::pair<std::string, Tag*>>({name, tag->setName(name)}));
 	}
 };

@@ -104,7 +104,7 @@ void NetherReactorTileEntity::spawnItem() {
 	}
 	v4 = new ItemEntity(this->level, x, v5.y, z, this->getSpawnItem());
 	v4->delayBeforePickup = 10;
-	v4->field_130 = v4->getLifeTime() - 600;
+	v4->despawnCounter = v4->getLifeTime() - 600;
 	this->level->addEntity(v4);
 }
 void NetherReactorTileEntity::spawnItems(int32_t cnt) {

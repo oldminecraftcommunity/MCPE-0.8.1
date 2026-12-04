@@ -74,15 +74,15 @@ void ImageWithBackground::render(struct Minecraft* mc, int32_t x, int32_t y){
 				if(v20){
 					TextureData* td = mc->texturesPtr->loadAndGetTextureData(this->image.texture);
 					if(td){
-						int32_t v25 = this->image.texYStart;
+						int32_t v25 = this->image.tex.minY;
 						float v26 = td->image.width;
-						float v27 = (float)this->image.texXStart/v26;
-						float v28 = (float)(this->image.texXStart+this->image.texWidth)/v26;
+						float v27 = (float)this->image.tex.minX/v26;
+						float v28 = (float)(this->image.tex.minX+this->image.tex.width)/v26;
 						float v29 = td->image.height;
 						float v30 = v27+0.001;
 						float v31 = v17-v23;
 						float v32 = v28-0.001;
-						float v33 = ((float)(v25 + this->image.texHeight)/v29) - 0.001;
+						float v33 = ((float)(v25 + this->image.tex.height)/v29) - 0.001;
 						Tesselator::instance.vertexUV(v15-v22, v17-v23, this->zLayer, v30, ((float)v25/v29)+0.001);
 						float v34 = v17+v23;
 						Tesselator::instance.vertexUV(v15-v22, v34, this->zLayer, v30, v33);

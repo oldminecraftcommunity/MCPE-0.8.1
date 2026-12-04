@@ -34,7 +34,7 @@ void FlyingMob::travel(float a2, float a3) {
 			int z = Mth::floor(this->posZ);
 			int id = this->level->getTile(x, y, z);
 			if(id <= 0) {
-				v16 = 0.546f;
+				v16 = 0.54600006f;
 			} else {
 				v16 = Tile::tiles[id]->slipperiness * 0.91f;
 			}
@@ -42,7 +42,7 @@ void FlyingMob::travel(float a2, float a3) {
 			v16 = 0.91f;
 		}
 
-		this->moveRelative(a2, a3, this->onGround ? (0.016277f / (v16 * v16 * v16)) : 0.02f);
+		this->moveRelative(a2, a3, this->onGround ? (0.016277136f / (v16 * v16 * v16)) : 0.02f);
 		float v24;
 		if(this->onGround) {
 			int x = Mth::floor(this->posX);
@@ -50,7 +50,7 @@ void FlyingMob::travel(float a2, float a3) {
 			int z = Mth::floor(this->posZ);
 			int id = this->level->getTile(x, y, z);
 			if(id <= 0) {
-				v24 = 0.546f;
+				v24 = 0.54600006f;
 			} else {
 				v24 = Tile::tiles[id]->slipperiness * 0.91f;
 			}

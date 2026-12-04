@@ -57,9 +57,11 @@ void NetherReactor::setPhase(Level* level, int32_t x, int32_t y, int32_t z, int3
 }
 
 TextureUVCoordinateSet* NetherReactor::getTexture(int32_t a2, int32_t a3) {
-	if(a3 == 1) return &this->field_98;
-	if(a3 == 2) return &this->field_B0;
-	return &this->field_80;
+	switch(a3){
+		case 1: return &this->field_98;
+		case 2: return &this->field_B0;
+		default: return &this->field_80;
+	}
 }
 
 bool_t NetherReactor::use(Level* level, int32_t x, int32_t y, int32_t z, Player* player) {

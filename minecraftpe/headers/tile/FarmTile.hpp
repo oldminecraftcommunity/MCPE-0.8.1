@@ -87,7 +87,10 @@ struct FarmTile : Tile{
 		return Tile::dirt->getResource(0, a3);
 	}
 	virtual void fallOn(Level* level, int32_t x, int32_t y, int32_t z, Entity* ent, float fd) {
-		if (!level->isClient && level->random.nextFloat() < (fd - 0.5)) {
+		//why is 0.5 without f is double </3
+		//better question: why ida doesnt place f in the end of 0.5
+		//another question: why if(a && b) is nearly always compiled into if(!a){...}else if(b){}
+		if (!level->isClient && level->random.nextFloat() < (fd - 0.5f)) {
 			level->setTile(x, y, z, Tile::dirt->blockID, 3);
 		}
 	}

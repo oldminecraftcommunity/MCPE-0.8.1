@@ -6,17 +6,8 @@
 #include <math/Vec3.hpp>
 #include <tile/Tile.hpp>
 
-Explosion::Explosion(Level* a2, Entity* a3, float a4, float a5, float a6, float a7) {
-	this->x = a4;
-	this->y = a5;
-	this->field_28 = 0;
-	this->z = a6;
-	this->field_2C = 0;
-	this->radius = a7;
-	this->field_28 = 0;
-	this->setFire = 0;
-	this->entity = a3;
-	this->level = a2;
+Explosion::Explosion(Level* level, Entity* e, float x, float y, float z, float r)
+	: x(x), y(y), z(z), radius(r), setFire(0), entity(e), level(level){
 }
 void Explosion::explode() {
 	int v1 = this->radius;
@@ -36,7 +27,7 @@ void Explosion::explode() {
 					float xc = this->x;
 					float yc = this->y;
 					float zc = this->z;
-					for(float i = v10 * (float)((float)(f * 0.6f) + 0.7f); i > 0.0f; i = i - 0.225f) {
+					for(float i = v10 * ((f * 0.6f) + 0.7f); i > 0.0f; i -= 0.225f) {
 						int x = Mth::floor(xc);
 						int y = Mth::floor(yc);
 						int z = Mth::floor(zc);

@@ -14,7 +14,6 @@ struct SoundSystemSL : public SoundSystem{
 	static std::vector<SLObjectItf> toRemove;
 
 	std::list<SLObjectItf> field_0;
-	int field_4;
 	SLEngineItf slInterface;
 	int field_C;
 	SL3DLocationItf field_10;

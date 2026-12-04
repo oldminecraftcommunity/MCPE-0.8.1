@@ -123,11 +123,11 @@ void ManageMCOServerScreen::init(){
 	NinePatchFactory npf(this->minecraft->texturesPtr, "gui/spritesheet.png");
 	this->field_D4 = npf.createSymmetrical(IntRectangle{34, 43, 14, 14}, 3, 3, 32, 32);
 	ImageDef v37; //TODO this is supposed to be inside of some constructor?
-	v37.texWidth = 38;
-	v37.texXStart = 160;
+	v37.tex.width = 38;
+	v37.tex.minX = 160;
 	v37.initialized = 1;
-	v37.texYStart = 206;
-	v37.texHeight = 20;
+	v37.tex.minY = 206;
+	v37.tex.height = 20;
 
 	v37.texture = "gui/touchgui.png";
 	v37.width = 38.0;
@@ -161,13 +161,13 @@ void ManageMCOServerScreen::init(){
 	this->field_BC->height = (this->resetButton->height * 1.5f);
 	this->field_BC->init(this->minecraft->texturesPtr, this->field_BC->width, this->field_BC->height, {112, 0, 8, 67}, {120, 0, 8, 67}, 2, 2, "gui/spritesheet.png");
 	ImageDef v43;
-	v43.texYStart = 0;
+	v43.tex.minY = 0;
 	v43.height = 12.0;
 	v43.width = 12.0;
 	v43.initialized = 1;
-	v43.texXStart = 221;
-	v43.texWidth = 8;
-	v43.texHeight = 8;
+	v43.tex.minX = 221;
+	v43.tex.width = 8;
+	v43.tex.height = 8;
 	v43.texture = "gui/gui.png";
 	this->field_BC->setImageDef(v43, 0);
 	this->buttons.push_back(this->field_BC.get());

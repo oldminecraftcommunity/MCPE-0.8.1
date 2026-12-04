@@ -24,29 +24,18 @@ struct TreeTile : RotatedPillarTile{
 	}
 
 	virtual void onRemove(Level* level, int32_t x, int32_t y, int32_t z) {
-		int32_t v8; // r11
-		int32_t v9; // r0
-		int32_t zPos; // r7
-		int32_t yPos; // r6
-		int32_t i; // r5
-		int32_t xDecPos; // [sp+10h] [bp-30h]
-
 		if(!level->isClient && level->hasChunksAt(x - 5, y - 5, z - 5, x + 5, y + 5, z + 5)) {
-			for(i = -4; i != 5; ++i) {
-				yPos = -4;
-				xDecPos = i + x;
-				do {
-					for(zPos = -4; zPos != 5; ++zPos) {
-						v8 = zPos + z;
-						if(level->getTile(xDecPos, yPos + y, zPos + z) == Tile::leaves->blockID) {
-							v9 = level->getData(xDecPos, yPos + y, v8);
-							if((v9 & 4) == 0) {
-								level->setDataNoUpdate(xDecPos, yPos + y, v8, v9 | 4);
+			for(int xPos = -4; xPos != 5; ++xPos) {
+				for(int yPos = -4; yPos != 5; ++yPos){
+					for(int zPos = -4; zPos != 5; ++zPos) {
+						if(level->getTile(xPos + x, yPos + y, zPos + z) == Tile::leaves->blockID) {
+							int data = level->getData(xPos + x, yPos + y, zPos + z);
+							if((data & 4) == 0) {
+								level->setDataNoUpdate(xPos + x, yPos + y, zPos + z, data | 4);
 							}
 						}
 					}
-					++yPos;
-				} while(yPos != 5);
+				}
 			}
 		}
 	}
@@ -63,21 +52,18 @@ struct TreeTile : RotatedPillarTile{
 		return a2 & 3;
 	}
 	virtual TextureUVCoordinateSet* getDirTexture(int32_t a2, int32_t a3) {
-		TextureUVCoordinateSet* v6; // r6
-
 		int v3 = a3 & 3;
 		if((unsigned int)a2 <= 1) {
-			if(v3 == 1) v6 = &this->field_F8;
-			else if(v3 == 2) v6 = &this->field_C8;
-			else if(v3 == 3) v6 = &this->field_128;
-			else v6 = &this->field_98;
+			if(v3 == 1) this->textureUV = this->field_F8;
+			else if(v3 == 2) this->textureUV = this->field_C8;
+			else if(v3 == 3) this->textureUV = this->field_128;
+			else this->textureUV = this->field_98;
 		} else {
-			if(v3 == 1) v6 = &this->field_E0;
-			else if(v3 == 2) v6 = &this->field_B0;
-			else if(v3 == 3) v6 = &this->field_110;
-			else v6 = &this->field_80;
+			if(v3 == 1) this->textureUV = this->field_E0;
+			else if(v3 == 2) this->textureUV = this->field_B0;
+			else if(v3 == 3) this->textureUV = this->field_110;
+			else this->textureUV = this->field_80;
 		}
-		this->textureUV = *v6;
 		return &this->textureUV;
 	}
 

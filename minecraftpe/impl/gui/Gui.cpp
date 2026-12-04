@@ -290,7 +290,7 @@ void Gui::tick() {
 	if(this->nowPlayingLeft > 0) this->nowPlayingLeft -= 1;
 	if(this->tipTimeLeft > 0) this->tipTimeLeft -= 1;
 
-	++this->field_9FC;
+	++this->tickCounter;
 	if(this->field_A00 < 2) this->field_A00 += 0.05f;
 	for(int i = 0; i < this->chatMessages.size(); ++i) {
 		++this->chatMessages[i].tickCounter;
@@ -424,7 +424,7 @@ void Gui::renderHearts() {
 	v5 = 1;
 	health = player->health;
 	prevHealthMaybe = player->prevHealthMaybe;
-	this->randomInst = Random(312871 * this->field_9FC);
+	this->randomInst = Random(312871 * this->tickCounter);
 	v7 = this->minecraft->player->getArmorValue();
 	do {
 		if(v7 > 0) {
@@ -832,7 +832,7 @@ Gui::Gui(Minecraft* mc) {
 	this->field_18 = 240;
 	this->field_14 = "";
 	this->minecraft = mc;
-	this->field_9FC = 0;
+	this->tickCounter = 0;
 	this->field_A00 = 2;
 	this->nowPlayingMessage = "";
 	this->nowPlayingLeft = 0;

@@ -18,7 +18,7 @@ struct Gui : GuiComponent, IConfigListener, AppPlatform::Listener{
 	std::vector<GuiMessage> chatMessages;
 	Random randomInst;
 	struct Minecraft* minecraft;
-	int32_t field_9FC;
+	int32_t tickCounter;
 	float field_A00;
 	std::string nowPlayingMessage;
 	int32_t nowPlayingLeft;

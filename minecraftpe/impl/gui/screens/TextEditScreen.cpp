@@ -112,11 +112,11 @@ void TextEditScreen::init() {
 	a2.height = 18.0;
 	a2.width = 18.0;
 	a2.yOff = 1;
-	a2.texXStart = 60;
+	a2.tex.minX = 60;
 	a2.initialized = 1;
-	a2.texWidth = 18;
-	a2.texHeight = 18;
-	a2.texYStart = 0;
+	a2.tex.width = 18;
+	a2.tex.height = 18;
+	a2.tex.minY = 0;
 
 	this->doneButton.setImageDef(a2, 1);
 	this->doneButton.field_64 = 0;

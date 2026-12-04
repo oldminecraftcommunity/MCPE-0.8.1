@@ -5,11 +5,11 @@
 #ifdef __WIN32__
 #define FUNC_ERRNO _errno2
 #define FUNC_MKDIR _mkdir2
-
+#define FUNC_ACCESS _access2
 #else
 #define FUNC_ERRNO _errno
 #define FUNC_MKDIR _mkdir
-#define FUNC_ACCESS _access2
+#define FUNC_ACCESS _access
 #endif
 
 int FUNC_MKDIR(const char*);

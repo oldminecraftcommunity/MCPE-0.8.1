@@ -7,12 +7,9 @@
 #include <rendering/Tesselator.hpp>
 #include <sstream>
 
-PerfRenderer::PerfRenderer(Minecraft* mc, Font* font){
-	this->minecraft = mc;
-	this->font = font;
-	this->field_8 = "root";
-	this->field_24 = 0;
-	this->lastRenderedAt = -1;
+PerfRenderer::PerfRenderer(Minecraft* mc, Font* font) :
+	minecraft(mc), font(font), field_8("root"), field_24(0), lastRenderedAt(-1)
+{
 	int32_t cnt = 512;
 	do{
 		this->field_C.push_back(0.0f);
@@ -96,7 +93,7 @@ void PerfRenderer::renderFpsMeter(float f) {
 			}
 			int v17 = (int)(float)((float)(v13 / 200.0) / (float)i);
 			Tesselator::instance.begin(4);
-			Tesselator::instance.color(541065216);
+			Tesselator::instance.color(0x20400000);
 			Tesselator::instance.vertex(0.0, (float)(this->minecraft->height - v17), 0.0);
 			Tesselator::instance.vertex(0.0, (float)this->minecraft->height, 0.0);
 			Tesselator::instance.vertex(this->field_C.size(), (float)this->minecraft->height, 0.0);
@@ -138,7 +135,7 @@ void PerfRenderer::renderFpsMeter(float f) {
 }
 
 std::string PerfRenderer::toPercentString(float f){
-	char s[32];
+	char s[32] = {0};
 	sprintf(s, "%3.2f%%", f);
 	return s;
 }

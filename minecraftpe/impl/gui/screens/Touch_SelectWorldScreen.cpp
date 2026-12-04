@@ -26,11 +26,11 @@ Touch::SelectWorldScreen::SelectWorldScreen()
 		a3.texture = "gui/touchgui.png";
 		a3.initialized = 1;
 		a3.width = 34;
-		a3.texYStart = 0;
+		a3.tex.minY = 0;
 		a3.height = 26;
-		a3.texXStart = 150;
-		a3.texWidth = 34;
-		a3.texHeight = 26;
+		a3.tex.minX = 150;
+		a3.tex.width = 34;
+		a3.tex.height = 26;
 		this->field_54.setImageDef(a3, 1);
 	}
 }

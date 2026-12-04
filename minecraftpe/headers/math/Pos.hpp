@@ -1,6 +1,7 @@
 #pragma once
 #include <_types.h>
 
+//TODO Pos is something like typedef Vec3* Pos ?
 struct Pos
 {
 	int32_t x, y, z;

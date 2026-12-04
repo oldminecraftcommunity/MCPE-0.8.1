@@ -58,27 +58,18 @@ struct FenceGateTile : Tile{
 		return 0;
 	}
 	virtual bool_t use(Level* level, int32_t x, int32_t y, int32_t z, Player* player) {
-		int32_t data; // r0
-		int32_t newdata; // r4
-		float v11; // s15
-		int32_t v12; // r3
-		int32_t dir; // r3
-		data = level->getData(x, y, z);
+		int data = level->getData(x, y, z);
 		if ((data & 4) != 0) {
-			newdata = data & ~4;
+			data &= ~4;
 		} else {
-			v11 = (float) (((float) ((player->yaw * 4.0)) / 360.0)) + 0.5;
-			v12 = (int32_t) (v11);
-			if (v11 < (float) ((int32_t) (v11))) {
-				v12 = v12 - 1;
-			}
-			dir = v12 & 3;
-			if ((data & 3) == (((int8_t) (dir) + 2) & 3)) {
+			//XXX i wonder is this inlined Entity::getDirection or something similar - i doubt anyone would be happy to write this so many times
+			int dir = Mth::floor(((player->yaw * 4.0f) / 360.0f) + 0.5f) & 3;
+			if ((data & 3) == ((dir + 2) & 3)) {
 				data = dir;
 			}
-			newdata = data | 4;
+			data |= 4;
 		}
-		level->setData(x, y, z, newdata, 2);
+		level->setData(x, y, z, data, 2);
 		level->levelEvent(player, 1003, x, y, z, 0);
 		return 1;
 	}

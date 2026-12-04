@@ -171,7 +171,7 @@ bool_t NinecraftApp::handleBack(bool_t a2){
 	return 1;
 }
 void NinecraftApp::handleBack(void){
-	this->some_std_vec.push_back(1); //TODO check
+	this->some_std_vec.insert(this->some_std_vec.begin(), 0);
 }
 void NinecraftApp::init(void){
 	const char* v43[] = {"/games", "/com.mojang", "/minecraftpe"};

@@ -72,7 +72,7 @@ struct ItemInstance{
 		return this->itemClass == a2->itemClass && this->itemClass;
 	}
 	bool_t sameItemAndAux(ItemInstance*) const;
-	void save(CompoundTag*);
+	CompoundTag* save(CompoundTag*);
 	void setAuxValue(int32_t);
 	void setDescriptionId(const std::string&);
 	void setNull();

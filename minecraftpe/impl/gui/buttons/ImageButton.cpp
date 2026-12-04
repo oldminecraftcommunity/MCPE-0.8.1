@@ -7,16 +7,6 @@
 
 
 ImageButton::ImageButton(int32_t a2, const std::string& a3) : Button(a2, a3), color(Color4::WHITE){
-	this->image.width = 16;
-	this->image.texture = "";
-	this->image.xOff = 0;
-	this->image.yOff = 0;
-	this->image.texXStart = 0;
-	this->image.texYStart = 0;
-	this->image.initialized = 0;
-	this->image.height = 16;
-	this->image.texWidth = 1;
-	this->image.texHeight = 1;
 	this->yOffset = 16;
 	this->setupDefault();
 }
@@ -66,19 +56,19 @@ void ImageButton::render(struct Minecraft* mc, int32_t x, int32_t y){
 					TextureData* td = mc->texturesPtr->loadAndGetTextureData(this->image.texture);
 					if(td){
 						int32_t v20;
-						int32_t v19 = this->image.texXStart;
-						if(second) v20 = this->image.texWidth;
+						int32_t v19 = this->image.tex.minX;
+						if(second) v20 = this->image.tex.width;
 						else v20 = 0;
 
 						float width = td->image.width;
 						int32_t v22 = v19+v20;
-						int32_t v23 = this->image.texWidth;
+						int32_t v23 = this->image.tex.width;
 						float v24 = (float)v22 / width;
 						if(second) v23 *= 2;
-						int32_t v25 = this->image.texYStart;
+						int32_t v25 = this->image.tex.minY;
 						float v26 = (float)(v19 + v23) / width;
 						float height = td->image.height;
-						float v28 = (float)(v25+this->image.texHeight) / height;
+						float v28 = (float)(v25+this->image.tex.height) / height;
 						float v29 = v17-v15;
 						Tesselator::instance.vertexUV(v16-v14, v17-v15, this->zLayer, v24, (float)v25/height);
 						float v30 = v17+v15;

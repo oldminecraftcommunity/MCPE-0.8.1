@@ -4,8 +4,7 @@
 struct SmoothFloat
 {
 	float field_0, field_4, field_8;
-	SmoothFloat() {
-		this->field_0 = this->field_4 = this->field_8 = 0;
+	SmoothFloat() : field_0(0), field_4(0), field_8(0) {
 	}
 	float getNewDeltaValue(float a, float b) {
 		this->field_0 += a;

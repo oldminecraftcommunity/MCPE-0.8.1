@@ -34,10 +34,11 @@ Entity* EntityFactory::CreateEntity(int32_t type, Level* level) {
 	}
 }
 Entity* EntityFactory::loadEntity(CompoundTag* tag, Level* level) {
+	if(!tag || !tag->contains("id")) return 0;
 	int32_t id = tag->getInt("id");
 	if(id < 0) return 0;
 
-	Entity* v7 = id > 63 ? EntityFactory::CreateEntity(id, level) : MobFactory::CreateMob(id, level);
+	Entity* v7 = id <= 63 ? MobFactory::CreateMob(id, level) : EntityFactory::CreateEntity(id, level);
 	if(!v7) return 0;
 
 	v7->load(tag);

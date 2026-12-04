@@ -132,33 +132,13 @@ bool_t Mob::interpolateOnly() {
 	return this->level->isClient;
 }
 void Mob::pushEntities() {
-	float maxX; // s12
-	float v3; // s11
-	float maxY; // s13
-	float minX; // s10
-	Level* level; // r0
-	uint32_t v7; // r6
-	float maxZ; // s14
-	Mob* v10; // r5
-
 	if(!this->isPlayer() || !this->isSleeping()) {
-		maxX = this->boundingBox.maxX;
-		v3 = this->boundingBox.minZ - 0.2;
-		maxY = this->boundingBox.maxY;
-		minX = this->boundingBox.minX;
-		level = this->level;
-		v7 = 0;
-		maxZ = this->boundingBox.maxZ;
-
-		std::vector<Entity*>* ents = level->getEntities(this, {minX - 0.2f, this->boundingBox.minY, v3, maxX + 0.2f, maxY + 0.0f, maxZ + 0.2f});
-		while(v7 < ents->size()) {
-			v10 = (Mob*) (*ents)[v7];
+		std::vector<Entity*>* ents = this->level->getEntities(this, this->boundingBox.grow(0.2f, 0, 0.2f));
+		for(int v7 = 0; v7 < ents->size(); ++v7) {
+			Mob* v10 = (Mob*)(*ents)[v7];
 			if(!v10->isPlayer() || !v10->isSleeping()) {
-				if(v10->isPushable()) {
-					v10->push(this);
-				}
+				if(v10->isPushable()) v10->push(this);
 			}
-			++v7;
 		}
 	}
 }
@@ -956,7 +936,6 @@ void Mob::updateWalkAnim() {
 	float v7; // s18
 	float v8; // s14
 	float v9; // s15
-	float v10; // s15
 
 	if(this->isOnFire()) {
 		v2 = 1.5;
@@ -976,19 +955,17 @@ void Mob::updateWalkAnim() {
 	v7 = this->field_128;
 	this->field_168 = this->field_16C;
 	v8 = sqrt((float)((float)((float)(posZ - prevZ) * (float)(posZ - prevZ)) + (float)(v4 * v4)));
-	v9 = v8 * 4.0;
-	if((float)(v8 * 4.0) == 0.0) {
+	v9 = v8 * 4;
+	if(v9 == 0) {
 		v9 = fabsf(v6 - v7) * 0.15;
 		if(v9 > 0.5) {
 			v9 = 0.5;
 		}
 	}
-	if(v9 > 1.0) {
-		v9 = 1.0;
-	}
-	v10 = this->field_16C + (float)((float)((float)(v9 * v2) - this->field_16C) * 0.4);
-	this->field_16C = v10;
-	this->field_170 = this->field_170 + v10;
+	if(v9 > 1) v9 = 1;
+
+	this->field_16C += ((v9 * v2) - this->field_16C) * 0.4f;
+	this->field_170 += this->field_16C;
 }
 void Mob::aiStep() {
 	float* p_moveForward; // r5

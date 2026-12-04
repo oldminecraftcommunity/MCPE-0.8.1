@@ -8,9 +8,7 @@
 
 struct LevelData{
 	PlayerData playerData;
-	int32_t field_2C, field_30, field_34, field_38;
-	int32_t field_3C, field_40, field_44, field_48;
-	int32_t field_4C, field_50;
+	int field_50;
 	std::string levelName;
 	long seed;
 	int32_t xSpawn, ySpawn, zSpawn;
@@ -22,7 +20,6 @@ struct LevelData{
 	int32_t gameType;
 	int32_t storageVersion;
 	bool_t spawnMobs;
-	char align1, align2, align3;
 	int32_t stopTime;
 	int32_t generatorVersion;
 

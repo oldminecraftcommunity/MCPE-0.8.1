@@ -7,7 +7,7 @@ struct Minecraft;
 struct ImageButton : Button{
 	ImageDef image;
 	Color4 color;
-	int8_t field_64, field_65, field_66, field_67;
+	bool field_64;
 	int32_t yOffset;
 
 	ImageButton(int32_t, const std::string&);

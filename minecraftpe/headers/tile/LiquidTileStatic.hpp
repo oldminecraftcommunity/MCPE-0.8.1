@@ -9,15 +9,10 @@ struct LiquidTileStatic: LiquidTile
 		if (a3 == Material::lava) this->setTicking(1);
 	}
 	void setDynamic(Level* level, int32_t x, int32_t y, int32_t z) {
-		int32_t data; // r0
-		int32_t id; // r10
-		int32_t v12; // r0
-		data = level->getData(x, y, z);
+		int data = level->getData(x, y, z);
 		level->setTileAndDataNoUpdate(x, y, z, this->blockID - 1, data);
 		level->setTilesDirty(x, y, z, x, y, z);
-		id = this->blockID - 1;
-		v12 = this->getTickDelay();
-		level->addToTickNextTick(x, y, z, id, v12);
+		level->addToTickNextTick(x, y, z, this->blockID - 1, this->getTickDelay());
 	}
 
 	virtual ~LiquidTileStatic() {

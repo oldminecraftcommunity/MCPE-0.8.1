@@ -6,13 +6,13 @@ struct ItemEntity: Entity
 	static const int LIFETIME;
 
 	ItemInstance itemInstance;
-	int32_t field_130;
+	int32_t despawnCounter;
 	int32_t delayBeforePickup;
 	float hoverStart;
 	int32_t age, health, lifeTime;
 
 	ItemEntity(Level*);
-	ItemEntity(Level*, float, float, float, const ItemInstance&);
+	ItemEntity(Level*, float x, float y, float, const ItemInstance&);
 	bool_t checkInTile(float, float, float);
 	int32_t getLifeTime() const;
 

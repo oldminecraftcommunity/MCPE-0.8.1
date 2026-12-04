@@ -24,9 +24,9 @@ void ConfirmScreen::render(int32_t a2, int32_t a3, float a4) {
 }
 void ConfirmScreen::init() {
 	this->confirmButton = new Touch::TButton(0, 0, 0, this->confirmButtonText, 0);
-	this->confirmButton->init(this->minecraft);
+	((Touch::TButton*)this->confirmButton)->init(this->minecraft);
 	this->cancelButton = new Touch::TButton(1, 0, 0, this->cancelButtonText, 0);
-	this->cancelButton->init(this->minecraft);
+	((Touch::TButton*)this->cancelButton)->init(this->minecraft);
 
 	this->buttons.push_back(this->confirmButton);
 	this->buttons.push_back(this->cancelButton);
@@ -35,19 +35,13 @@ void ConfirmScreen::init() {
 
 }
 void ConfirmScreen::setupPositions() {
-	Touch::TButton* confirmButton; // r1
-	Touch::TButton* v2; // r2
-
 	this->confirmButton->posX = this->width / 2 - 124;
 	this->confirmButton->posY = this->height / 6 + 72;
 	this->cancelButton->posX = this->width / 2 + 4;
 	this->cancelButton->posY = this->height / 6 + 72;
-	confirmButton = this->confirmButton;
-	this->cancelButton->width = 120;
-	confirmButton->width = 120;
-	v2 = this->confirmButton;
-	this->cancelButton->height = 24;
-	v2->height = 24;
+
+	this->confirmButton->width = this->cancelButton->width = 120;
+	this->confirmButton->height = this->cancelButton->height = 24;
 }
 bool_t ConfirmScreen::handleBackEvent(bool_t a2) {
 	if(!a2) {

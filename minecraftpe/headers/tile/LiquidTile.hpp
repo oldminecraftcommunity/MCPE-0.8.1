@@ -18,34 +18,14 @@ struct LiquidTile : Tile{
 	}
 	void _trySpreadFire(struct Level*, int32_t, int32_t, int32_t, struct Random*);
 	void fizz(struct Level* level, int32_t x, int32_t y, int32_t z) {
-		Random* p_random; // r6
-		float v7; // s16
-		float v8; // s18
-		float f; // s19
-		float f1; // r0
-		int32_t v11; // r5
-		float v12; // s20
-		float v13; // r0
-		p_random = &level->random;
-		v7 = (float) (y);
-		v8 = (float) (x);
-		f = p_random->nextFloat();
-		f1 = p_random->nextFloat();
-		level->playSound(v8 + 0.5, v7 + 0.5, (float) (z) + 0.5, "random.fizz", 0.5, (float) (((float) ((f - f1)) * 0.8)) + 2.6);
-		v11 = 8;
-		do {
-			v12 = v8 + Mth::random();
-			v13 = Mth::random();
-			level->addParticle(PT_SMOKE, v12, v7 + 1.2, (float) (z) + v13, 0.0, 0.0, 0.0, 250);
-			--v11;
-		} while (v11);
+		level->playSound(x + 0.5f, y + 0.5f, z + 0.5f, "random.fizz", 0.5f, (level->random.nextFloat() - level->random.nextFloat()) * 0.8f + 2.6f);
+		for(int v11 = 0; v11 != 8; ++v11){
+			level->addParticle(PT_SMOKE, x + Mth::random(), y + 1.2f, z + Mth::random(), 0, 0, 0, 250);
+		}
 	}
 	int32_t getDepth(struct Level* level, int32_t x, int32_t y, int32_t z) {
-		if (this->material == level->getMaterial(x, y, z)) {
-			return level->getData(x, y, z);
-		} else {
-			return -1;
-		}
+		if (level->getMaterial(x, y, z) == this->material) return level->getData(x, y, z);
+		return -1;
 	}
 	Vec3 getFlow(LevelSource* level, int32_t x, int32_t y, int32_t z) {
 		int32_t v10; // r11
@@ -145,36 +125,31 @@ struct LiquidTile : Tile{
 		return res;
 	}
 	int32_t getRenderedDepth(struct LevelSource* level, int32_t x, int32_t y, int32_t z) {
-		int32_t meta; // r0
-		if (this->material != level->getMaterial(x, y, z)) {
-			return -1;
-		}
-		meta = level->getData(x, y, z);
-		if (meta > 7) {
-			return 0;
-		}
+		if (level->getMaterial(x, y, z) != this->material) return -1;
+		int meta = level->getData(x, y, z);
+		if (meta > 7) return 0;
 		return meta;
 	}
 	static float getSlopeAngle(LevelSource* level, int32_t x, int32_t y, int32_t z, const struct Material* m) {
-		float v9; // s15
 		float v10; // s14
+		float v9; // s15
 		if (m == Material::water) {
-			Vec3 a1 = ((LiquidTile*) (Tile::water))->getFlow(level, x, y, z);
+			Vec3 a1 = ((LiquidTile*) Tile::water)->getFlow(level, x, y, z);
 			v9 = a1.z;
 			v10 = a1.x;
 		} else {
-			v9 = 0.0;
-			v10 = 0.0;
+			v9 = 0;
+			v10 = 0;
 		}
 		if (m == Material::lava) {
-			Vec3 a1 = ((LiquidTile*) (Tile::water))->getFlow(level, x, y, z);
+			Vec3 a1 = ((LiquidTile*) Tile::lava)->getFlow(level, x, y, z);
 			v9 = a1.z;
 			v10 = a1.x;
 		}
-		if (v10 == 0.0 && v9 == 0.0) {
-			return -1000.0;
+		if (v10 == 0 && v9 == 0) {
+			return -1000;
 		} else {
-			return atan2(v9, v10) - (float) ((3.1416 * 0.5));
+			return atan2(v9, v10) - (Mth::PI * 0.5f);
 		}
 	}
 	void updateLiquid(Level* level, int32_t x, int32_t y, int32_t z) {
@@ -254,17 +229,11 @@ struct LiquidTile : Tile{
 	virtual void tick(Level*, int32_t, int32_t, int32_t, Random*) {
 	}
 	virtual void animateTick(struct Level* level, int32_t x, int32_t y, int32_t z, struct Random* rng) {
-		float f1; // s17
-		float maxY; // s15
-		float f; // r0
-		if (this->material == Material::water && !(rng->genrand_int32() << 26)) {
+		if (this->material == Material::water && rng->nextInt(64) == 0) {
 			level->getData(x, y, z);
 		}
-		if (this->material == Material::lava && Material::air == level->getMaterial(x, y + 1, z) && !level->isSolidRenderTile(x, y + 1, z) && !(rng->genrand_int32() % 0x64)) {
-			f1 = (float) (x) + rng->nextFloat();
-			maxY = this->maxY;
-			f = rng->nextFloat();
-			level->addParticle(PT_LAVA, f1, (float) (y) + maxY, (float) (z) + f, 0.0, 0.0, 0.0, 0);
+		if (this->material == Material::lava && level->getMaterial(x, y + 1, z) == Material::air && !level->isSolidRenderTile(x, y + 1, z) && rng->nextInt(100) == 0) {
+			level->addParticle(PT_LAVA, x + rng->nextFloat(), y + this->maxY, z + rng->nextFloat(), 0, 0, 0, 0);
 		}
 	}
 	virtual void neighborChanged(Level* level, int32_t x, int32_t y, int32_t z, int32_t, int32_t, int32_t, int32_t) {

@@ -14,15 +14,10 @@ MeshBuffer::MeshBuffer(MeshBuffer&& o) : MeshBuffer(){
 	this->_move(o);
 }
 
-MeshBuffer::MeshBuffer(const MeshBuffer::VertexFormat* a2, void* a3, int32_t a4, void* a5, uint32_t a6, int32_t a7, uint32_t a8){
-	this->arrayBuffer = 0;
-	this->arrayElementsBuffer = 0;
-	this->arraysCount = 0;
-	this->elementsCount = 0;
-	this->drawMode = 0;
-	this->transformX = 0;
-	this->transformY = 0;
-	this->transformZ = 0;
+MeshBuffer::MeshBuffer(const MeshBuffer::VertexFormat* a2, void* a3, int32_t a4, void* a5, uint32_t a6, int32_t a7, uint32_t a8) :
+	arrayBuffer(0), arrayElementsBuffer(0), arraysCount(0),
+	elementsCount(0), drawMode(0), transformX(0), transformY(0), transformZ(0)
+{
 	this->load(a2, a3, a4, a5, a6, a7, a8);
 }
 

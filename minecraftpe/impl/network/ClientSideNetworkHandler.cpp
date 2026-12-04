@@ -78,14 +78,8 @@
 #include <util/_ChunkSorter.hpp>
 #include <algorithm>
 
-ClientSideNetworkHandler::ClientSideNetworkHandler(Minecraft* a2, IRakNetInstance* a3) {
-	this->minecraft = a2;
-	this->level = 0;
-	this->rakNetInstance = a3;
-	this->loadedChunks = 0;
-	this->timeToSet = 0;
-	this->requestedChunks = 0;
-	this->_isRealmsServer = 0;
+ClientSideNetworkHandler::ClientSideNetworkHandler(Minecraft* a2, IRakNetInstance* a3) :
+	minecraft(a2), level(0), rakNetInstance(a3), loadedChunks(0), timeToSet(0), requestedChunks(0), _isRealmsServer(0) {
 	this->rakPeer = a3->getPeer();
 }
 bool_t ClientSideNetworkHandler::areAllChunksLoaded() {
@@ -96,14 +90,13 @@ void ClientSideNetworkHandler::arrangeRequestChunkOrder() {
 	this->clearChunksLoaded();
 	int cx, cz;
 	if(this->minecraft && this->minecraft->player != 0) {
-		cx = Mth::floor(this->minecraft->player->posX * 0.0625) /*inlined*/;
-		cz = Mth::floor(this->minecraft->player->posZ * 0.0625) /*inlined*/;
+		cx = Mth::floor(this->minecraft->player->posX * 0.0625f);
+		cz = Mth::floor(this->minecraft->player->posZ * 0.0625f);
 	} else {
 		cz = 8;
 		cx = 8;
 	}
-
-	std::sort<IntPair*>(std::begin(this->chunksToSend), std::end(this->chunksToSend), _ChunkSorter{cx, cz});
+	std::sort<IntPair*>(this->chunksToSend, &this->chunksToSend[256], _ChunkSorter{cx, cz});
 }
 void ClientSideNetworkHandler::clearChunksLoaded() {
 	for(int v1 = 0; v1 != 256; ++v1) {

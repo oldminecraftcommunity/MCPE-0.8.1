@@ -20,6 +20,7 @@ TripodCamera::TripodCamera(Level* a2, Player* p, float x, float y, float z)
 }
 
 void TripodCamera::tick() {
+	this->motionY -= 0.04f;
 	this->prevX = this->posX;
 	this->prevY = this->posY;
 	this->prevZ = this->posZ;
@@ -30,21 +31,21 @@ void TripodCamera::tick() {
 	this->motionY *= 0.98f;
 	this->motionZ *= 0.98f;
 	if(this->onGround) {
+		this->motionX *= 0.7f;
 		this->motionZ *= 0.7f;
-		this->motionX *= 0.7;
-		this->motionY *= -0.5;
+		this->motionY *= -0.5f;
 	}
 	if(this->field_C78) {
 		this->field_C70 -= 1;
-		if(this->field_C70 == 8){
+		if(this->field_C70 == 0){
+			this->remove();
+		}else if(this->field_C70 == 8){
 			this->level->takePicture(this, this->player);
 			this->level->addParticle(PT_EXPLODE, this->posX, this->posY + 0.6f, this->posZ, 0, 0, 0, 0);
 			this->level->addParticle(PT_EXPLODE, this->posX, this->posY + 0.8f, this->posZ, 0, 0, 0, 0);
 			this->level->addParticle(PT_EXPLODE, this->posX, this->posY + 1.0f, this->posZ, 0, 0, 0, 0);
 		}else if(this->field_C70 > 8){
 			this->level->addParticle(PT_SMOKE, this->posX, this->posY + 1.0f, this->posZ, 0, 0, 0, 0);
-		}else if(this->field_C70 == 0){
-			this->remove();
 		}
 	}
 }

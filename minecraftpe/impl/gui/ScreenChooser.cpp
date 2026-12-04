@@ -28,7 +28,8 @@ Screen* ScreenChooser::createScreen(ScreenId id){
 }
 
 
-void ScreenChooser::setScreen(ScreenId id){
+Screen* ScreenChooser::setScreen(ScreenId id) {
 	Screen* screen = this->createScreen(id);
 	this->minecraft->setScreen(screen);
+	return screen;
 }

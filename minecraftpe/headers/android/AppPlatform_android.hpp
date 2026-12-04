@@ -223,23 +223,35 @@ struct AppPlatform_android : AppPlatform{
 		}
 		return JNI_EDETACHED;
 	}
-	void convertOpenGlToAndroidPixels(int a2, int a3, unsigned int* pixels) {
+	void convertOpenGlToAndroidPixels(int width, int height, unsigned int* pixels) {
+		int idx = 0;
+		for(int y = 0; y < height / 2; ++y){
+			for(int x = 0; x < width; ++x){
+
+			}
+		}
+		if((height & 1) != 0){
+			int vv = height*width/2;
+			for(int v16 = vv; v16 < vv+width; ++v16){
+				pixels[v16] = _d65c6fb8(pixels[v16]);
+			}
+		}
 		printf("AppPlatform_android::convertOpenGlToAndroidPixels - not implemented\n"); //TODO
 	}
 
 	virtual ~AppPlatform_android(){}
-	virtual void saveScreenshot(const std::string& a2, int a3, int a4) {
+	virtual void saveScreenshot(const std::string& a2, int width, int height) {
 		if (this->initialized) {
 			if (this->_jniSaveScreenshot) {
 				JVMAttacher v16(this->jvm);
-				unsigned int* pixels = new unsigned int[a4 * a3];
+				unsigned int* pixels = new unsigned int[height * width];
 				if (pixels) {
-					glReadPixels(0, 0, a3, a4, 0x1908u, 0x1401u, pixels);
-					this->convertOpenGlToAndroidPixels(a3, a4, pixels);
-					jintArray arr = v16.env->NewIntArray(a4 * a3);
+					glReadPixels(0, 0, width, height, GL_RGBA, GL_UNSIGNED_BYTE, pixels);
+					this->convertOpenGlToAndroidPixels(width, height, pixels);
+					jintArray arr = v16.env->NewIntArray(height * width);
 					if (arr) {
 						v16.env->NewGlobalRef(arr);
-						v16.env->SetIntArrayRegion(arr, 0, a4 * a3, (const jint*) (pixels));
+						v16.env->SetIntArrayRegion(arr, 0, height * width, (const jint*) (pixels));
 						v16.env->CallStaticVoidMethod(this->mainActivityReference, this->_jniSaveScreenshot, v16.env->NewStringUTF(a2.c_str()));
 						delete[] pixels;
 					}

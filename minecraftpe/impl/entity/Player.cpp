@@ -583,9 +583,7 @@ void Player::addAdditonalSaveData(CompoundTag* a2) {
 	a2->put("Inventory", this->inventory->save(new ListTag()));
 	ListTag* v10 = new ListTag();
 	for(int32_t i = 0; i != 4; ++i) {
-		CompoundTag* v11 = new CompoundTag();
-		this->armorSlots[i].save(v11);
-		v10->add(v11);
+		v10->add(this->armorSlots[i].save(new CompoundTag()));
 	}
 	a2->put("Armor", v10);
 	a2->putInt("Dimension", this->dimension);

@@ -329,8 +329,7 @@ int32_t LevelChunk::getData(int32_t x, int32_t y, int32_t z) {
 void LevelChunk::setBrightness(const struct LightLayer& a2, int32_t x, int32_t y, int32_t z, int32_t ll) {
 	if(&a2 == &LightLayer::Sky) {
 		this->skyLight.set(x, y, z, ll);
-	}
-	if(&a2 == &LightLayer::Block) {
+	}else if(&a2 == &LightLayer::Block) {
 		this->blockLight.set(x, y, z, ll);
 	}
 }
@@ -474,6 +473,7 @@ void LevelChunk::clearUpdateMap() {
 }
 void LevelChunk::deleteBlockData() {
 	if(this->tiles) delete[] this->tiles;
+	this->tiles = 0;
 }
 void LevelChunk::lightGaps(int32_t x, int32_t z) {
 	int32_t v6 = this->getHeightmap(x, z);

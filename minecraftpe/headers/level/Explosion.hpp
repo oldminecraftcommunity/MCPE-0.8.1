@@ -10,13 +10,12 @@ struct Explosion
 {
 	float x, y, z, radius;
 	std::unordered_set<TilePos> affectedTiles;
-	int32_t field_28, field_2C;
-	bool_t setFire;
+	bool setFire;
 	Entity* entity;
 	Random random;
 	Level* level;
 
-	Explosion(Level*, Entity*, float, float, float, float);
+	Explosion(Level* level, Entity* e, float x, float y, float z, float r);
 	void explode();
 	void finalizeExplosion();
 };

@@ -51,33 +51,25 @@ struct BowItem: Item
 	virtual int32_t getUseAnimation() const {
 		return 4;
 	}
-	virtual void releaseUsing(ItemInstance* a2, Level* a3, Player* a4, int32_t a5) {
-		float LaunchPower; // s16
-		float f; // r0
-		Arrow* v10; // r6
-		LaunchPower = this->_getLaunchPower(a5);
-		if (LaunchPower >= 0.1) {
-			if (!a4->abilities.instabuild) {
-				a2->hurtAndBreak(1, a4);
-				if (!a2->count) {
-					a4->inventory->clearSlot(a4->inventory->selectedSlot);
-				}
-				a4->inventory->removeResource(Item::arrow->itemID);
-			}
-			f = Item::random.nextFloat();
-			a3->playSound(a4, "random.bow", 1.0, (float) ((1.0 / (float) (((float) ((f * 0.4)) + 1.2)))) + (float) ((LaunchPower * 0.5)));
-			if (!a3->isClient) {
-				v10 = new Arrow(a3, a4, LaunchPower + LaunchPower);
-				if (LaunchPower == 1.0) {
-					v10->critical = 1;
-				}
-				a3->addEntity(v10);
-			}
+	virtual void releaseUsing(ItemInstance* a2, Level* level, Player* player, int32_t a5) {
+		float lp = this->_getLaunchPower(a5);
+		if(lp < 0.1f) return;
+		if (!player->abilities.instabuild) {
+			a2->hurtAndBreak(1, player);
+			if (a2->count == 0) player->inventory->clearSlot(player->inventory->selectedSlot);
+			player->inventory->removeResource(Item::arrow->itemID);
+		}
+
+		level->playSound(player, "random.bow", 1, (lp * 0.5f) + (1 / ((Item::random.nextFloat() * 0.4f) + 1.2f)));
+		if (!level->isClient) {
+			Arrow* v10 = new Arrow(level, player, lp*2);
+			if (lp == 1) v10->critical = 1;
+			level->addEntity(v10);
 		}
 	}
 	virtual int32_t getAnimationFrameFor(Mob* a2) const {
 		int32_t dur = a2->getUseItemDuration();
-		if (dur) return (int32_t) ((float) (((float) ((this->_getLaunchPower(dur) * 0.99)) * (float) (this->field_C)))) + 1;
+		if (dur) return (int32_t) ((this->_getLaunchPower(dur) * 0.99f) * this->field_C) + 1;
 
 		return 0;
 	}

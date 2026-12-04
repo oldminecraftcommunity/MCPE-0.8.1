@@ -39,7 +39,7 @@ void OptionsGroup::setupPositions() {
 	}
 }
 void OptionsGroup::createToggle(const Options::Option* a2, Minecraft* a3) {
-	ImageDef idef("gui/touchgui.png", 0, 0, 160, 206, 38, 20);
+	ImageDef idef("gui/touchgui.png", 0, 0, IntRectangle(160, 206, 38, 20));
 	/*idef.initialized = 1;
 	idef.texture = "";
 	idef.xOff = 0;
@@ -50,9 +50,9 @@ void OptionsGroup::createToggle(const Options::Option* a2, Minecraft* a3) {
 	idef.texYStart = 206;
 	idef.texWidth = 38;
 	idef.texHeight = 20;
-	idef.texture = "gui/touchgui.png";*/
+	idef.texture = "gui/touchgui.png";
 	idef.width = 38;
-	idef.height = 20;
+	idef.height = 20;*/
 	std::shared_ptr<OptionButton> v9(new OptionButton(a2));
 	v9->updateImage(&a3->options);
 	v9->setImageDef(idef, 1);

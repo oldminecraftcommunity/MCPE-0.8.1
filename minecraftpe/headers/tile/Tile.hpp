@@ -224,9 +224,9 @@ struct Tile{
 	virtual float getBrightness(LevelSource*, int32_t, int32_t, int32_t);
 	virtual bool_t shouldRenderFace(LevelSource*, int32_t, int32_t, int32_t, int32_t);
 	virtual const TextureUVCoordinateSet* getTexture(int32_t);
-	virtual const TextureUVCoordinateSet* getTexture(int32_t, int32_t);
+	virtual const TextureUVCoordinateSet* getTexture(int32_t side, int32_t);
 	virtual const TextureUVCoordinateSet* getTexture(LevelSource*, int32_t, int32_t, int32_t, int32_t);
-	virtual const TextureUVCoordinateSet* getCarriedTexture(int32_t, int32_t);
+	virtual const TextureUVCoordinateSet* getCarriedTexture(int32_t side, int32_t);
 	virtual AABB* getAABB(Level*, int32_t, int32_t, int32_t);
 	virtual void addAABBs(Level*, int32_t, int32_t, int32_t, const AABB*, std::vector<AABB>&);
 	virtual AABB getTileAABB(Level*, int32_t, int32_t, int32_t);

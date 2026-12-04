@@ -10,9 +10,8 @@ struct BowlFoodItem: FoodItem
 	virtual ~BowlFoodItem() {
 	}
 	virtual ItemInstance useTimeDepleted(ItemInstance* a3, Level* a4, Player* player) {
-		ItemInstance v13 = FoodItem::useTimeDepleted(a3, a4, player);
-		ItemInstance v14(Item::bowl);
-		*a3 = v14; //TODO some weird loop
+		FoodItem::useTimeDepleted(a3, a4, player);
+		*a3 = ItemInstance(Item::bowl);
 		return ItemInstance(*a3);
 	}
 };

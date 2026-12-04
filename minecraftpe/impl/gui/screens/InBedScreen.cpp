@@ -15,7 +15,7 @@ void InBedScreen::render(int32_t a2, int32_t a3, float a4) {
 }
 void InBedScreen::init() {
 	this->leaveBedButton = new Touch::TButton(1, "Leave Bed", 0);
-	this->leaveBedButton->init(this->minecraft);
+	((Touch::TButton*)this->leaveBedButton)->init(this->minecraft);
 	this->buttons.push_back(this->leaveBedButton);
 	this->field_2C.push_back(this->leaveBedButton);
 }

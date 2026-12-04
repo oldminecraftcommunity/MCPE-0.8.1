@@ -83,23 +83,11 @@ struct FireTile : Tile{
 		return this->flammability[level->getTile(x, y, z)] > 0;
 	}
 	void checkBurn(Level* level, int32_t x, int32_t y, int32_t z, int32_t a6, Random* random) {
-		int32_t v11; // r11
-		int32_t v12; // r0
-		int32_t blockID; // r10
-		int32_t v14; // r11
-		int32_t v15; // r2
-		v11 = this->field_480[level->getTile(x, y, z)];
-		if ((int32_t) ((random->genrand_int32() % a6)) < v11) {
-			v12 = level->getTile(x, y, z);
-			blockID = Tile::tnt->blockID;
-			v14 = v12;
-			if ((random->genrand_int32() & 1) != 0) {
-				v15 = 0;
-			} else {
-				v15 = this->blockID;
-			}
-			level->setTile(x, y, z, v15, 3);
-			if (v14 == blockID) {
+		int v11 = this->field_480[level->getTile(x, y, z)];
+		if(random->nextInt(a6) < v11) {
+			int v12 = level->getTile(x, y, z);
+			level->setTile(x, y, z, random->nextInt(2) != 0 ? 0 : this->blockID, 3);
+			if (v12 == Tile::tnt->blockID) {
 				Tile::tnt->destroy(level, x, y, z, 1);
 			}
 		}

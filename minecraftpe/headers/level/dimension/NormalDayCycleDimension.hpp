@@ -1,24 +1,17 @@
 #pragma once
 #include <level/dimension/Dimension.hpp>
 #include <math.h>
+#include <math/Mth.hpp>
 
 struct NormalDayCycleDimension : Dimension{
-	int8_t field_54;
-	char align, align2, align3;
-
+	bool field_54 = 0;
 
 	virtual ~NormalDayCycleDimension(){}
 	virtual float getTimeOfDay(long a2, float a3) {
-		float v3; // s16
-		float v4; // s14
-		v3 = (float) (((float) (((float) ((a2 % 19200)) + a3)) / 19200.0)) - 0.25;
-		if (v3 < 0.0) {
-			v3 = v3 + 1.0;
-		}
-		if (v3 > 1.0) {
-			v3 = v3 - 1.0;
-		}
-		v4 = 1.0 - (cos((float) ((v3 * 3.1416))) + 1.0) * 0.5;
-		return v3 + (float) (((float) ((v4 - v3)) / 3.0));
+		float v3 = (((a2 % 19200) + a3) / 19200.0f) - 0.25f;
+		if (v3 < 0.0) v3 += 1;
+		if (v3 > 1.0) v3 -= 1;
+		float v4 = 1 - (cos(v3 * Mth::PI) + 1) * 0.5f;
+		return v3 + ((v4 - v3) / 3);
 	}
 };

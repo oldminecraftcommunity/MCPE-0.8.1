@@ -7,5 +7,5 @@ struct ScreenChooser{
 	struct Minecraft* minecraft;
 
 	Screen* createScreen(ScreenId);
-	void setScreen(ScreenId);
+	Screen* setScreen(ScreenId);
 };

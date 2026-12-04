@@ -7,7 +7,7 @@
 struct ByteTag : public Tag{
 	char value;
 
-	ByteTag(const std::string& s, int8_t v) : Tag(s){
+	ByteTag(const std::string& s, char v) : Tag(s){
 		this->value = v;
 	}
 	ByteTag(const std::string& s)

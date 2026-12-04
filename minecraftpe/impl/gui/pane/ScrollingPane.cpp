@@ -8,7 +8,7 @@ ScrollingPane::ScrollingPane(int32_t a2, const IntRectangle& a3, const IntRectan
 	: GuiComponent()
 	, field_2C(a3)
 	, field_3C(a4)
-	, field_4C({0, 0, 1, 1})
+	, field_4C()
 	, field_5C(1, a3.minX, a3.minY, a3.minX + a3.width, a3.minY + a3.height)
 	, field_74(1, a3.minX, a3.minY, a3.minX + a3.width, a3.minY + a3.height)
 	, _contentOffset(0, 0, 0)
@@ -31,7 +31,7 @@ ScrollingPane::ScrollingPane(int32_t a2, const IntRectangle& a3, const IntRectan
 	this->field_AC = 0;
 	this->field_B0 = 0;
 	this->field_98 = -1;
-	this->field_D0 = 0.95;
+	this->field_D0 = 0.95f;
 	this->field_BC = 0;
 	this->field_C0 = 0;
 	this->field_C4 = 0;

@@ -31,10 +31,10 @@ void OptionsScreen::closeScreen() {
 int32_t OptionsScreen::createCategoryButton(int32_t a2, int32_t a3, struct ImageDef& a4, int32_t a5, int32_t a6, int32_t a7, int32_t a8) {
 	ImageButton* v12 = new CategoryButton(a2, this->field_7C, this->field_80, (Button**)&this->highlightedCategory);
 	a4.initialized = 1;
-	a4.texXStart = a5;
-	a4.texYStart = a6;
-	a4.texWidth = 28;
-	a4.texHeight = 28;
+	a4.tex.minX = a5;
+	a4.tex.minY = a6;
+	a4.tex.width = 28;
+	a4.tex.height = 28;
 	v12->posX = a7;
 	v12->posY = a8;
 	v12->setImageDef(a4, 1);

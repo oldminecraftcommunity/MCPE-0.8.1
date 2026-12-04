@@ -3,18 +3,13 @@
 #include <Minecraft.hpp>
 #include <gui/buttons/Touch_TButton.hpp>
 #include <string.h>
-
-namespace Touch {
-	struct TButton;
-}
-
 struct InvalidLicenseScreen: Screen
 {
 	int32_t err;
 	std::string field_58, field_5C, field_60;
-	Touch::TButton* okButton;
-	Touch::TButton* buyButton;
-	int8_t field_6C, field_6D, field_6E, field_6F;
+	Button* okButton;
+	Button* buyButton;
+	bool field_6C;
 	int32_t field_70;
 
 	InvalidLicenseScreen(int32_t err, int8_t v8) {
@@ -40,8 +35,8 @@ struct InvalidLicenseScreen: Screen
 		uint32_t err; // r6
 		this->okButton = new Touch::TButton(1, "Ok", 0);
 		this->buyButton = new Touch::TButton(2, "Buy", 0);
-		this->okButton->init(this->minecraft);
-		this->buyButton->init(this->minecraft);
+		((Touch::TButton*)this->okButton)->init(this->minecraft);
+		((Touch::TButton*)this->buyButton)->init(this->minecraft);
 		if (this->field_6C) {
 			this->okButton->text = "Quit";
 		}
@@ -65,19 +60,9 @@ struct InvalidLicenseScreen: Screen
 		}
 	}
 	virtual void setupPositions() {
-		Touch::TButton* okButton; // r1
-		Touch::TButton* buyButton; // r2
-		Touch::TButton* v3; // r3
-		int32_t v4; // r2
-		okButton = this->okButton;
-		buyButton = this->buyButton;
 		this->field_70 = this->height / 5 - 18;
-		buyButton->width = 200;
-		okButton->width = 200;
-		v3 = this->okButton;
-		v4 = (this->width - v3->width) / 2;
-		this->buyButton->posX = v4;
-		v3->posX = v4;
+		this->okButton->width = this->buyButton->width = 200;
+		this->okButton->posX = this->buyButton->posX = (this->width - this->okButton->width) / 2;
 		this->buyButton->posY = this->field_70 + 84;
 		this->okButton->posY = this->buyButton->posY + this->buyButton->height + 4;
 		if (!this->field_6C) {

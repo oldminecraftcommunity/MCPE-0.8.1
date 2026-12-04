@@ -6,28 +6,30 @@
 
 MCOInviteListItemElement::MCOInviteListItemElement(std::string a2, ManageMCOServerScreen& a3, void (ManageMCOServerScreen::*a4)(const std::string&))
 	: GuiElementContainer(0, 1, 0, 0, 24, 24) {
-	int32_t a5; //???
 	this->friendSearchCompleted = 0;
 	this->field_3C = a2;
 	this->field_40 = 0;
 	this->field_44 = 0;
 	this->field_48 = &a3;
 	this->field_4C = a4;
-	this->field_50 = a5;
-	ImageDef v10;
+	ImageDef v10("gui/gui.png", 0, 0, IntRectangle(182, 10, 11, 11));
+	/*
+	TODO this is the correct order to initialize ImageDef
+	the current version doesnt seem to match
+	maybe xOff,yOff and width and height are part of some different struct?
 	v10.xOff = 0;
 	v10.yOff = 0;
 	v10.texture = "";
 	v10.initialized = 1;
 	v10.width = 16.0;
 	v10.height = 16.0;
-	v10.texXStart = 182;
-	v10.texYStart = 10;
-	v10.texWidth = 11;
-	v10.texHeight = 11;
+	v10.tex.minX = 182;
+	v10.tex.minY = 10;
+	v10.tex.width = 11;
+	v10.tex.height = 11;
 	v10.texture = "gui/gui.png";
 	v10.width = 11.0;
-	v10.height = 11.0;
+	v10.height = 11.0;*/
 	this->field_40 = new ImageButton(0, "");
 	this->field_40->setImageDef(v10, 1);
 	this->field_40->setActiveAndVisibility(0, 0);

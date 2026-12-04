@@ -10,17 +10,12 @@ MinecartItem::MinecartItem(int32_t a2, int32_t a3)
 }
 
 bool_t MinecartItem::useOn(ItemInstance* item, Player* player, struct Level* level, int32_t x, int32_t y, int32_t z, int32_t face, float fx, float fy, float fz) {
-	int32_t v14;   // r0
-	bool_t result; // r0
-
-	v14 = level->getTile(x, y, z);
-	result = BaseRailTile::isRail(v14);
-	if(result) {
+	if(BaseRailTile::isRail(level->getTile(x, y, z))) {
 		if(!level->isClient) {
-			level->addEntity(Minecart::createMinecart(level, (float)x + 0.5, (float)y + 0.5, (float)z + 0.5, this->type));
+			level->addEntity(Minecart::createMinecart(level, x + 0.5f, y + 0.5f, z + 0.5f, this->type));
 		}
-		result = 1;
 		--item->count;
+		return 1;
 	}
-	return result;
+	return 0;
 }

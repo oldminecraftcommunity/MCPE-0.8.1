@@ -279,10 +279,10 @@ void CreativeInventoryScreen::init()
 	v18.height = 18.0;
 	v18.width = 18.0;
 	v18.initialized = 1;
-	v18.texXStart = 60;
-	v18.texYStart = 0;
-	v18.texWidth = 18;
-	v18.texHeight = 18;
+	v18.tex.minX = 60;
+	v18.tex.minY = 0;
+	v18.tex.width = 18;
+	v18.tex.height = 18;
 
 	ImageWithBackground* v5 = new ImageWithBackground(5);
 	v5->init(this->minecraft->texturesPtr, this->field_58, this->field_58, a5, a5, 2, 2, "gui/spritesheet.png");

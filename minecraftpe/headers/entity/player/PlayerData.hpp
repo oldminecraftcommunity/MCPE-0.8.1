@@ -9,9 +9,10 @@ struct PlayerData
 	float motX, motY, motZ;
 	float yaw, pitch;
 	float fallDistance;
-	int16_t fire, field_26;
+	int16_t fire, air;
 	bool_t onGround;
-	char align1, align2, align3;
+	int32_t field_2C[9];
+
 	PlayerData() {
 		this->x = 0;
 		this->y = 0;
@@ -20,14 +21,6 @@ struct PlayerData
 		this->motY = 0;
 		this->motZ = 0;
 	}
-	/*
-	 * this->playerData.x = 0.0;
-	this->playerData.y = 0.0;
-	this->playerData.z = 0.0;
-	this->playerData.motX = 0.0;
-	this->playerData.motY = 0.0;
-	this->playerData.motZ = 0.0;
-	*/
 
 	void loadPlayer(Player* a2) const {
 		float x; // s15
@@ -120,7 +113,7 @@ struct PlayerData
 		a2->yaw = yaw;
 		a2->fallDistance = this->fallDistance;
 		a2->fire = this->fire;
-		a2->air = this->field_26;
+		a2->air = this->air;
 		a2->onGround = this->onGround;
 		a2->setPos(this->x, this->y, this->z);
 	}

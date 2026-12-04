@@ -131,21 +131,13 @@ void FillingContainer::compressLinkedSlotList(int32_t a2) {
 	}
 }
 bool_t FillingContainer::contains(ItemInstance* a2) const{
-	uint32_t i;		  // r4
-	ItemInstance* v5; // r0
-
-	for(i = 0;; ++i) {
-		if(i >= this->items.size()) {
-			return 0;
-		}
-		v5 = this->items[i];
-		if(v5) {
-			if(ItemInstance::matches(v5, a2)) {
-				break;
-			}
+	for(int i = 0; i < this->items.size(); ++i) {
+		ItemInstance* v5 = this->items[i];
+		if(v5 && v5->matches(a2)) {
+			return 1;
 		}
 	}
-	return 1;
+	return 0;
 }
 void FillingContainer::dropAll(bool_t a2) {
 	uint32_t i; // r4
@@ -353,21 +345,12 @@ bool_t FillingContainer::linkEmptySlot(int32_t a2) {
 	return 0;
 }
 bool_t FillingContainer::linkSlot(int32_t a2, int32_t a3) {
-	if(a2 < 0) {
-		return 0;
-	}
-	if(a2 >= this->getLinkedSlotsCount()) {
-		return 0;
-	}
-	if(a3 < this->getLinkedSlotsCount()) {
-		return 0;
-	}
-	if(a3 >= this->getContainerSize()) {
-		return 0;
-	}
-	if(a3 == this->linkedSlots[a2].field_0) {
-		return 0;
-	}
+	if(a2 < 0) return 0;
+	if(a2 >= this->getLinkedSlotsCount()) return 0;
+	if(a3 < this->getLinkedSlotsCount()) return 0;
+	if(a3 >= this->getContainerSize()) return 0;
+	if(a3 == this->linkedSlots[a2].field_0) return 0;
+
 	this->linkedSlots[a2].field_0 = a3;
 	return 1;
 }
@@ -489,39 +472,19 @@ bool_t FillingContainer::removeResource(int32_t a2) {
 	return 0;
 }
 void FillingContainer::replace(std::vector<ItemInstance> a2, int32_t a3) {
-	int32_t v6;		   // r3
-	int32_t v7;		   // r3
-	int32_t slotCnt;   // r7
-	int32_t v9;		   // r0
-	int32_t v10;	   // r9
-	int32_t i;		   // r4
-	ItemInstance* v12; // r2
-
 	this->clearInventory(-1);
-	v6 = a2.size();
-	if(a3 >= 0) {
-		v7 = v6;
-		//-858993459 * v6;
-		if(a3 >= v7) {
-			a3 = v7;
-		}
-	} else {
-		a3 = v6;
-		//-858993459 * v6;
+	if(a3 < 0) {
+		a3 = a2.size();
+	} else if(a3 >= a2.size()) {
+		a3 = a2.size();
 	}
-	slotCnt = this->getLinkedSlotsCount();
-	v9 = this->getContainerSize() - slotCnt;
-	if(v9 >= a3) {
-		v10 = a3;
-	} else {
-		v10 = v9;
-	}
-	for(i = 0; i < v10; ++i) {
-		if(a2[i].isNull()) {
-			v12 = 0;
-		} else {
-			v12 = &a2[i];
-		}
+
+	int slotCnt = this->getLinkedSlotsCount();
+	int v9 = this->getContainerSize() - slotCnt;
+	int v10 = v9 >= a3 ? a3 : v9;
+
+	for(int i = 0; i < v10; ++i) {
+		ItemInstance* v12 = a2[i].isNull() ? 0 : &a2[i];
 		this->replaceSlot(i + slotCnt, v12);
 	}
 }

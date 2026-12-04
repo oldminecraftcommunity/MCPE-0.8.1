@@ -563,18 +563,18 @@ bool_t Tile::shouldRenderFace(LevelSource* level, int32_t x, int32_t y, int32_t 
 	}
 	return 1;
 }
-const TextureUVCoordinateSet* Tile::getTexture(int32_t) {
+const TextureUVCoordinateSet* Tile::getTexture(int32_t side) {
 	return &this->textureUV;
 }
-const TextureUVCoordinateSet* Tile::getTexture(int32_t a2, int32_t a3) {
-	return this->getTexture(a2);
+const TextureUVCoordinateSet* Tile::getTexture(int32_t side, int32_t meta) {
+	return this->getTexture(side);
 }
-const TextureUVCoordinateSet* Tile::getTexture(LevelSource* level, int32_t x, int32_t y, int32_t z, int32_t a6) {
+const TextureUVCoordinateSet* Tile::getTexture(LevelSource* level, int32_t x, int32_t y, int32_t z, int32_t side) {
 	int32_t meta = level->getData(x, y, z);
-	return this->getTexture(a6, meta);
+	return this->getTexture(side, meta);
 }
-const TextureUVCoordinateSet* Tile::getCarriedTexture(int32_t a2, int32_t a3) {
-	return this->getTexture(a2, a3);
+const TextureUVCoordinateSet* Tile::getCarriedTexture(int32_t side, int32_t meta) {
+	return this->getTexture(side, meta);
 }
 AABB* Tile::getAABB(Level* level, int32_t x, int32_t y, int32_t z) {
 	this->aabb.minX = x + this->minX;

@@ -6,15 +6,16 @@ struct Minecraft;
 struct ScrolledSelectionList: GuiComponent
 {
 	Minecraft* minecraft;
-	float field_8, field_C;
-	int32_t field_10, field_14, field_18;
-	float field_1C, field_20;
-	int32_t field_24, field_28;
+	float startY, endY;
+	int32_t pxPerItemMaybe, width, height;
+	float maxX, minX;
+	/// field_24 is something related to mouseY(prevMouseY maybe? - although mouse pos is never assign to this field~(or maybe it is, need to recheck ScrolledSelectionList::render later))
+	/// name yDrag is taken from TexturePackSelectScreen(unobfuscated b1.2_02)
+	int32_t field_24, yDrag;
 	float field_2C, field_30, field_34;
 	int32_t field_38, field_3C;
-	bool_t renderSelection, field_41;
-	int8_t field_42, field_43;
-	int32_t field_44;
+	bool_t renderSelection, _renderHeader;
+	int32_t yAdd;
 
 	ScrolledSelectionList(Minecraft*, int32_t, int32_t, int32_t, int32_t, int32_t);
 	void renderDirtBackground();
@@ -37,6 +38,6 @@ struct ScrolledSelectionList: GuiComponent
 	}
 	virtual int32_t getItemAtPosition(int32_t, int32_t);
 	virtual float capYPosition();
-	virtual void render(int32_t, int32_t, float);
+	virtual void render(int32_t, int32_t my, float);
 	virtual void renderHoleBackground(float, float, int32_t, int32_t);
 };

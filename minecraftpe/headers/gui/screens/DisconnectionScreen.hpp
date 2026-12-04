@@ -7,7 +7,7 @@
 struct DisconnectionScreen: Screen
 {
 	std::string reason;
-	Touch::TButton* okButton;
+	Button* okButton;
 
 	DisconnectionScreen(const std::string& a2) : Screen(), reason(a2), okButton(0){
 	}
@@ -23,7 +23,7 @@ struct DisconnectionScreen: Screen
 	}
 	virtual void init() {
 		this->okButton = new Touch::TButton(1, "Ok", 0);
-		this->okButton->init(this->minecraft);
+		((Touch::TButton*)this->okButton)->init(this->minecraft);
 		this->buttons.push_back(this->okButton);
 		this->field_2C.push_back(this->okButton);
 		this->okButton->width = 128;

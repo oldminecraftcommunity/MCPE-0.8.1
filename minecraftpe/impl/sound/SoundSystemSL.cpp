@@ -7,10 +7,7 @@ SLObjectItf SoundSystemSL::objEngine = 0;
 Mutex SoundSystemSL::toRemoveMutex;
 std::vector<SLObjectItf> SoundSystemSL::toRemove;
 
-SoundSystemSL::SoundSystemSL(void) {
-	this->field_10 = 0;
-	this->playingSoundsCnt = 0;
-	this->field_28 = 1;
+SoundSystemSL::SoundSystemSL(void) : field_10(0), playingSoundsCnt(0), field_28(1) {
 	this->init();
 }
 SoundSystemSL::~SoundSystemSL(){

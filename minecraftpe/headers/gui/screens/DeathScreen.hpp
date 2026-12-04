@@ -1,12 +1,9 @@
 #pragma once
 #include <gui/Screen.hpp>
-namespace Touch {
-	struct TButton;
-}
 struct DeathScreen: Screen
 {
-	Touch::TButton *respawnButton, *quitButton;
-	int8_t field_5C, field_5D, field_5E, field_5F;
+	Button *respawnButton, *quitButton;
+	bool field_5C;
 	int32_t tickCounter;
 
 	DeathScreen();

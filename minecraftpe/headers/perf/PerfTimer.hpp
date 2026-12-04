@@ -20,11 +20,11 @@ struct PerfTimer
 		int32_t getColor() const {
 			return (Util::hashCode(this->sectionName) & 0xAAAAAA) + 4473924;
 		}
-		bool_t operator <(const PerfTimer::ResultField& a2) const {
-			if (this->field_0 == a2.field_0) {
-				return this->sectionName.compare(a2.sectionName);
+		bool_t operator<(const PerfTimer::ResultField& a2) const {
+			if (this->field_0 != a2.field_0) {
+				return this->field_0 > a2.field_0;
 			}
-			return this->field_0 > a2.field_0;
+			return this->sectionName > a2.sectionName;
 		}
 
 		PerfTimer::ResultField& operator=(PerfTimer::ResultField&& a2) = default;

@@ -1,9 +1,5 @@
 #pragma once
 #include <gui/Screen.hpp>
-namespace Touch {
-	struct TButton;
-}
-
 struct Button;
 
 struct ConfirmScreen: Screen
@@ -11,8 +7,8 @@ struct ConfirmScreen: Screen
 	Screen* parentScreen;
 	int32_t confirmId;
 	std::string questionText, infoText, confirmButtonText, cancelButtonText;
-	Touch::TButton* confirmButton;
-	Touch::TButton* cancelButton;
+	Button* confirmButton;
+	Button* cancelButton;
 
 	ConfirmScreen(Screen*, const std::string&, const std::string&, int32_t);
 	ConfirmScreen(Screen*, const std::string&, const std::string&, const std::string&, const std::string&, int32_t);

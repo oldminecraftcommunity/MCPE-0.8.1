@@ -10,34 +10,34 @@ NinePatchLayer* NinePatchLayer::exclude(int32_t a2){
 	return this->setExcluded((1 << a2) | this->excluded);
 }
 
-void NinePatchLayer::getPatchInfo(int32_t a2, int32_t a3, float& a4, float& a5, float& a6, float& a7){
+void NinePatchLayer::getPatchInfo(int32_t a2, int32_t a3, float& xMin, float& xMax, float& yMin, float& yMax){
 	switch(a2){
 		case 0:
-			a4 = 0;
-			a5 = this->patchDescription.field_20;
+			xMin = 0;
+			xMax = this->patchDescription.field_20;
 			break;
 		case 1:
-			a4 = this->patchDescription.field_20;
-			a5 = this->width2 - this->patchDescription.field_24;
+			xMin = this->patchDescription.field_20;
+			xMax = this->width2 - this->patchDescription.field_24;
 			break;
 		case 2:
-			a4 = this->width2 - this->patchDescription.field_24;
-			a5 = this->width2;
+			xMin = this->width2 - this->patchDescription.field_24;
+			xMax = this->width2;
 			break;
 	}
 
 	switch(a3){
 		case 0:
-			a6 = 0;
-			a7 = this->patchDescription.field_28;
+			yMin = 0;
+			yMax = this->patchDescription.field_28;
 			break;
 		case 1:
-			a6 = this->patchDescription.field_28;
-			a7 = this->height2 - this->patchDescription.field_2C;
+			yMin = this->patchDescription.field_28;
+			yMax = this->height2 - this->patchDescription.field_2C;
 			break;
 		case 2:
-			a6 = this->height2 - this->patchDescription.field_2C;
-			a7 = this->height2;
+			yMin = this->height2 - this->patchDescription.field_2C;
+			yMax = this->height2;
 			break;
 	}
 }
@@ -47,13 +47,13 @@ void NinePatchLayer::buildQuad(int32_t n){
 	int32_t v4 = n/3;
 	int32_t v5 = n%3;
 
-	cq->field_14 = *(&this->patchDescription.field_0 + v5);
-	cq->field_18 = *(&this->patchDescription.field_4 + v5);
-	cq->field_1C = *(&this->patchDescription.field_10 + v4);
-	cq->field_20 = *(&this->patchDescription.field_14 + v4);
-	cq->field_10 = 0;
+	cq->txMin = this->patchDescription.textureX[v5];
+	cq->txMax = this->patchDescription.textureX[v5 + 1];
+	cq->tyMin = this->patchDescription.textureY[v4];
+	cq->tyMax = this->patchDescription.textureY[v4+1];
+	cq->z = 0;
 
-	this->getPatchInfo(v5, v4, cq->field_0, cq->field_4, cq->field_8, cq->field_C);
+	this->getPatchInfo(v5, v4, cq->xMin, cq->xMax, cq->yMin, cq->yMax);
 }
 
 void NinePatchLayer::setSize(float w, float h){
@@ -69,20 +69,16 @@ void NinePatchLayer::setSize(float w, float h){
 	}
 }
 
-NinePatchLayer::NinePatchLayer(const NinePatchDescription& desc, const std::string& str, Textures* tex, float w, float h) : GuiElement(1, 1, 0, 0, 24, 24), patchDescription(desc){
-	this->width2 = -1;
-	this->height2 = -1;
-	this->field_64 = str;
-	this->textures = tex;
-	this->excluded = 0;
+NinePatchLayer::NinePatchLayer(const NinePatchDescription& desc, const std::string& str, Textures* tex, float w, float h) :
+	GuiElement(1, 1, 0, 0, 24, 24), patchDescription(desc), width2(-1), height2(-1), field_64(str), textures(tex), excluded(0){
 	this->setSize(w, h);
 }
 
 void NinePatchLayer::d(Tesselator& t, const NinePatchLayer::CachedQuad& q){
-	t.vertexUV(q.field_0, q.field_C, q.field_10, q.field_14, q.field_20);
-	t.vertexUV(q.field_4, q.field_C, q.field_10, q.field_18, q.field_20);
-	t.vertexUV(q.field_4, q.field_8, q.field_10, q.field_18, q.field_1C);
-	t.vertexUV(q.field_0, q.field_8, q.field_10, q.field_14, q.field_1C);
+	t.vertexUV(q.xMin, q.yMax, q.z, q.txMin, q.tyMax);
+	t.vertexUV(q.xMax, q.yMax, q.z, q.txMax, q.tyMax);
+	t.vertexUV(q.xMax, q.yMin, q.z, q.txMax, q.tyMin);
+	t.vertexUV(q.xMin, q.yMin, q.z, q.txMin, q.tyMin);
 }
 void NinePatchLayer::draw(struct Tesselator& t, float x, float y){
 	this->textures->loadAndBindTexture(this->field_64);

@@ -30,7 +30,7 @@ struct FoodItem: Item
 	virtual ItemInstance useTimeDepleted(ItemInstance* a2, Level* level, Player* player) {
 		--a2->count;
 		player->heal(this->healAmount);
-		level->playSound(player, "random.burp", 0.5, level->random.nextFloat()*0.1 + 0.9);
+		level->playSound(player, "random.burp", 0.5f, level->random.nextFloat()*0.1f + 0.9f);
 		return ItemInstance(*a2);
 	}
 	virtual int32_t getUseAnimation() const {

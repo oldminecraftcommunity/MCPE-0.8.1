@@ -17,25 +17,18 @@ struct LiquidTileDynamic: LiquidTile
 		return v9 != this->material && v9 != Material::lava && !this->isWaterBlocking(level, x, y, z);
 	}
 	int32_t getHighest(Level* level, int32_t x, int32_t y, int32_t z, int32_t oldhigh) {
-		int32_t v7; // r4
-		int32_t depth; // r0
-		v7 = oldhigh;
-		depth = this->getDepth(level, x, y, z);
+		int depth = this->getDepth(level, x, y, z);
 		if (depth >= 0) {
-			if (depth) {
-				if (depth > 7) {
-					depth = 0;
-				}
-			} else {
+			if(depth == 0) {
 				++this->field_D8;
+			} else if(depth > 7) {
+				depth = 0;
 			}
-			if (oldhigh < 0) {
-				return depth;
-			} else if (oldhigh >= depth) {
-				return depth;
-			}
+
+			if(oldhigh < 0) oldhigh = depth;
+			if(oldhigh >= depth) oldhigh = depth;
 		}
-		return v7;
+		return oldhigh;
 	}
 	int32_t getSlopeDistance(Level* level, int32_t x, int32_t y, int32_t z, int32_t a6, int32_t a7) {
 		int32_t v11; // r4
@@ -153,22 +146,13 @@ struct LiquidTileDynamic: LiquidTile
 		return this->field_DC;
 	}
 	bool_t isWaterBlocking(Level* level, int32_t x, int32_t y, int32_t z) {
-		Tile* v5; // r4
-		v5 = Tile::tiles[level->getTile(x, y, z)];
-		if (!v5) {
-			return 0;
-		}
-		if (v5 == Tile::door_wood || v5 == Tile::sign || v5 == Tile::ladder || v5 == Tile::reeds) {
-			return 1;
-		}
-		if (v5->getThickness() > 0.0) {
-			return 0;
-		}
-		if (v5->material->blocksMotion()) {
-			return 1;
-		} else {
-			return v5->material->isSolid();
-		}
+		Tile* v5 = Tile::tiles[level->getTile(x, y, z)];
+		if(!v5) return 0;
+		if(v5 == Tile::door_wood || v5 == Tile::sign || v5 == Tile::ladder || v5 == Tile::reeds) return 1;
+		if(v5->getThickness() > 0.0) return 0;
+		const Material* mat = v5->material;
+		if (mat->blocksMotion()) return 1;
+		return mat->isSolid();
 	}
 	void setStatic(Level* level, int32_t x, int32_t y, int32_t z) {
 		int32_t v9; // r0

@@ -7,7 +7,7 @@
 #include <rendering/Tesselator.hpp>
 
 BuyButton::BuyButton(int32_t n) : ImageButton(n, ""){
-	this->setImageDef(ImageDef("gui/gui.png", 0, 0, 75, 21.711f, 64, 182, 190, 55), 1);
+	this->setImageDef(ImageDef("gui/gui.png", 0, 0, 75, 21.711f, IntRectangle(64, 182, 190, 55)), 1);
 }
 
 void BuyButton::render(Minecraft* mc, int32_t x, int32_t y){
@@ -55,11 +55,11 @@ void BuyButton::render(Minecraft* mc, int32_t x, int32_t y){
 			if(td){
 				float width = td->image.width;
 				float v23 = (v13+v14) + v17;
-				int32_t v24 = this->image.texYStart;
-				float v25 = (float)this->image.texXStart/width;
-				float v26 = (float)(this->image.texXStart + this->image.texWidth) / width;
+				int32_t v24 = this->image.tex.minY;
+				float v25 = (float)this->image.tex.minX/width;
+				float v26 = (float)(this->image.tex.minX + this->image.tex.width) / width;
 				float height = (float) td->image.height;
-				float v28 = (float)(v24 + this->image.texHeight) / height;
+				float v28 = (float)(v24 + this->image.tex.height) / height;
 				float v29 = (float)((float)v15 + (float)v16) + v18;
 				float v30 = v29 - v20;
 

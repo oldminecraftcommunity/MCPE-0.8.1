@@ -15,10 +15,10 @@ struct Bush : Tile{
 		this->setTicking(1);
 		this->setShape(0.3f, 0.0f, 0.3f, 0.7f, 0.6f, 0.7f);
 	}
-	bool_t checkAlive(Level* level, int32_t x, int32_t y, int32_t z) {
-		if(this->canSurvive(level, x, y, z)) return 1;
+	void checkAlive(Level* level, int32_t x, int32_t y, int32_t z) {
+		if(this->canSurvive(level, x, y, z)) return;
 		this->spawnResources(level, x, y, z, level->getData(x, y, z));
-		return level->setTile(x, y, z, 0, 3);
+		level->setTile(x, y, z, 0, 3);
 	}
 	virtual ~Bush() {
 	}

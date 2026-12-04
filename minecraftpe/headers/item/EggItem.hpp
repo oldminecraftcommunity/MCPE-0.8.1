@@ -16,7 +16,7 @@ struct EggItem: Item
 		if (!player->abilities.instabuild) {
 			--item->count;
 		}
-		level->playSound(player, "random.bow", 0.5, 0.5 / (float) (((float) ((Item::random.nextFloat() * 0.4)) + 0.8)));
+		level->playSound(player, "random.bow", 0.5f, 0.4f / ((Item::random.nextFloat() * 0.4f) + 0.8f));
 		if (!level->isClient) {
 			level->addEntity(new ThrownEgg(level, player));
 		}

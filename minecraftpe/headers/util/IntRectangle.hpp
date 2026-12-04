@@ -7,5 +7,11 @@ struct IntRectangle{
 
 	IntRectangle(int minX, int minY, int width, int height) : minX(minX), minY(minY), width(width), height(height) {
 	}
+	IntRectangle()
+		: minX(0)
+		, minY(0)
+		, width(1)
+		, height(1) {
+	}
 	//TODO might have default constructor that calls IntRectangle(0, 0, 1, 1)
 };

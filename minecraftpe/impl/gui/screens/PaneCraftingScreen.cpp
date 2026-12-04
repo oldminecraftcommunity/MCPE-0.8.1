@@ -23,7 +23,7 @@
 static NinePatchLayer* _D6E06298;
 PaneCraftingScreen::PaneCraftingScreen(int32_t a2)
 	: closeButton(2, "")
-	, craftButton(1), field_184(0, 0, 1, 1) {
+	, craftButton(1), field_184() {
 	this->field_78 = -1;
 	this->field_7C = 0;
 	this->scrollingPane = 0;
@@ -298,11 +298,11 @@ void PaneCraftingScreen::init() {
 	a2.height = 18.0;
 	a2.width = 18.0;
 	a2.initialized = 1;
-	a2.texXStart = 60;
+	a2.tex.minX = 60;
 	a2.xOff = 0;
-	a2.texWidth = 18;
-	a2.texHeight = 18;
-	a2.texYStart = 0;
+	a2.tex.width = 18;
+	a2.tex.height = 18;
+	a2.tex.minY = 0;
 	this->closeButton.setImageDef(a2, 1);
 	this->closeButton.field_64 = 0;
 	this->craftButton.init(this->minecraft->texturesPtr);
@@ -352,10 +352,10 @@ void PaneCraftingScreen::setupPositions() {
 		a2.width = (float)v7;
 		a2.texture = "gui/spritesheet.png";
 		a2.initialized = 1;
-		a2.texXStart = 32 * (v10 / 2);
-		a2.texYStart = 32 * ((v10 & 1) + 2);
-		a2.texWidth = 32;
-		a2.texHeight = 32;
+		a2.tex.minX = 32 * (v10 / 2);
+		a2.tex.minY = 32 * ((v10 & 1) + 2);
+		a2.tex.width = 32;
+		a2.tex.height = 32;
 		v9->setImageDef(a2, 0);
 	}
 	this->craftButton.posX = this->width - 95;

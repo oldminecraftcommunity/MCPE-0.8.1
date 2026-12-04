@@ -6,9 +6,10 @@
 struct NinePatchLayer : GuiElement{
 
 	struct CachedQuad{
-		float field_0, field_4, field_8, field_C;
-		float field_10, field_14, field_18, field_1C;
-		float field_20;
+		float xMin, xMax;
+		float yMin, yMax;
+		float z;
+		float txMin, txMax, tyMin, tyMax;
 	};
 
 	float width2, height2;

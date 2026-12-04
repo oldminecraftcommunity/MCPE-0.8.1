@@ -66,7 +66,7 @@ std::shared_ptr<GuiElement> PlayScreen::buildJoinRealmsScreen(bool_t a2) {
 	std::shared_ptr<Spinner> v37(new Spinner());
 	this->field_B4 = new Touch::TButton(6, a2 ? "OK" : "Cancel", 0);
 	this->buttons.push_back(this->field_B4);
-	this->field_B4->init(this->minecraft);
+	((Touch::TButton*)this->field_B4)->init(this->minecraft);
 	v34->width = this->field_214->width;
 	v34->height = this->field_214->height;
 	this->field_B4->setupPositions();
@@ -82,7 +82,7 @@ std::shared_ptr<GuiElement> PlayScreen::buildJoinRealmsScreen(bool_t a2) {
 	this->field_B4->posY = v22 / 2 + 38;
 	v34->addChild(v35);
 	v34->addChild(std::shared_ptr<GuiElement>(this->field_B4));
-	//v34->addChild(a2 ? std::shared_ptr<GuiElement>(v36)) : std::shared_ptr<GuiElement>(v37));
+	v34->addChild(a2 ? std::shared_ptr<GuiElement>(v36) : std::shared_ptr<GuiElement>(v37));
 	v33->clearAll();
 	v33->addChild(v34);
 	this->buttons.push_back(this->field_B4);

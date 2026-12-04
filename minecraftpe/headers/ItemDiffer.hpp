@@ -9,6 +9,7 @@ struct ItemDiffer
 	ItemInstance* items;
 
 	ItemDiffer(const std::vector<const ItemInstance*>& a2) {
+		this->field_4 = 0;
 		this->len = a2.size();
 		this->items = new ItemInstance[this->len];
 		for (int32_t i = 0; i < this->len; ++i) {
@@ -19,8 +20,9 @@ struct ItemDiffer
 			}
 		}
 	}
-	void getDiff(const std::vector<const ItemInstance*>& a2, std::vector<int32_t>& a3) {
+	int getDiff(const std::vector<const ItemInstance*>& a2, std::vector<int32_t>& a3) {
 		int32_t len = a2.size();
+		int ret = len - this->len;
 		if (len < this->len) {
 			len = this->len;
 		}
@@ -29,6 +31,7 @@ struct ItemDiffer
 				a3.push_back(i);
 			}
 		}
+		return ret;
 	}
 
 };

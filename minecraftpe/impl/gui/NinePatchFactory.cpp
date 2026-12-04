@@ -11,7 +11,7 @@ NinePatchFactory::NinePatchFactory(Textures* tex, const std::string& data) : tex
 	}
 }
 
-NinePatchLayer* NinePatchFactory::createSymmetrical(const IntRectangle& rect, int32_t a, int32_t b, float c, float d){
-	NinePatchDescription desc = NinePatchDescription::createSymmetrical(this->width, this->height, rect, a, b);
-	return new NinePatchLayer(desc, this->imagePath, this->textures, c, d);
+NinePatchLayer* NinePatchFactory::createSymmetrical(const IntRectangle& tex, int32_t xStart, int32_t yStart, float w, float h){
+	NinePatchDescription desc = NinePatchDescription::createSymmetrical(this->width, this->height, tex, xStart, yStart);
+	return new NinePatchLayer(desc, this->imagePath, this->textures, w, h);
 }

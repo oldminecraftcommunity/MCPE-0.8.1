@@ -78,7 +78,7 @@ void SoundSystemAL::removeStoppedSounds(void) {
 		}
 	}
 }
-void SoundSystemAL::setListenerPos(float a, float b, float c) {
+void SoundSystemAL::setListenerPos(float x, float y, float z) {
 
 }
 void SoundSystemAL::setListenerAngle(float a) {

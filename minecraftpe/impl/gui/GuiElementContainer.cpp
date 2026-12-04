@@ -2,8 +2,8 @@
 #include <algorithm>
 
 void GuiElementContainer::tick(Minecraft* mc) {
-	for(auto& k: this->children) {
-		k->tick(mc);
+	for(std::vector<std::shared_ptr<GuiElement>>::iterator it = this->children.begin(); it != this->children.end(); ++it) {
+		(*it)->tick(mc);
 	}
 }
 GuiElementContainer::GuiElementContainer(bool_t a2, bool_t a3, int32_t a4, int32_t a5, int32_t a6, int32_t a7)
@@ -83,7 +83,7 @@ void GuiElementContainer::keyboardNewChar(Minecraft* mc, std::string a3, bool_t 
 	}
 }
 void GuiElementContainer::removeChild(std::shared_ptr<GuiElement> a2) {
-	auto&& it = std::find(this->children.begin(), this->children.end(), a2);
+	auto it = std::find(this->children.begin(), this->children.end(), a2);
 	if(it != this->children.end()) {
 		this->children.erase(it);
 	}
@@ -97,6 +97,7 @@ void GuiElementContainer::clearAll() {
 	this->children.clear();
 }
 GuiElementContainer::~GuiElementContainer() {
+	this->children.clear();
 }
 
 

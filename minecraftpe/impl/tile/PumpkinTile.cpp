@@ -16,7 +16,7 @@ PumpkinTile::PumpkinTile(int32_t a2, bool_t lit)
 TextureUVCoordinateSet* PumpkinTile::getTexture(int32_t a2, int32_t a3) {
 	bool_t v4; // zf
 
-	if(a2 == 1 || !a2) {
+	if(a2 == 1 || a2 == 0) {
 		return &this->field_84;
 	}
 	if(a3 == 2) {

@@ -8,5 +8,5 @@ struct BedItem: Item
 	}
 	virtual ~BedItem() {
 	}
-	virtual bool_t useOn(ItemInstance *, Player *, Level *, int32_t, int32_t, int32_t, int32_t, float, float, float);
+	virtual bool_t useOn(ItemInstance*, Player*, Level*, int32_t x, int32_t y, int32_t z, int32_t, float, float, float);
 };

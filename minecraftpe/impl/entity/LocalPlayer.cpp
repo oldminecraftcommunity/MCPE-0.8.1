@@ -37,17 +37,10 @@
 
 LocalPlayer::LocalPlayer(Minecraft* a2, Level* a3, User* a4, int32_t a5, bool_t a6)
 	: Player(a3, a6)
-	, inventoryMenu(this->inventory) {
-	this->moveInput = 0;
-	this->allowAutojump = 1;
-	this->minecraft = a2;
-	this->currentItemID = -1;
-	this->currentItemMeta = -1;
-	this->lastSentHeadYaw = 1000000.0;
-	this->lastSentArmorHash = 0;
+	, moveInput(0), inventoryMenu(this->inventory), allowAutojump(1), minecraft(a2), currentItemID(-1), currentItemMeta(-1), lastSentHeadYaw(1000000), lastSentArmorHash(0)  {
 	this->dimension = a5;
 	this->_init();
-	if(a4) {
+	if(a4 && a4->username.size() != 0) {
 		this->username = a4->username;
 	}
 	this->inventoryMenu.setListener(this);
