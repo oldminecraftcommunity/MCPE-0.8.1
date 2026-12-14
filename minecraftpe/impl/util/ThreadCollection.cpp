@@ -2,6 +2,9 @@
 #include <util/Job.hpp>
 #include <unistd.h>
 #include <util/Worker.hpp>
+#ifdef __WIN32__
+#include <windows.h>
+#endif
 
 void ThreadCollection::processUIThread() {
 	std::unique_lock<std::mutex> lock;

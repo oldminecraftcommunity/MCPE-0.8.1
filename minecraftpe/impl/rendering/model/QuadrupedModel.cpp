@@ -9,11 +9,6 @@ QuadrupedModel::QuadrupedModel(int32_t a2, float a3, int32_t a4, int32_t a5)
 	, field_218(0, 16, a4, a5)
 	, field_298(0, 16, a4, a5)
 	, field_318(0, 16, a4, a5) {
-	this->field_0 = 0;
-	this->field_14 = 1;
-	this->riding = 0;
-	this->field_5 = 0;
-	AppPlatform::_singleton->addListener(this, 1.0); //inlined
 	this->field_398 = 8;
 	this->field_39C = 4;
 	this->field_18.setModel(this);
@@ -27,7 +22,7 @@ QuadrupedModel::QuadrupedModel(int32_t a2, float a3, int32_t a4, int32_t a5)
 	this->field_118.addBox(-5.0, -10.0, -7.0, 10, 16, 8, a3);
 	this->field_118.setPos(0.0, 17.0 - (float)a2, 2.0);
 	this->field_198.addBox(-2.0, 0.0, -2.0, 4, a2, 4, a3);
-	float v10 = 24.0 - (float)a2;
+	float v10 = 24.0f - (float)a2;
 	this->field_198.setPos(-3.0, v10, 7.0);
 	this->field_218.addBox(-2.0, 0.0, -2.0, 4, a2, 4, a3);
 	this->field_218.setPos(3.0, v10, 7.0);
