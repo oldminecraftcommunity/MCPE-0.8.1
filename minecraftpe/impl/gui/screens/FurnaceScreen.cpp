@@ -25,7 +25,7 @@ FurnaceScreen::FurnaceScreen(Player* a2, FurnaceTileEntity* a3): field_84(4, "")
 	this->field_50 = new FurnaceMenu(a3);
 	this->field_80 = 90.0;
 	this->field_1B8 = 0;
-	this->field_1FC = 0;
+	this->recheck = 0;
 	this->field_200 = 0;
 	this->resultIdMaybe = 0;
 	this->field_208 = 0;
@@ -38,27 +38,12 @@ FurnaceScreen::FurnaceScreen(Player* a2, FurnaceTileEntity* a3): field_84(4, "")
 	this->field_224 = 0;
 }
 bool_t FurnaceScreen::canMoveToFurnace(int32_t a2, const ItemInstance* a3) {
-	ItemInstance* v6; // r0
-	ItemInstance* v7; // r4
-	int32_t count;	  // r5
-
-	if(this->isAllowed(a2)) {
-		v6 = (ItemInstance*)this->tileEntity->getItem(this->field_200);
-		v7 = v6;
-		if(v6) {
-			if(!v6->isNull()) {
-				if(!ItemInstance::isStackable(a3, v7)) {
-					return 0;
-				}
-				count = v7->count;
-				if(count >= v7->getMaxStackSize()) {
-					return 0;
-				}
-			}
-		}
-		return 1;
+	if(!this->isAllowed(a2)) return 0;
+	ItemInstance* v6 = this->tileEntity->getItem(this->field_200);
+	if(v6 && !v6->isNull()) {
+		if(!ItemInstance::isStackable(a3, v6) || v6->count >= v6->getMaxStackSize()) return 0;
 	}
-	return 0;
+	return 1;
 }
 void FurnaceScreen::clearItems() {
 	for(int32_t i = 0; i < this->field_1CC.size(); ++i) {
@@ -122,12 +107,12 @@ bool_t FurnaceScreen::handleAddItem(int32_t a2, const ItemInstance* a3) {
 static int32_t _D67AD15C = -1;
 static int32_t _D67AD160 = -1;
 void FurnaceScreen::handleRenderPane(Touch::InventoryPane* a2, Tesselator& a3, int32_t a4, int32_t a5, float a6) {
-	int32_t v21, v22;
+	int32_t heldTime, heldId;
 	if(a2) {
 		a2->field_254 = -1;
-		if(a2->queryHoldTime(&v22, &v21)) {
-			_D67AD15C = v21;
-			const ItemInstance* v11 = this->field_1F0[v22];
+		if(a2->queryHoldTime(&heldId, &heldTime)) {
+			_D67AD15C = heldTime;
+			const ItemInstance* v11 = this->items[heldId];
 			if(v11) {
 				int32_t count = v11->count;
 				int32_t v14;
@@ -135,10 +120,10 @@ void FurnaceScreen::handleRenderPane(Touch::InventoryPane* a2, Tesselator& a3, i
 				else v14 = v11->count;
 
 				if(v14 > 1) {
-					if(this->canMoveToFurnace(v22, v11)) {
-						int32_t v16 = v22;
+					if(this->canMoveToFurnace(heldId, v11)) {
+						int32_t v16 = heldId;
 						float v17 = (float)(_D67AD15C - 200);
-						a2->field_254 = v22;
+						a2->field_254 = heldId;
 						a2->field_250 = 1;
 						int32_t v18 = 10 * count + 700;
 						float v19 = v17 / (float)v18;
@@ -188,7 +173,7 @@ ItemInstance FurnaceScreen::moveOver(const ItemInstance* a3, int32_t a4) {
 	int32_t esc = this->minecraft->player->inventory->getEmptySlotsCount();
 	if(this->minecraft->player->inventory->removeResource(v13)) {
 		int32_t esc2 = this->minecraft->player->inventory->getEmptySlotsCount();
-		this->field_1FC = this->field_1FC || (esc2 != esc);
+		this->recheck = this->recheck || (esc2 != esc);
 		return ItemInstance(v13);
 	}
 	return ItemInstance();
@@ -229,7 +214,7 @@ void FurnaceScreen::setupInventoryPane() {
 	if(this->field_1B8) {
 		delete this->field_1B8;
 	}
-	v3 = this->field_1F0.size();
+	v3 = this->items.size();
 	v4 = new Touch::InventoryPane(this, this->minecraft, this->field_1BC, this->field_1BC.width, 4.0, v3, 32, 4, 1);
 	this->field_1B8 = v4;
 	v4->field_248 = 0;
@@ -249,10 +234,10 @@ void FurnaceScreen::takeAndClearSlot(int32_t a2) {
 		this->minecraft->player->drop(&v10, 0);
 	}
 	int32_t esc2 = this->minecraft->player->inventory->getEmptySlotsCount();
-	this->field_1FC = this->field_1FC || (esc2 != esc);
+	this->recheck = this->recheck || (esc2 != esc);
 }
 void FurnaceScreen::updateItems() {
-	this->field_1F0.clear();
+	this->items.clear();
 	this->field_1E4.clear();
 	std::vector<CItem*> v18;
 	v18.assign(this->field_1CC.begin(), this->field_1CC.end());
@@ -264,19 +249,20 @@ void FurnaceScreen::updateItems() {
 			for(int j = 0; j < this->field_1CC.size(); ++j) {
 				if(v9->matches(&this->field_1CC[j]->field_0)) {
 					this->field_1E4.push_back(i);
-					this->field_1F0.push_back(v9);
+					this->items.push_back(v9);
 					goto LABEL_16;
 				}
 			}
 			for(int k = 0; k < this->field_1D8.size(); ++k){
 				if(v9->matches(&this->field_1D8[k]->field_0)) {
 					this->field_1E4.push_back(i);
-					this->field_1F0.push_back(v9);
+					this->items.push_back(v9);
 					goto LABEL_16;
 				}
 			}
 		}
-LABEL_16:;
+LABEL_16:
+		continue;
 	}
 }
 void FurnaceScreen::updateResult(const ItemInstance* a2) {
@@ -313,22 +299,24 @@ FurnaceScreen::~FurnaceScreen() {
 	if(this->tileEntity->field_34) delete this->tileEntity;
 }
 void FurnaceScreen::render(int32_t a2, int32_t a3, float a4) {
-	StopwatchNLast _swlast(5);
+	static StopwatchNLast _swlast(5);
 	this->updateResult(this->tileEntity->getItem(0));
 	this->field_208->draw(Tesselator::instance, 0, 0);
 	Screen::render(a2, a3, a4);
+
 	glDepthMask(0);
 	this->handleRenderPane(this->field_1B8, Tesselator::instance, a2, a3, a4);
 	glDepthMask(1u);
+
 	this->drawSlotItemAt(Tesselator::instance, this->tileEntity->getItem(this->field_F4.buttonID), this->field_F4.posX, this->field_F4.posY, this->field_F4.buttonID == this->field_200);
 	this->drawSlotItemAt(Tesselator::instance, this->tileEntity->getItem(this->field_124.buttonID), this->field_124.posX, this->field_124.posY, this->field_124.buttonID == this->field_200);
 	ItemInstance* v11 = this->tileEntity->getItem(this->field_154.buttonID);
 	this->drawSlotItemAt(Tesselator::instance, v11, this->field_154.posX, this->field_154.posY, this->field_154.buttonID == this->field_200);
 	if(!this->field_6C.isNull()) {
 		if(!v11 || v11->isNull()) {
-			ItemRenderer::renderGuiItemNew(this->minecraft->texturesPtr, &this->field_6C, 0, (float)this->field_154.posX + 7.0, (float)this->field_154.posY + 8.0, 1.0, 0.5, 1.0);
+			ItemRenderer::renderGuiItemNew(this->minecraft->texturesPtr, &this->field_6C, 0, (float)this->field_154.posX + 7.0f, (float)this->field_154.posY + 8.0f, 1.0f, 0.5f, 1.0f);
 		}
-		this->minecraft->font->drawWordWrap(this->field_68, (float)this->field_154.posX - 24.0, (float)(this->field_154.posY + this->field_154.height + 6), this->field_80, -986896, 1, 0);
+		this->minecraft->font->drawWordWrap(this->field_68, (float)this->field_154.posX - 24.0f, (float)(this->field_154.posY + this->field_154.height + 6), this->field_80, -986896, 1, 0);
 	}
 	this->minecraft->texturesPtr->loadAndBindTexture("gui/spritesheet.png");
 	int posY = this->field_154.posY;
@@ -435,10 +423,10 @@ void FurnaceScreen::setupPositions(){
 }
 void FurnaceScreen::tick() {
 	if(this->field_1B8) this->field_1B8->tick();
-	if(this->field_1FC) {
+	if(this->recheck) {
 		this->recheckRecipes();
 		this->setupInventoryPane();
-		this->field_1FC = 0;
+		this->recheck = 0;
 	}
 }
 bool_t FurnaceScreen::renderGameBehind() {
@@ -473,34 +461,32 @@ void FurnaceScreen::buttonClicked(Button* a2) {
 	}
 }
 bool_t FurnaceScreen::addItem(const Touch::InventoryPane* a2, int32_t a3) {
-	if(!this->field_1F0[a3]) {
-		return 0;
-	}
-	if(this->field_1F0[a3]->isNull()) return 0;
-	bool_t v11 = this->handleAddItem(this->field_200, this->field_1F0[a3]);
-	if(this->field_1FC) {
-		v11 = 1;
-	}
-	this->field_1FC = v11;
-	if(v11) {
-		if(this->player->inventory->getItem(this->field_1E4[a3])) {
-			for(int32_t i = 0; i < this->field_1E4.size(); ++i) {
-				if(!this->player->inventory->getItem(i)) {
-					a3 = i;
-					break;
+	if(this->items[a3] && !this->items[a3]->isNull()) {
+		bool_t v11 = this->handleAddItem(this->field_200, this->items[a3]);
+		if(this->recheck) v11 = 1;
+		this->recheck = v11;
+		if(this->recheck) {
+			if(this->player->inventory->getItem(this->field_1E4[a3])) {
+				for(int32_t i = 0; i < this->field_1E4.size(); ++i) {
+					if(this->player->inventory->getItem(i)) {
+						a3 = i;
+						break;
+					}
+					++a3;
 				}
-				++a3;
 			}
+			this->items[a3] = 0;
 		}
-		this->field_1F0[a3] = 0;
+		return 1;
 	}
-	return 1;
+	return 0;
+
 }
 bool_t FurnaceScreen::isAllowed(int32_t a2) {
 	ItemInstance* v3; // r4
 	int32_t v4;		  // r2
-	if(a2 < this->field_1F0.size()) {
-		v3 = (ItemInstance*)this->field_1F0[a2];
+	if(a2 < this->items.size()) {
+		v3 = (ItemInstance*)this->items[a2];
 		if(!v3) {
 			return 0;
 		}
@@ -516,5 +502,5 @@ bool_t FurnaceScreen::isAllowed(int32_t a2) {
 	return 0;
 }
 std::vector<const ItemInstance*> FurnaceScreen::getItems(const Touch::InventoryPane* a2) {
-	return std::vector<const ItemInstance*>(this->field_1F0); //TODO check
+	return std::vector<const ItemInstance*>(this->items); //TODO check
 }

@@ -12,9 +12,9 @@ struct ExternalFileLevelStorage: LevelStorage, ChunkStorage
 	RegionFile* regionFile;
 	int32_t field_1C;
 	Level* level;
-	int32_t field_24, field_28;
+	int32_t tickCounter, storageVersion;
 	std::list<UnsavedLevelChunk> field_2C;
-	int32_t field_34;
+	int32_t lastEntitiesSaved;
 
 	ExternalFileLevelStorage(const std::string&, const std::string&);
 	static bool_t readLevelData(const std::string&, LevelData&);

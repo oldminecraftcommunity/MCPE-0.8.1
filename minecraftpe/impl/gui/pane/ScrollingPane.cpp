@@ -72,8 +72,8 @@ ScrollingPane::ScrollingPane(int32_t a2, const IntRectangle& a3, const IntRectan
 	this->field_1E0 = 0;
 	this->timer.ticksPerSecond = 60;
 	this->field_174 = 1;
-	this->field_184 = -1;
-	this->field_188 = -1;
+	this->holdCounter = -1;
+	this->heldStarted = -1;
 	this->field_1A8 = -1;
 	this->verticalScrollbar.field_14 = -1;
 	this->field_1C4.field_14 = -1;
@@ -211,7 +211,7 @@ bool_t ScrollingPane::getGridItemFor_slow(int32_t a2, ScrollingPane::GridItem& a
 	float v9 = (this->field_2C.minX - this->field_1C) + (v14.field_C - v6);
 	float v10 = (this->field_2C.minY - this->field_20) + (v14.field_10 - v7);
 	int32_t v11 = a2 / v8;
-	a3.field_0 = a2;
+	a3.id = a2;
 	a3.field_C = v9 + (float)(this->field_4C.width * (a2 % v8));
 	a3.field_4 = a2 % v8;
 	a3.field_8 = v11;
@@ -263,7 +263,7 @@ LABEL_12:
 		this->touchesMoved(v3, v4, isButtonDown);
 	}
 LABEL_16:
-	if(this->field_184 >= 0 && (this->field_4 & 0x400) == 0 && getTimeMs() - this->field_184 > 149) {
+	if(this->holdCounter >= 0 && (this->field_4 & 0x400) == 0 && getTimeMs() - this->holdCounter > 149) {
 		this->onHoldItem();
 	}
 	this->field_211 = isButtonDown;
@@ -273,25 +273,25 @@ void ScrollingPane::hideScrollIndicators() {
 	this->field_1C4.field_14 = 0;
 }
 void ScrollingPane::onHoldItem() {
-	int32_t v2 = this->field_18C;
+	int32_t v2 = this->touchedItem;
 	if(v2 != -1 && !this->field_DC) {
 		if(this->isTrackingMaybe) {
 			this->_onSelect(v2);
 		}
 	}
-	this->field_184 = -1;
+	this->holdCounter = -1;
 }
-bool_t ScrollingPane::queryHoldTime(int32_t* a2, int32_t* a3) {
+bool_t ScrollingPane::queryHoldTime(int32_t* a2, int32_t* heldTime) {
 	bool_t v4 = this->field_DC;
 	if(this->field_DC) return 0;
-	if(this->field_188 >= 0) {
+	if(this->heldStarted >= 0) {
 		ScrollingPane::GridItem it = this->getItemForPos(this->field_214, this->field_218, 1);
-		if(it.field_0 == this->field_18C) {
-			*a2 = it.field_0;
-			*a3 = getTimeMs() - this->field_188;
+		if(it.id == this->touchedItem) {
+			*a2 = it.id;
+			*heldTime = getTimeMs() - this->heldStarted;
 			return 1;
 		}
-		this->field_188 = -1;
+		this->heldStarted = -1;
 	}
 
 	return v4;
@@ -541,26 +541,26 @@ void ScrollingPane::tick() {
 		this->updateScrollFade(this->field_1C4);
 	}
 }
-void ScrollingPane::touchesBegan(float a2, float a3, int32_t a4) {
+void ScrollingPane::touchesBegan(float x, float y, int32_t a4) {
 	int32_t v7;
 	int32_t timeMs;
 	if(this->field_174) {
 		this->field_17C = 1;
-		this->beginTracking(a2, a3, a4);
+		this->beginTracking(x, y, a4);
 		this->field_178 = 2;
-		ScrollingPane::GridItem r = this->getItemForPos(a2, a3, 1);
-		v7 = r.field_0;
-		if(r.field_0 < 0 || r.field_0 >= this->field_10) {
-			this->field_18C = -1;
-			this->field_184 = -1;
-			this->field_188 = -1;
+		ScrollingPane::GridItem r = this->getItemForPos(x, y, 1);
+		v7 = r.id;
+		if(r.id < 0 || r.id >= this->field_10) {
+			this->touchedItem = -1;
+			this->holdCounter = -1;
+			this->heldStarted = -1;
 		} else {
-			if(!this->field_74.isInside(a2, a3)) v7 = -1;
-			this->field_18C = v7;
-			if(this->field_74.isInside(a2, a3)) timeMs = getTimeMs();
+			if(!this->field_74.isInside(x, y)) v7 = -1;
+			this->touchedItem = v7;
+			if(this->field_74.isInside(x, y)) timeMs = getTimeMs();
 			else timeMs = -1;
-			this->field_184 = timeMs;
-			this->field_188 = timeMs;
+			this->holdCounter = timeMs;
+			this->heldStarted = timeMs;
 		}
 	}
 }
@@ -568,7 +568,7 @@ void ScrollingPane::touchesCancelled(float a2, float a3, int32_t a4) {
 	ScrollingPane::touchesEnded(a2, a3, a4);
 }
 void ScrollingPane::touchesEnded(float a2, float a3, int32_t a4) {
-	this->field_188 = -1;
+	this->heldStarted = -1;
 	uint8_t v5 = (uint8_t)this->field_DC;
 	this->field_17C = 0;
 	this->isTrackingMaybe = 0;
@@ -597,7 +597,7 @@ void ScrollingPane::touchesEnded(float a2, float a3, int32_t a4) {
 	}
 	Vec3 v17(a2, a3, 0);
 	if(((this->field_140.y - v17.y) * (this->field_140.y - v17.y) + (this->field_140.x - v17.x) * (this->field_140.x - v17.x) + (this->field_140.z - v17.z) * (this->field_140.z - v17.z)) <= 36.0) {
-		if(this->field_18C >= 0) this->_onSelect(this->field_18C);
+		if(this->touchedItem >= 0) this->_onSelect(this->touchedItem);
 	}
 	this->field_178 = 0;
 }

@@ -114,7 +114,7 @@ void Tesselator::colorABGR(int32_t a2) {
 	this->meshBuffer_vf2.enableField(MeshBuffer::VertexFormat::Field::FIELD2);
 }
 
-void Tesselator::draw(bool_t a2) {
+void Tesselator::draw(bool_t enableStates) {
 	if(!this->isDrawing) return;
 	if(this->field_D6) return;
 	this->isDrawing = 0;
@@ -131,17 +131,17 @@ void Tesselator::draw(bool_t a2) {
 		Tesselator::CurrentVertexPointers v13(this->field_14.data(), this->meshBuffer_vf2);
 		if(v13.hasTexture) {
 			glTexCoordPointer(2, GL_FLOAT, this->meshBuffer_vf2.stride, v13.hasTexture);
-			if(a2) texCoordArr = std::move(EnableClientState(GL_TEXTURE_COORD_ARRAY));
+			if(enableStates) texCoordArr = std::move(EnableClientState(GL_TEXTURE_COORD_ARRAY));
 		}
 
 		if(v13.hasColor) {
 			glColorPointer(4, GL_UNSIGNED_BYTE, this->meshBuffer_vf2.stride, v13.hasColor);
-			if(a2) colorArr = std::move(EnableClientState(GL_COLOR_ARRAY));
+			if(enableStates) colorArr = std::move(EnableClientState(GL_COLOR_ARRAY));
 		}
 
 		if(v13.hasNormals) {
 			glNormalPointer(0x1400, this->meshBuffer_vf2.stride, v13.hasNormals);
-			if(a2) normArr = std::move(EnableClientState(GL_NORMAL_ARRAY));
+			if(enableStates) normArr = std::move(EnableClientState(GL_NORMAL_ARRAY));
 		}
 
 		glVertexPointer(3, GL_FLOAT, this->meshBuffer_vf2.stride, v13.field_0);

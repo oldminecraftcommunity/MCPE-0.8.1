@@ -14,7 +14,7 @@ Font::Font(AppPlatform* platform, Options* options, const std::string& string, T
 	this->field_8 = 0;
 	this->glyphSizes = 0;
 	this->field_81C = 0;
-	this->field_4 = 1;
+	this->toggleGLStates = 1;
 	this->field_C = 10;
 	this->field_1820.file = string;
 	this->field_1820.options = options;
@@ -137,7 +137,7 @@ void Font::drawSlow(const char_t* s, int32_t len, float x, float y, int32_t colo
 		unicodeTex = v24/256;
 		if(v24/256 != v14 && v24 != ' '){ //' ' == 32
 			if(v14 != -1){
-				Tesselator::instance.draw(this->field_4);
+				Tesselator::instance.draw(this->toggleGLStates);
 				Tesselator::instance.addOffset(-x, -y, 0);
 			}
 
@@ -161,10 +161,10 @@ void Font::drawSlow(const char_t* s, int32_t len, float x, float y, int32_t colo
 	}
 
 	if(v14 != -1){
-		Tesselator::instance.draw(this->field_4);
+		Tesselator::instance.draw(this->toggleGLStates);
 		Tesselator::instance.addOffset(-x, -y, 0);
 	}
-	this->field_4 = 1;
+	this->toggleGLStates = 1;
 }
 void Font::drawSlow(const std::string& s, float x, float y, int32_t col, bool_t shadow){
 	this->drawSlow(s.c_str(), s.length(), x, y, col, shadow);

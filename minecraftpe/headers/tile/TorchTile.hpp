@@ -135,6 +135,7 @@ struct TorchTile : Tile{
 	}
 	virtual int32_t getPlacementDataValue(Level* level, int32_t x, int32_t y, int32_t z, int32_t a6, float, float, float, Mob*, int32_t a11) {
 		if(a6 == 1 && this->isConnection(level, x, y - 1, z)) return 5;
+
 		if(a6 == 2 && level->isSolidBlockingTile(x, y, z + 1)) return 4;
 		if(a6 == 3 && level->isSolidBlockingTile(x, y, z - 1)) return 3;
 		if(a6 == 4 && level->isSolidBlockingTile(x + 1, y, z)) return 2;

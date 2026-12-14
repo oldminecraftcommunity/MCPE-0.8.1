@@ -11,13 +11,13 @@ struct ScrollingPane: GuiComponent
 {
 	struct GridItem
 	{
-		int32_t field_0, field_4, field_8;
+		int32_t id, field_4, field_8;
 		float field_C, field_10;
 		bool field_14;
 		GridItem() {
 		}
 		GridItem(int32_t f0, int32_t f4, int32_t f8, float fc, float f10) {
-			this->field_0 = f0;
+			this->id = f0;
 			this->field_4 = f4;
 			this->field_8 = f8;
 			this->field_C = fc;
@@ -55,8 +55,8 @@ struct ScrollingPane: GuiComponent
 	int32_t field_160, field_164;
 	int32_t field_168, field_16C, field_170;
 	int8_t field_174, field_175, field_176, field_177;
-	int32_t field_178, field_17C, field_180, field_184;
-	int32_t field_188, field_18C, field_190, field_194;
+	int32_t field_178, field_17C, field_180, holdCounter;
+	int32_t heldStarted, touchedItem, field_190, field_194;
 	int32_t field_198, field_19C, field_1A0;
 	bool* field_1A4;
 	int32_t field_1A8;
@@ -93,7 +93,7 @@ struct ScrollingPane: GuiComponent
 	void stepThroughDecelerationAnimation(bool_t);
 	void stopDecelerationAnimation();
 	void tick();
-	void touchesBegan(float, float, int32_t);
+	void touchesBegan(float x, float y, int32_t);
 	void touchesCancelled(float, float, int32_t);
 	void touchesEnded(float, float, int32_t);
 	void touchesMoved(float, float, int32_t);

@@ -30,10 +30,11 @@ ThreadCollection::~ThreadCollection() {
 
 static int _maxThreadCnt() {
 #ifdef __WIN32__
-	return 2; //TODO get max threads cnt
+	SYSTEM_INFO sysinfo;
+	GetSystemInfo(&sysinfo);
+	return sysinfo.dwNumberOfProcessors;
 #else
-	int v0; // r0
-	v0 = sysconf(97);
+	int v0 = sysconf(_SC_NPROCESSORS_ONLN);
 	return v0 < 0 ? 0 : v0;
 #endif
 }

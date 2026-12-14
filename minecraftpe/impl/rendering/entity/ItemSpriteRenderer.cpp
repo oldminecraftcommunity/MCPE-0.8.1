@@ -4,34 +4,27 @@
 #include <rendering/EntityRenderDispatcher.hpp>
 
 ItemSpriteRenderer::ItemSpriteRenderer(Item* a2)
-	: meshBuffer() {
-	this->item = a2;
-	this->textureFile = "";
-	AppPlatform::_singleton->addListener(this, 1.0);
+	: meshBuffer(),item(a2), textureFile() {
+	AppPlatform::_singleton->addListener(this, 1.0f);
 }
 
 ItemSpriteRenderer::~ItemSpriteRenderer() {
 	AppPlatform::_singleton->removeListener(this);
 }
 void ItemSpriteRenderer::render(Entity* e, float x, float y, float z, float a6, float a7) {
-	float v12;					 // s16
-	float v13;					 // s17
-	float v14;					 // r11
-	float v15;					 // s18
-
 	if(!this->meshBuffer.arrayBuffer || this->meshBuffer.arraysCount <= 3 || !this->meshBuffer.drawMode || !this->meshBuffer.vertexFormat) {
-		const TextureUVCoordinateSet* v11 = this->item->getIcon(0, 0, 0);
+		const TextureUVCoordinateSet* icon = this->item->getIcon(0, 0, 0);
 		this->textureFile = this->item->itemTexture;
-		v12 = v11->minX;
-		v13 = v11->maxX;
-		v14 = v11->minY;
-		v15 = v11->maxY;
+		float minX = icon->minX;
+		float maxX = icon->maxX;
+		float minY = icon->minY;
+		float maxY = icon->maxY;
 		Tesselator::instance.begin(4);
-		Tesselator::instance.normal(Vec3::UNIT_Z.x, Vec3::UNIT_Z.y, Vec3::UNIT_Z.z);
-		Tesselator::instance.vertexUV(-0.5, -0.25, 0.0, v12, v15);
-		Tesselator::instance.vertexUV(0.5, -0.25, 0.0, v13, v15);
-		Tesselator::instance.vertexUV(0.5, 0.75, 0.0, v13, v14);
-		Tesselator::instance.vertexUV(-0.5, 0.75, 0.0, v12, v14);
+		Tesselator::instance.normal(Vec3::UNIT_Z);
+		Tesselator::instance.vertexUV(-0.5f, -0.25f, 0, minX, maxY);
+		Tesselator::instance.vertexUV(0.5f, -0.25f, 0, maxX, maxY);
+		Tesselator::instance.vertexUV(0.5f, 0.75f, 0, maxX, minY);
+		Tesselator::instance.vertexUV(-0.5f, 0.75f, 0, minX, minY);
 		this->meshBuffer = Tesselator::instance.end();
 	}
 	glEnable(0xBC0u);
@@ -39,8 +32,8 @@ void ItemSpriteRenderer::render(Entity* e, float x, float y, float z, float a6, 
 	glTranslatef(x, y, z);
 	glScalef(0.5, 0.5, 0.5);
 	this->bindTexture(this->textureFile);
-	glRotatef(180.0 - EntityRenderer::entityRenderDispatcher->field_14, 0.0, 1.0, 0.0);
-	glRotatef(-EntityRenderer::entityRenderDispatcher->field_18, 1.0, 0.0, 0.0);
+	glRotatef(180.0 - EntityRenderer::entityRenderDispatcher->field_14, 0, 1, 0);
+	glRotatef(-EntityRenderer::entityRenderDispatcher->field_18, 1, 0, 0);
 	this->meshBuffer.render();
 	glPopMatrix();
 	glDisable(0xBC0u);

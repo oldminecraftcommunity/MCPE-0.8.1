@@ -29,10 +29,7 @@ struct Font
 	int32_t width(const std::string&);
 	virtual ~Font();
 
-	char_t field_4;
-	char_t field_5;
-	char_t field_6;
-	char_t field_7;
+	bool toggleGLStates;
 	int32_t field_8;
 	int32_t field_C;
 	int32_t charWidths[256];

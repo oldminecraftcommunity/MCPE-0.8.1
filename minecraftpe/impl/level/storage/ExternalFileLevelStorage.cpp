@@ -23,13 +23,13 @@ ExternalFileLevelStorage::ExternalFileLevelStorage(const std::string& a2, const 
 	: field_8(a2),
 	field_2C(),
 	dataFolder(a3), playersDataFolder(a3 + "/players") {
-	this->field_28 = 3;
+	this->storageVersion = 3;
 	this->levelData = 0;
 	this->regionFile = 0;
-	this->field_34 = -999999;
+	this->lastEntitiesSaved = -999999;
 	this->field_1C = 0;
 	this->level = 0;
-	this->field_24 = 0;
+	this->tickCounter = 0;
 	createFolderIfNotExists(this->dataFolder.c_str());
 	if(this->dataFolder.find(LevelStorageSource::TempLevelId, 0) == -1) {
 		createFolderIfNotExists(this->playersDataFolder.c_str());
@@ -38,7 +38,7 @@ ExternalFileLevelStorage::ExternalFileLevelStorage(const std::string& a2, const 
 	std::string a1a = this->dataFolder + "/" + "player.dat";
 	this->levelData = new LevelData();
 	if(ExternalFileLevelStorage::readLevelData(this->dataFolder, *this->levelData)) {
-		this->field_28 = this->levelData->getStorageVersion();
+		this->storageVersion = this->levelData->getStorageVersion();
 		ExternalFileLevelStorage::readPlayerData(a1a, *this->levelData);
 	} else {
 		if(this->levelData) {
@@ -277,7 +277,7 @@ void ExternalFileLevelStorage::saveGame(Level* a2) {
 	return this->saveEntities(a2, 0);
 }
 void ExternalFileLevelStorage::loadEntities(Level* a2, LevelChunk* a3) {
-	this->field_34 = this->field_24;
+	this->lastEntitiesSaved = this->tickCounter;
 	FILE* v4 = fopen((this->dataFolder + "/entities.dat").c_str(), "rb");
 	if(v4) {
 		int v35;
@@ -370,7 +370,7 @@ LevelChunk* ExternalFileLevelStorage::load(Level* a2, int32_t a3, int32_t a4) {
 			v22->Read(v12, 0x8000);
 			LevelChunk* v10 = new LevelChunk(a2, (uint8_t*)v12, a3, a4);
 			v22->Read((char*)v10->tileMeta.data, 0x4000);
-			if(this->field_28 > 0) {
+			if(this->storageVersion > 0) {
 				v22->Read((char*)v10->skyLight.data, 0x4000);
 				v22->Read((char*)v10->blockLight.data, 0x4000);
 			}
@@ -380,7 +380,7 @@ LevelChunk* ExternalFileLevelStorage::load(Level* a2, int32_t a3, int32_t a4) {
 				delete v22;
 			}
 			bool v15;
-			if(this->field_28 == 1) {
+			if(this->storageVersion == 1) {
 				v15 = LevelConverters::v1_ClothIdToClothData(v10);
 			} else {
 				v15 = 0;
@@ -430,7 +430,7 @@ void ExternalFileLevelStorage::save(Level* a2, LevelChunk* a3) {
 	}
 }
 void ExternalFileLevelStorage::saveEntities(Level* a2, LevelChunk* a3) {
-	this->field_34 = this->field_24;
+	this->lastEntitiesSaved = this->tickCounter;
 	ListTag* v6 = new ListTag();
 	for(int v5 = 0; v5 < a2->entities.size(); ++v5) {
 		Entity* v7 = a2->entities[v5];
@@ -479,8 +479,8 @@ void ExternalFileLevelStorage::saveAll(Level* a2, std::vector<LevelChunk*>& a3) 
 }
 void ExternalFileLevelStorage::tick() {
 	if(this->level) {
-		this->field_24 += 1;
-		if((this->field_24 % 50) == 0) {
+		this->tickCounter += 1;
+		if((this->tickCounter % 50) == 0) {
 			for(int32_t z = 0; z != 16; ++z) {
 				for(int32_t x = 0; x != 16; ++x) {
 					LevelChunk* chunk = this->level->getChunk(x, z);
@@ -500,7 +500,7 @@ void ExternalFileLevelStorage::tick() {
 			}
 			this->savePendingUnsavedChunks(2);
 		}
-		if(this->field_24 - this->field_34 > 1200) {
+		if(this->tickCounter - this->lastEntitiesSaved > 1200) {
 			this->saveEntities(this->level, 0);
 			this->level->savePlayers();
 		}

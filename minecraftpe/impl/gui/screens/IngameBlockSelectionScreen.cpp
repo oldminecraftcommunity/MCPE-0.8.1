@@ -18,23 +18,19 @@ IngameBlockSelectionScreen::IngameBlockSelectionScreen()
 	this->field_64 = 0;
 }
 int32_t IngameBlockSelectionScreen::getSelectedSlot(int32_t a2, int32_t a3) {
-	int v6; // r8
-	int v7; // r7
-	int v8; // r6
-
-	v6 = -10 * this->field_54 + this->width / 2;
-	v7 = this->getSlotPosY(0) - 4;
+	int v6 = this->width / 2 + -10 * this->field_54;
+	int v7 = this->getSlotPosY(0) - 4;
 	if(a2 < v6) {
 		return -1;
 	}
 	if(a3 < v7) {
 		return -1;
 	}
-	v8 = (a2 - v6) / 20;
+	int v8 = (a2 - v6) / 20;
 	if(v8 >= this->field_54) {
 		return -1;
 	} else {
-		return v8 + this->field_54 * ((a3 - v7) / this->getSlotHeight());
+		return ((a3 - v7) / this->getSlotHeight()) * this->field_54 + v8;
 	}
 }
 int32_t IngameBlockSelectionScreen::getSlotHeight() {
@@ -42,7 +38,7 @@ int32_t IngameBlockSelectionScreen::getSlotHeight() {
 	return 20;
 }
 int32_t IngameBlockSelectionScreen::getSlotPosX(int32_t a2) {
-	return -10 * this->field_54 + this->width / 2 + 20 * a2 + 2;
+	return this->width / 2 + -10 * this->field_54 + 20 * a2 + 2;
 }
 int32_t IngameBlockSelectionScreen::getSlotPosY(int32_t a2) {
 	int32_t v2;
@@ -125,10 +121,11 @@ void IngameBlockSelectionScreen::renderSlots() {
 	}
 }
 void IngameBlockSelectionScreen::selectSlotAndClose() {
-	this->minecraft->player->inventory->moveToSelectionSlot(0, this->field_60 + 9);
-	this->minecraft->player->inventory->selectSlot(0);
-	this->minecraft->gui.flashSlot(this->minecraft->player->inventory->selectedSlot);
-	this->minecraft->soundEngine->playUI("random.click", 1.0, 1.0);
+	Inventory* inv = this->minecraft->player->inventory;
+	inv->moveToSelectionSlot(0, this->field_60 + 9);
+	inv->selectSlot(0);
+	this->minecraft->gui.flashSlot(inv->selectedSlot);
+	this->minecraft->soundEngine->playUI("random.click", 1.0f, 1.0f);
 	this->minecraft->setScreen(0);
 }
 

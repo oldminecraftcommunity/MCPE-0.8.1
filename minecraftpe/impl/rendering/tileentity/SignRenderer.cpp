@@ -77,7 +77,7 @@ void SignRenderer::render(TileEntity* tee, float x, float y, float z, float a6, 
 	uint8_t a = (uint32_t)(float)(Color4::BLACK.a * 255.0);
 	v21 = (a << 24) | (r << 16) | (g << 8) | (b);
 	do {
-		font->field_4 = 0;
+		font->toggleGLStates = 0;
 		if(v20 == te->field_6C) {
 			std::string a2 = "> " + te->textLines[v20] + " <";
 			v26 = font->width(a2);

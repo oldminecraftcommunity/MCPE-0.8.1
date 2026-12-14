@@ -70,8 +70,8 @@ void Touch::InventoryPane::renderSelectedItem(std::vector<ScrollingPane::GridIte
 	v11 = 0;
 	v12 = a2.size();
 	while(v11 != v12) {
-		v13 = a2[v11].field_0;
-		if(a2[v11].field_0 == this->field_25C && this->invTicker > 0) {
+		v13 = a2[v11].id;
+		if(a2[v11].id == this->field_25C && this->invTicker > 0) {
 			v14 = a3[v13];
 			if(v14) {
 				a4.beginOverride();
@@ -146,8 +146,8 @@ void Touch::InventoryPane::renderBatch(std::vector<ScrollingPane::GridItem>& a2,
 	float v36, v37;
 	for(int v12 = 0; v12 < a2.size(); ++v12) {
 		ScrollingPane::GridItem* v13 = &a2[v12];
-		if(v40[v13->field_0]) {
-			int v34 = v13->field_0;
+		if(v40[v13->id]) {
+			int v34 = v13->id;
 			float v32 = Gui::floorAlignToScreenPixel((float)((float)this->field_264 + v13->field_C) + 4.0);
 			float v14 = Gui::floorAlignToScreenPixel((float)((float)this->field_264 + v13->field_10) + 4.0);
 			if(v34 == this->field_254 && this->field_258 >= 0.0) {
@@ -192,7 +192,7 @@ void Touch::InventoryPane::renderBatch(std::vector<ScrollingPane::GridItem>& a2,
 		Tesselator::instance.scale2d(Gui::InvGuiScale + Gui::InvGuiScale, Gui::InvGuiScale + Gui::InvGuiScale);
 		for(int v22 = 0; v22 < a2.size(); ++v22) { //should be uint??
 			ScrollingPane::GridItem* v24 = &a2[v22];
-			const ItemInstance* v25 = v40[v24->field_0];
+			const ItemInstance* v25 = v40[v24->id];
 			if(v25) {
 				char v42[64];
 				memset(v42, 0, sizeof(v42));
@@ -210,7 +210,7 @@ void Touch::InventoryPane::renderBatch(std::vector<ScrollingPane::GridItem>& a2,
 		EnableClientState v39(32886);
 		for(int v27 = 0; v27 < a2.size(); ++v27) {
 			ScrollingPane::GridItem* v28 = &a2[v27];
-			const ItemInstance* v29 = v40[v28->field_0];
+			const ItemInstance* v29 = v40[v28->id];
 			if(v29) {
 				if(!v29->isNull() && v29->isDamaged()) {
 					ItemRenderer::renderGuiItemDecorations(v29, v28->field_C + 7.0, v28->field_10 + 11.0);

@@ -27,8 +27,8 @@ struct FurnaceScreen: BaseContainerScreen, Touch::IInventoryPaneCallback
 	std::vector<CItem*> field_1CC;
 	std::vector<CItem*> field_1D8;
 	std::vector<int32_t> field_1E4;
-	std::vector<const ItemInstance*> field_1F0;
-	bool_t field_1FC;
+	std::vector<const ItemInstance*> items;
+	bool_t recheck;
 	int8_t field_1FD, field_1FE, field_1FF;
 	int32_t field_200;
 	int32_t resultIdMaybe;

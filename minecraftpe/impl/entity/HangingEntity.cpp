@@ -138,31 +138,18 @@ float HangingEntity::getBrightness(float a2) {
 	return this->level->getBrightness(x, y, z);
 }
 bool_t HangingEntity::interactWithPlayer(Player* a2) {
-	Level* level;		  // r3
-	Inventory* inventory; // r0
+	if(this->isDead || this->level->isClient) return !this->isDead;
 
-	if(this->isDead) {
-		return 0;
-	}
-	level = this->level;
-	if(level->isClient) {
-		return 0;
-	}
 	if(a2) {
-		inventory = a2->inventory;
-		if(inventory) {
-			if(inventory->getSelected() && Item::bow == a2->inventory->getSelected()->itemClass && Item::bow) {
+		if(a2->inventory) {
+			if(a2->inventory->getSelected() && a2->inventory->getSelected()->isItem(Item::bow)) {
 				return 0;
 			}
 		}
 	}
 	this->remove();
 	this->markHurt();
-	if(a2) {
-		if(!a2->abilities.instabuild) {
-			this->dropItem();
-		}
-	}
+	if(a2 && !a2->abilities.instabuild) this->dropItem();
 	return 1;
 }
 void HangingEntity::push(float x, float y, float z) {
