@@ -148,7 +148,7 @@ void ExternalFileLevelStorageSource::addLevelSummaryIfExists(std::vector<LevelSu
 void ExternalFileLevelStorageSource::getLevelList(std::vector<LevelSummary>& a2) {
 #ifdef __WIN32__
 	WIN32_FIND_DATA data;
-	HANDLE hFind = FindFirstFile((this->field_4+"\\*.*").c_str(), &data);
+	HANDLE hFind = FindFirstFile((this->worldsFolder+"\\*.*").c_str(), &data);
 	if(hFind == INVALID_HANDLE_VALUE){
 		return;
 	}
