@@ -687,8 +687,8 @@ Minecraft::Minecraft()
 	this->field_C90 = 1;
 	//hitresult(selectedObject)
 	this->field_CBC = 0;
-	this->dataPathMaybe = "";
-	this->field_CC4 = "";
+	this->dataPath = "";
+	this->tempDataPath = "";
 	this->externalServerFile = 0;
 	this->timer.ticksPerSecond = 20;
 	this->timer.timeScale = 1;

@@ -11,7 +11,7 @@ namespace Touch {
 	struct IngameBlockSelectionScreen: Screen, Touch::IInventoryPaneCallback
 	{
 		int32_t field_58;
-		int8_t field_5C, field_5D, field_5E, field_5F;
+		bool field_5C;
 		Touch::InventoryPane* field_60;
 		Touch::THeader selectBlocksHeader;
 		Touch::TButton backButton, craftButton, armorButton, menuButton;

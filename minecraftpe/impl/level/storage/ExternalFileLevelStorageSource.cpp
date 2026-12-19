@@ -76,24 +76,24 @@ void ExternalFileLevelStorageSource::clearCache() {
 }
 //TODO CopyFile(const std::string&, const std::string&);
 
-ExternalFileLevelStorageSource::ExternalFileLevelStorageSource(const std::string& a2, const std::string& a3) {
+ExternalFileLevelStorageSource::ExternalFileLevelStorageSource(const std::string& path, const std::string& tempPath) {
 	const char* v10[3];
 	v10[0] = "/games";
 	v10[1] = "/com.mojang";
 	v10[2] = "/minecraftWorlds";
 
-	this->field_10 = !(a3 == a2);
-	createTree(a2.c_str(), v10, 3);
-	if(this->field_10) {
-		createTree(a3.c_str(), v10, 3);
+	this->separateFolders = tempPath != path;
+	createTree(path.c_str(), v10, 3);
+	if(this->separateFolders) {
+		createTree(tempPath.c_str(), v10, 3);
 	}
-	this->field_4 = a2 + "/games" + "/com.mojang" + "/minecraftWorlds";
-	this->field_8 = a3 + "/games" + "/com.mojang" + "/minecraftWorlds";
-	this->folderName = this->field_8 + "/_LevelCache";
+	this->worldsFolder = path + "/games" + "/com.mojang" + "/minecraftWorlds";
+	this->tempWorldsFolder = tempPath + "/games" + "/com.mojang" + "/minecraftWorlds";
+	this->folderName = this->tempWorldsFolder + "/_LevelCache";
 	createFolderIfNotExists(this->folderName.c_str());
 }
 std::string ExternalFileLevelStorageSource::getFullPath(const std::string& a3) {
-	const std::string& ret = (LevelStorageSource::TempLevelId == a3 ? this->field_8 : this->field_4);
+	const std::string& ret = (LevelStorageSource::TempLevelId == a3 ? this->tempWorldsFolder : this->worldsFolder);
 	return ret + "/" + a3;
 }
 void ExternalFileLevelStorageSource::deleteLevel(const std::string& a2) {
@@ -130,7 +130,7 @@ void ExternalFileLevelStorageSource::storeToCache(LevelData* a2, const std::stri
 	}
 }
 void ExternalFileLevelStorageSource::addLevelSummaryIfExists(std::vector<LevelSummary>& a2, const char_t* a3) {
-	std::string a1 = this->field_4;
+	std::string a1 = this->worldsFolder;
 	a1 += "/";
 	a1 += a3;
 	LevelData ld;
@@ -159,7 +159,7 @@ void ExternalFileLevelStorageSource::getLevelList(std::vector<LevelSummary>& a2)
 	}while(FindNextFile(hFind, &data));
 	FindClose(hFind);
 #else
-	DIR* v4 = opendir(this->field_4.c_str());
+	DIR* v4 = opendir(this->worldsFolder.c_str());
 	if(!v4) {
 		_errno();
 		return;

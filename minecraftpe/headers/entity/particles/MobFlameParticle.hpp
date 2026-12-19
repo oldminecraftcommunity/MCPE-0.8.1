@@ -91,41 +91,29 @@ struct MobFlameParticle: Particle
 		this->field_164 = this->_scale;
 	}
 	virtual void setEntity(Entity* a2) {
-		float v6; // s16
-		float f; // r0
-		float v8; // s21
-		float v9; // s16
-		float v10; // s17
-		float v11; // s21
-		float f2; // r0
-		float v13; // s14
 		this->entity = a2;
 		this->posY += 0.7f;
 
-		v6 = this->posX - a2->posX;
-		f = Entity::sharedRandom.nextFloat();
-		v8 = a2->entityWidth * 0.5;
-		v9 = (float) ((v6 * v8)) + (float) (((float) (((float) ((f + f)) - 1.0)) * 0.1));
-		v10 = this->posY - a2->posY;
-		v11 = (float) ((this->posZ - a2->posZ)) * v8;
-		f2 = Entity::sharedRandom.nextFloat();
-		v13 = v11 + (float) (((float) (((float) ((f2 + f2)) - 1.0)) * 0.1));
-		if (v9 == 0.0) {
-			v9 = 0.0;
+		float v8 = a2->entityWidth * 0.5;
+		float xx = ((this->posX - a2->posX) * v8) + (((Entity::sharedRandom.nextFloat() * 2) - 1.0f) * 0.1f);
+		float yy = this->posY - a2->posY;
+		float zz = ((this->posZ - a2->posZ) * v8) + (((Entity::sharedRandom.nextFloat() * 2) - 1.0f) * 0.1f);
+		if (xx == 0.0) {
+			xx = 0.0;
 		}
-		if (v10 == 0.0) {
-			v10 = 0.0;
+		if (yy == 0.0) {
+			yy = 0.0;
 		}
-		if (v13 == 0.0) {
-			v13 = 0.0;
+		if (zz == 0.0) {
+			zz = 0.0;
 		}
-		this->xOff = v9;
-		this->yOff = v10;
-		this->zOff = v13;
-		this->posX = v9 + a2->posX;
-		this->posY = v10 + a2->posY;
-		this->posZ = v13 + a2->posZ;
-		this->field_178 = (float) ((a2->entityHeight * 0.5)) * 0.01;
+		this->xOff = xx; //TODO Vec3?
+		this->yOff = yy;
+		this->zOff = zz;
+		this->posX = xx + a2->posX;
+		this->posY = yy + a2->posY;
+		this->posZ = zz + a2->posZ;
+		this->field_178 = (float) ((a2->entityHeight * 0.5f)) * 0.01f;
 		this->tick();
 	}
 	virtual void render(Tesselator& a2, float a3, float a4, float a5, float a6, float a7, float a8) {

@@ -50,7 +50,7 @@ ThreadCollection::ThreadCollection(uint32_t maxthreads) {
 	}
 
 	for(unsigned int i = 0; i != maxthreads; ++i) {
-			this->threads.push_back(std::thread(Worker(*this)));
+		this->threads.push_back(std::thread(Worker(*this)));
 	}
 }
 void ThreadCollection::enqueue(std::shared_ptr<Job> a2) {

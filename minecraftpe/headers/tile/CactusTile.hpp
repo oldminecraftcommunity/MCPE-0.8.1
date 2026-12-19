@@ -6,14 +6,14 @@
 #include <rendering/TextureAtlasTextureItem.hpp>
 
 struct CactusTile : Tile{
-	TextureUVCoordinateSet field_80, field_98, field_B0;
+	TextureUVCoordinateSet topTexture, sideTexture, bottomTexture;
 
 	CactusTile(int32_t id) :
 			Tile(id, Material::cactus) {
 		TextureAtlasTextureItem* ti = this->getTextureItem("cactus");
-		this->field_80 = *ti->getUV(0);
-		this->field_98 = *ti->getUV(1);
-		this->field_B0 = *ti->getUV(2);
+		this->topTexture = *ti->getUV(0);
+		this->sideTexture = *ti->getUV(1);
+		this->bottomTexture = *ti->getUV(2);
 		this->setTicking(1);
 	}
 
@@ -26,11 +26,9 @@ struct CactusTile : Tile{
 		return 13;
 	}
 	virtual TextureUVCoordinateSet* getTexture(int32_t a2) {
-		if (a2 == 1) return &this->field_80;
-
-		if (a2) return &this->field_98;
-
-		return &this->field_B0;
+		if (a2 == 1) return &this->topTexture;
+		if (a2) return &this->sideTexture;
+		return &this->bottomTexture;
 	}
 	virtual AABB* getAABB(Level* level, int32_t x, int32_t y, int32_t z) {
 		this->aabb.minX = x + 0.0625f;
@@ -87,11 +85,8 @@ struct CactusTile : Tile{
 	}
 	virtual bool_t canSurvive(Level* level, int32_t x, int32_t y, int32_t z) {
 		if (level->getMaterial(x - 1, y, z)->isSolid()) return 0;
-
 		if (level->getMaterial(x + 1, y, z)->isSolid()) return 0;
-
 		if (level->getMaterial(x, y, z - 1)->isSolid()) return 0;
-
 		if (level->getMaterial(x, y, z + 1)->isSolid()) return 0;
 
 		int32_t bid = level->getTile(x, y - 1, z);

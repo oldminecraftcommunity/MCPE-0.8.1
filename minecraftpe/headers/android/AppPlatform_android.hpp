@@ -224,19 +224,23 @@ struct AppPlatform_android : AppPlatform{
 		return JNI_EDETACHED;
 	}
 	void convertOpenGlToAndroidPixels(int width, int height, unsigned int* pixels) {
-		int idx = 0;
+		//the method needs to rotate image and colors
+
 		for(int y = 0; y < height / 2; ++y){
 			for(int x = 0; x < width; ++x){
-
+				unsigned int pxbot = _d65c6fb8(pixels[(height-y)*width + x]);
+				pixels[(height-y)*width + x] = _d65c6fb8(pixels[y*width + x]);
+				pixels[y*width + x] = pxbot;
 			}
 		}
+
 		if((height & 1) != 0){
+			//TODO idk does this work as it needs to
 			int vv = height*width/2;
 			for(int v16 = vv; v16 < vv+width; ++v16){
 				pixels[v16] = _d65c6fb8(pixels[v16]);
 			}
 		}
-		printf("AppPlatform_android::convertOpenGlToAndroidPixels - not implemented\n"); //TODO
 	}
 
 	virtual ~AppPlatform_android(){}
@@ -250,9 +254,10 @@ struct AppPlatform_android : AppPlatform{
 					this->convertOpenGlToAndroidPixels(width, height, pixels);
 					jintArray arr = v16.env->NewIntArray(height * width);
 					if (arr) {
-						v16.env->NewGlobalRef(arr);
+						jobject ref = v16.env->NewGlobalRef(arr);
 						v16.env->SetIntArrayRegion(arr, 0, height * width, (const jint*) (pixels));
-						v16.env->CallStaticVoidMethod(this->mainActivityReference, this->_jniSaveScreenshot, v16.env->NewStringUTF(a2.c_str()));
+						v16.env->CallStaticVoidMethod(this->mainActivityReference, this->_jniSaveScreenshot, v16.env->NewStringUTF(a2.c_str()), width, height, arr);
+						v16.env->DeleteGlobalRef(ref);
 						delete[] pixels;
 					}
 				}
@@ -374,24 +379,18 @@ struct AppPlatform_android : AppPlatform{
 			return -2;
 		}
 		JVMAttacher v4(this->jvm);
-		int v2 = v4.env->CallIntMethod(this->mainActivityRef,
-				this->_jniCheckLicense);
+		int v2 = v4.env->CallIntMethod(this->mainActivityRef, this->_jniCheckLicense);
 		return v2;
 	}
 	virtual bool_t hasBuyButtonWhenInvalidLicense(void) {
-		if (!this->initialized) {
-			return 0;
-		}
-		if (!this->_jniHasBuyButtonWhenInvalidLicense) {
-			return 0;
-		}
+		if (!this->initialized) return 0;
+		if (!this->_jniHasBuyButtonWhenInvalidLicense) return 0;
+
 		return JVMAttacher(this->jvm).env->CallBooleanMethod(this->mainActivityRef, this->_jniHasBuyButtonWhenInvalidLicense) == 1;
 	}
 	virtual void uploadPlatformDependentData(int32_t a2, void* a3) {
 		if (this->initialized) {
-			if (this->_jniWebRequest) {
-				JVMAttacher v17(this->jvm);
-			}
+			JVMAttacher v17(this->jvm);
 		}
 	}
 	virtual AssetFile readAssetFile(const std::string& a3) {
@@ -562,7 +561,8 @@ struct AppPlatform_android : AppPlatform{
 		if (this->initialized) {
 			if (this->_jniStatsTrackEvent) {
 				JVMAttacher v11(this->jvm);
-				v11.env->CallVoidMethod(this->mainActivityRef, this->_jniStatsTrackEvent, v11.env->NewStringUTF(a2.c_str()), v11.env->NewStringUTF(a3.c_str()));
+				JNIEnv* env = v11.env;
+				env->CallVoidMethod(this->mainActivityRef, this->_jniStatsTrackEvent, env->NewStringUTF(a2.c_str()), env->NewStringUTF(a3.c_str()));
 			}
 		}
 	}
@@ -570,7 +570,8 @@ struct AppPlatform_android : AppPlatform{
 		if (this->initialized) {
 			if (this->_jniStatsUpdateUserData) {
 				JVMAttacher v11(this->jvm);
-				v11.env->CallVoidMethod(this->mainActivityRef, this->_jniStatsUpdateUserData, v11.env->NewStringUTF(a2.c_str()), v11.env->NewStringUTF(a3.c_str()));
+				JNIEnv* env = v11.env;
+				env->CallVoidMethod(this->mainActivityRef, this->_jniStatsUpdateUserData, env->NewStringUTF(a2.c_str()), env->NewStringUTF(a3.c_str()));
 			}
 		}
 	}

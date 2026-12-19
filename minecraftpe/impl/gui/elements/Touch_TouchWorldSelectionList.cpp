@@ -8,10 +8,10 @@
 
 //s0 s0 s1 s2 s3
 static float _sub_D65F85F8(float a1, float a2, float a3, float a4) {
-	float v4 = (a1 / a2) + (a1 / a2);
+	float v4 = (a1 / a2) * 2;
 	float v5 = a4 - a3;
-	if(v4 >= 1) return a3 + ((v5 * -0.5) * (((v4 - 1.0) * (v4 - 3.0)) - 1.0));
-	else return a3 + (v5 * 0.5) * v4 * v4;
+	if(v4 >= 1) return a3 + ((v5 * -0.5f) * ((v4 - 1.0f) * (v4 - 3.0f) - 1.0f));
+	else return a3 + (v5 * 0.5f) * v4 * v4;
 }
 
 Touch::TouchWorldSelectionList::TouchWorldSelectionList(struct Minecraft* a2, int32_t a3, int32_t a4)

@@ -116,9 +116,11 @@ void PauseScreen::setupPositions() {
 	this->field_74->posY = v3;
 }
 void PauseScreen::tick() {
-	if(this->playerListChanged(this->minecraft->level->players)) {
-		this->rebuildPlayerList(this->minecraft->level->players);
-		this->players = this->minecraft->level->players;
+	Screen::tick();
+	std::vector<Player*>& players = this->minecraft->level->players;
+	if(this->playerListChanged(players)) {
+		this->rebuildPlayerList(players);
+		this->players = players;
 	}
 	++this->tickCounter;
 }

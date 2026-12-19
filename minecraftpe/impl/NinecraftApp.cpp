@@ -175,8 +175,8 @@ void NinecraftApp::handleBack(void){
 }
 void NinecraftApp::init(void){
 	const char* v43[] = {"/games", "/com.mojang", "/minecraftpe"};
-	createTree(this->dataPathMaybe.c_str(), v43, 3);
-	this->field_D00 = this->dataPathMaybe + "/games" + "/com.mojang" + "/minecraftpe";
+	createTree(this->dataPath.c_str(), v43, 3);
+	this->field_D00 = this->dataPath + "/games" + "/com.mojang" + "/minecraftpe";
 	int32_t x = 0;
 	do{
 		float v7 = sin((float)x / 10430.0);
@@ -202,7 +202,7 @@ void NinecraftApp::init(void){
 	I18n::loadLanguage(this->platform(), "en_US");
 	Minecraft::init();
 
-	this->levelStorageSource = new ExternalFileLevelStorageSource(this->dataPathMaybe, this->field_CC4);
+	this->levelStorageSource = new ExternalFileLevelStorageSource(this->dataPath, this->tempDataPath);
 	this->levelSelected = 0;
 	this->texturesPtr = new Textures(&this->options, this->platform());
 	this->texturesPtr->addDynamicTexture(new FireTexture());

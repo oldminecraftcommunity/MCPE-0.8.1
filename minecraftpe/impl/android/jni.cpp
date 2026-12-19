@@ -445,8 +445,8 @@ void android_main(struct android_app* state) {
 	jmethodID mid = env->GetMethodID(v11, "getAbsolutePath", "()Ljava/lang/String;");
 	jstring v14 = (jstring)env->CallObjectMethod(v10, mid);
 	const char* utfChars = env->GetStringUTFChars(v14, 0);
-	mc->dataPathMaybe = utfChars;
-	mc->field_CC4 = utfChars;
+	mc->dataPath = utfChars;
+	mc->tempDataPath = utfChars;
 	env->ReleaseStringUTFChars(v14, utfChars);
 	activity->vm->DetachCurrentThread();
 	if(state->savedState){
@@ -454,8 +454,8 @@ void android_main(struct android_app* state) {
 	}
 	bool actFinished = 0;
 	bool hasInit = 0;
-	appPlatform.field_10C = activity;
-	//XXX dword_D6E045A0 = (int)appPlatform.field_10C->assetManager;
+	appPlatform.initWithActivity(activity);
+
 	while(1){
 		int outEvents;
 		struct android_poll_source* outData;

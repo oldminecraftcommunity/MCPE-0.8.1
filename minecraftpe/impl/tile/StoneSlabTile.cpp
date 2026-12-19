@@ -28,40 +28,22 @@ TextureUVCoordinateSet* StoneSlabTile::getTexture(int32_t a2) {
 	return this->getTexture(a2, 0);
 }
 TextureUVCoordinateSet* StoneSlabTile::getTexture(int32_t a2, int32_t a3) {
-	int32_t v3; // r2
-
-	v3 = a3 & 7;
-	if(v3) {
-		switch(v3) {
-			case 1:
-				if(a2) {
-					if(a2 == 1) {
-						return &this->field_B4;
-					} else {
-						return &this->field_E4;
-					}
-				} else {
-					return &this->field_CC;
-				}
-			case 2:
-				return &this->field_FC;
-			case 3:
-				return &this->field_114;
-			case 4:
-				return &this->field_12C;
-			case 5:
-				return &this->field_144;
-			case 6:
-				return &this->field_15C;
-			default:
-				return &this->field_84;
-		}
-	} else {
-		if(a2 <= 1) {
-			return &this->field_84;
-		}
+	int v3 = a3 & 7;
+	if(v3 == 0){
+		if(a2 <= 1) return &this->field_84;
 		return &this->field_9C;
 	}
+	if(v3 == 1){
+		if(a2 == 0) return &this->field_CC;
+		if(a2 == 1) return &this->field_B4;
+		return &this->field_E4;
+	}
+	if(v3 == 2) return &this->field_FC;
+	if(v3 == 3) return &this->field_114;
+	if(v3 == 4) return &this->field_12C;
+	if(v3 == 5) return &this->field_144;
+	if(v3 == 6) return &this->field_15C;
+	return &this->field_84;
 }
 int32_t StoneSlabTile::getResource(int32_t a2, Random* a3) {
 	if((a2 & 7) == 2) {

@@ -115,26 +115,19 @@ void HangingEntity::move(float x, float y, float z) {
 	}
 }
 void HangingEntity::tick() {
-	this->surviveTicker += 1;
-	if(this->surviveTicker == 100 && !this->level->isClient) {
+	if(this->surviveTicker++ == 100 && !this->level->isClient) {
 		this->surviveTicker = 0;
-		if(this->isDead) return;
-		if(this->survives()) return;
-		this->remove();
-		this->dropItem();
+		if(!this->isDead && !this->survives()) {
+			this->remove();
+			this->dropItem();
+		}
 	}
 }
 float HangingEntity::getBrightness(float a2) {
-	int32_t x; // r6
-	int32_t z; // r5
-	int32_t y; // r0
-
-	x = Mth::floor(this->posX);
-	z = Mth::floor(this->posZ);
-	if(!this->level->hasChunkAt(x, 0, z)) {
-		return 0.0;
-	}
-	y = Mth::floor(this->posY);
+	int x = Mth::floor(this->posX);
+	int z = Mth::floor(this->posZ);
+	if(!this->level->hasChunkAt(x, 0, z)) return 0.0;
+	int y = Mth::floor(this->posY);
 	return this->level->getBrightness(x, y, z);
 }
 bool_t HangingEntity::interactWithPlayer(Player* a2) {
@@ -153,7 +146,7 @@ bool_t HangingEntity::interactWithPlayer(Player* a2) {
 	return 1;
 }
 void HangingEntity::push(float x, float y, float z) {
-	if(!this->level->isClient && !this->isDead && (float)((float)((float)(y * y) + (float)(x * x)) + (float)(z * z)) > 0.0) {
+	if(!this->level->isClient && !this->isDead && ((x * x) + (y * y) + (z * z)) > 0.0) {
 		this->dropItem();
 		this->remove();
 	}

@@ -80,26 +80,23 @@ struct TopSnowTile : Tile{
 		return 0;
 	}
 	virtual float getThickness() {
-		return 0.13;
+		return 0.13f;
 	}
 	virtual void playerDestroy(Level* level, Player* player, int32_t x, int32_t y, int32_t z, int32_t a7) {
-		Random* p_random; // r6
-		int32_t itemID; // r9
-		float f; // s18
-		float f1; // s17
-		float f2; // s16
-		ItemEntity* v15; // r6
-		if (!level->isClient) {
-			p_random = &level->random;
-			itemID = Item::snowBall->itemID;
-			f = p_random->nextFloat();
-			f1 = p_random->nextFloat();
-			f2 = p_random->nextFloat();
-			v15 = new ItemEntity(level, (float) (x) + (float) (((float) ((f * 0.7)) + 0.15)), (float) (y) + (float) (((float) ((f1 * 0.7)) + 0.15)), (float) (z) + (float) (((float) ((f2 * 0.7)) + 0.15)), ItemInstance(itemID, 1, 0));
-			v15->delayBeforePickup = 10;
-			level->addEntity(v15);
-			level->setTile(x, y, z, 0, 3);
-		}
+		if(level->isClient) return;
+		int itemId = Item::snowBall->itemID;
+		float xo = level->random.nextFloat();
+		float yo = level->random.nextFloat();
+		float zo = level->random.nextFloat();
+		ItemEntity* v15 = new ItemEntity(level,
+			(xo*0.7f) + 0.15f + x,
+			(yo*0.7f) + 0.15f + y,
+			(zo*0.7f) + 0.15f + z,
+			ItemInstance(itemId, 1, 0)
+		);
+		v15->delayBeforePickup = 10;
+		level->addEntity(v15);
+		level->setTile(x, y, z, 0, 3);
 	}
 
 };

@@ -175,18 +175,12 @@ int32_t StemTile::getResourceCount(Random*) {
 	return 1;
 }
 void StemTile::spawnResources(Level* level, int32_t x, int32_t y, int32_t z, int32_t a6, float a7) {
-	Item* v11;		  // r3
-	int32_t v12;	  // r4
-	ItemInstance v14; // [sp+14h] [bp-3Ch] BYREF
+
 
 	Tile::spawnResources(level, x, y, z, a6, a7);
 	if(!level->isClient) {
-		if(this->grownTile == Tile::melon) {
-			v11 = Item::seeds_melon;
-		} else {
-			v11 = Item::seeds_pumpkin;
-		}
-		v12 = 3;
+		Item* v11 = this->grownTile == Tile::melon ? Item::seeds_melon : Item::seeds_pumpkin;
+		int v12 = 3;
 		do {
 			if((int32_t)(level->random.genrand_int32() % 0xF) <= a6) {
 				this->popResource(level, x, y, z, ItemInstance(v11));

@@ -317,7 +317,7 @@ void AppPlatform_sdl::init(){
 	mc->context = ctx;
 	char curdir[256];
 	getcwd(curdir, 256);
-	mc->dataPathMaybe = curdir;
+	mc->dataPath = curdir;
 	printf("dir: %s\n", curdir);
 	bool_t running = this->hasContext;
 	bool_t hasInit = 0;

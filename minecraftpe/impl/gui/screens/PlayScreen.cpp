@@ -25,7 +25,7 @@
 
 PlayScreen::PlayScreen(bool_t a2) : field_50(0), field_51(0), header(0),
 	backButton(0), newButton(0), externalButton(0), frame(0), field_74(0), field_78(0),
-	spinner(0), editButton(0), field_84(0), field_B4(0), field_118(a2 ? PlayScreenState::ELEVEN : PlayScreenState::ZERO){
+	spinner(0), editButton(0), field_84(0), field_B4(0), field_118(a2 ? PlayScreenState::ELEVEN : PlayScreenState::ZERO), field_114(PlayScreenState::ZERO){
 	std::string v6 = "Welcome to the Minecraft Realms Alpha! We're still testing out features, but eventually Realms will let up to 10"
 					 " Pocket Edition users play together online. It's currently free, and limited to a set amount of servers. \n"
 					 "\n" "\n" "Realms will be an optional, paid service once it's released. Have fun!";
@@ -35,7 +35,7 @@ PlayScreen::PlayScreen(bool_t a2) : field_50(0), field_51(0), header(0),
 	std::string v8 = "Tap 'New' to create your own Realms server!\n\nFree during alpha.";
 	this->setPlayScreenStateSetting(PlayScreenState::ZERO, 0, 0, 0, 0, 0, 0, PlayScreenPanel::NONE, "");
 	this->setPlayScreenStateSetting(PlayScreenState::ONE, 0, 0, 0, 1, 0, 0, PlayScreenPanel::MESSAGE, v6);
-	this->setPlayScreenStateSetting(PlayScreenState::TWO, 0, 0, 0, 0, 0, 0, PlayScreenPanel::MESSAGE, "");
+	this->setPlayScreenStateSetting(PlayScreenState::TWO, 0, 0, 0, 0, 0, 0, PlayScreenPanel::MESSAGE, "Logging in...");
 	this->setPlayScreenStateSetting(PlayScreenState::THREE, 1, 0, 0, 0, 0, 1, PlayScreenPanel::MCO_SERVER_LIST, "");
 	this->setPlayScreenStateSetting(PlayScreenState::FOUR, 1, 0, 0, 0, 0, 1, PlayScreenPanel::MESSAGE, v8);
 	this->setPlayScreenStateSetting(PlayScreenState::FIVE, 1, 1, 1, 0, 0, 0, PlayScreenPanel::MCO_SERVER_LIST, "");
@@ -296,10 +296,7 @@ void PlayScreen::setPlayScreenSate(PlayScreenState a2, bool_t a3) {
 	}
 }
 void PlayScreen::setPlayScreenStateSetting(PlayScreenState state, bool_t a3, bool_t a4, bool_t a5, bool_t a6, bool_t a7, bool_t a8, PlayScreenPanel a9, const std::string& a10) {
-	PlayScreenStateSetting v16(a3, a4, a5, a6, a7, a8, a9);
-	v16.field_C = a10;
-
-	this->field_11C[state] = v16;
+	this->field_11C[state] = PlayScreenStateSetting(a3, a4, a5, a6, a7, a8, a9, a10);
 }
 void PlayScreen::signOut() {
 	if(this->minecraft->mojangConnector->getConnectionStatus() == STATUS_CONNECTED && !this->field_A4) {

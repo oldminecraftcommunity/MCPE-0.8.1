@@ -13,14 +13,13 @@ struct OptionsScreen: Screen
 	Touch::THeader* headerOptions;
 	Touch::TButton* buttonBack;
 	ImageButton* highlightedCategory;
-	std::vector<ImageButton*> field_60;
+	std::vector<ImageButton*> categories;
 	std::vector<struct OptionsPane*> optionPanes;
 	struct OptionsPane* selectedCategory;
-	NinePatchLayer* field_7C;
-	NinePatchLayer* field_80;
+	NinePatchLayer* inactiveCategoryBg;
+	NinePatchLayer* activeCategoryBg;
 	int32_t field_84, field_88;
 	bool_t isInWorld;
-	int8_t field_8D, field_8E, field_8F;
 
 	OptionsScreen(bool_t);
 

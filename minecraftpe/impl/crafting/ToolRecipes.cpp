@@ -25,7 +25,7 @@ void ToolRecipes::addRecipes(Recipes* a1) {
 			a1->addShapedRecipe(
 				ItemInstance(results[tool][mat]),
 				shapes[tool],
-				matid > 255 ? definition<Item*, Item*>('#', Item::stick, 'X', Item::items[matid]) : definition<Item*, Tile*>('#', Item::stick, 'X', Tile::tiles[matid])
+				matid <= 255 ? definition<Item*, Tile*>('#', Item::stick, 'X', Tile::tiles[matid]) : definition<Item*, Item*>('#', Item::stick, 'X', Item::items[matid])
 			);
 		}
 	}

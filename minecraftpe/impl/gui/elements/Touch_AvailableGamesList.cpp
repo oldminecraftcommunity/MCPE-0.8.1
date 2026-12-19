@@ -60,5 +60,5 @@ LABEL_7:
 		v16 = v13 + 24;
 	}
 	this->drawString(this->minecraft->font, this->servers[v12].field_0.C_String(), v16, a4 + 6, v14);
-	this->drawString(this->minecraft->font, this->servers[v12].field_4.ToString(0, '|'), v15, a4 + 18, 16777120);
+	this->drawString(this->minecraft->font, this->servers[v12].field_4.ToString(0, '|'), v15, a4 + 18, 0xFFFFA0);
 }

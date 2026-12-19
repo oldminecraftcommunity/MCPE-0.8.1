@@ -5,28 +5,28 @@
 
 struct CategoryButton: ImageButton
 {
-	Button** field_70;
-	NinePatchLayer *field_74, *field_78;
+	Button** selectedButton;
+	NinePatchLayer *inactiveBg, *activeBg;
 
-	CategoryButton(int32_t id, NinePatchLayer* f74, NinePatchLayer* f78, Button** f70) :
+	CategoryButton(int32_t id, NinePatchLayer* inactiveBg, NinePatchLayer* activeBg, Button** selectedButton) :
 			ImageButton(id, "") {
-		this->field_74 = f74;
-		this->field_78 = f78;
-		this->field_70 = f70;
+		this->inactiveBg = inactiveBg;
+		this->activeBg = activeBg;
+		this->selectedButton = selectedButton;
 	}
-	CategoryButton(std::string ss, int32_t id, NinePatchLayer* f74, NinePatchLayer* f78, Button** f70) :
+	CategoryButton(std::string ss, int32_t id, NinePatchLayer* inactiveBg, NinePatchLayer* activeBg, Button** selectedButton) :
 			ImageButton(id, ss) {
-		this->field_74 = f74;
-		this->field_78 = f78;
-		this->field_70 = f70;
+		this->inactiveBg = inactiveBg;
+		this->activeBg = activeBg;
+		this->selectedButton = selectedButton;
 	}
 	virtual ~CategoryButton() {
 	}
 	virtual void renderBg(struct Minecraft* mc, int32_t mx, int32_t my) {
-		if ((this->active && this->pressed && mx >= this->posX && my >= this->posY && mx < (this->posX + this->width) && my < (this->posY + this->height)) || *this->field_70 == this) {
-			this->field_78->draw(Tesselator::instance, this->posX, this->posY);
+		if ((this->active && this->pressed && mx >= this->posX && my >= this->posY && mx < (this->posX + this->width) && my < (this->posY + this->height)) || *this->selectedButton == this) {
+			this->activeBg->draw(Tesselator::instance, this->posX, this->posY);
 		} else {
-			this->field_74->draw(Tesselator::instance, this->posX, this->posY);
+			this->inactiveBg->draw(Tesselator::instance, this->posX, this->posY);
 		}
 	}
 	virtual bool_t isSecondImage(bool_t) {

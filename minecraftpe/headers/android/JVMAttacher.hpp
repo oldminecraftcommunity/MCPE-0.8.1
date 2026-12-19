@@ -6,7 +6,6 @@ struct JVMAttacher{
     JavaVM* vm;
     JNIEnv* env;
     bool attached;
-    //align 9, a, b
 
 	JVMAttacher(JavaVM* vm) {
 		this->vm = vm;

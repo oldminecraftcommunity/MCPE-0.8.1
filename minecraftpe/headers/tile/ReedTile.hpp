@@ -50,40 +50,31 @@ struct ReedTile : Tile{
 		return 0;
 	}
 	virtual bool_t mayPlace(Level* level, int32_t x, int32_t y, int32_t z) {
-		int32_t v5; // r6
-		int32_t v9; // r0
-		v5 = y - 1;
-		v9 = level->getTile(x, y - 1, z);
-		if (v9 == this->blockID) {
-			return 1;
-		}
-		if (v9 != Tile::grass->blockID && v9 != Tile::dirt->blockID && v9 != Tile::sand->blockID) {
+		int idb = level->getTile(x, y - 1, z);
+		if (idb == this->blockID) return 1;
+		if (idb != Tile::grass->blockID && idb != Tile::dirt->blockID && idb != Tile::sand->blockID) {
 			return 0;
 		}
-		if (Material::water == level->getMaterial(x - 1, v5, z) || Material::water == level->getMaterial(x + 1, v5, z) || Material::water == level->getMaterial(x, v5, z - 1)) {
-			return 1;
-		}
-		return Material::water == level->getMaterial(x, v5, z + 1);
+
+		return level->getMaterial(x - 1, y - 1, z) == Material::water ||
+			   level->getMaterial(x + 1, y - 1, z) == Material::water ||
+			   level->getMaterial(x, y - 1, z - 1) == Material::water ||
+			   level->getMaterial(x, y - 1, z + 1) == Material::water;
 	}
 	virtual void tick(Level* level, int32_t x, int32_t y, int32_t z, Random* random) {
-		int32_t v6; // r9
-		int32_t i; // r8
-		int32_t v13; // r0
-		int32_t za; // [sp+28h] [bp+0h]
-		v6 = y + 1;
 		if (level->isEmptyTile(x, y + 1, z)) {
-			for (i = 1; level->getTile(x, y - i, z) == this->blockID; ++i) {
-				;
-			}
-			if (i <= 2) {
-				v13 = level->getData(x, y, z);
-				if (v13 == 15) {
-					level->setTile(x, v6, z, this->blockID, 3);
-					za = 0;
+			int h = 1;
+			while(level->getTile(x, y - h, z) == this->blockID) ++h;
+
+			if (h <= 2) {
+				int data = level->getData(x, y, z);
+				if (data == 15) {
+					level->setTile(x, y + 1, z, this->blockID, 3);
+					level->setData(x, y, z, 0, 4);
 				} else {
-					za = v13 + 1;
+					level->setData(x, y, z, data + 1, 4);
 				}
-				level->setData(x, y, z, za, 4);
+
 			}
 		}
 	}

@@ -47,34 +47,22 @@ struct MonsterPlacerItem: Item
 	}
 	const virtual TextureUVCoordinateSet* getIcon(int32_t a2, int32_t, bool_t) const {
 		switch (a2) {
-		case 12:
-			return &this->field_78;
-		case 13:
-			return &this->field_90;
-		case 11:
-			return &this->field_60;
+			case 11: return &this->field_60;
+			case 12: return &this->field_78;
+			case 13: return &this->field_90;
+			default: return &this->field_48;
 		}
-		return &this->field_48;
 	}
 	virtual bool_t useOn(ItemInstance* item, Player* player, Level* level, int32_t x, int32_t y, int32_t z, int32_t face, float fx, float fy, float fz) {
-		int32_t v14; // r0
-		int32_t v15; // r10
-		int32_t v16; // r9
-		int32_t v17; // r8
-		float v18; // s17
-		int32_t meta; // r0
 		if (!level->isClient) {
-			v14 = level->getTile(x, y, z);
-			v15 = x + Facing::STEP_X[face];
-			v16 = y + Facing::STEP_Y[face];
-			v17 = z + Facing::STEP_Z[face];
-			if (face == 1 && v14 == Tile::fence->blockID) {
-				v18 = 0.5;
-			} else {
-				v18 = 0.0;
-			}
-			meta = item->getAuxValue();
-			if (MonsterPlacerItem::spawnMobAt(level, meta, (float) (v15) + 0.5, (float) (v16) + v18, (float) (v17) + 0.5)) {
+			int id = level->getTile(x, y, z);
+			int xx = x + Facing::STEP_X[face];
+			int yy = y + Facing::STEP_Y[face];
+			int zz = z + Facing::STEP_Z[face];
+			float yo = 0;
+			if(face == 1 && id == Tile::fence->blockID) yo = 0.5f;
+			int meta = item->getAuxValue();
+			if (MonsterPlacerItem::spawnMobAt(level, meta, xx + 0.5f, yy + yo, zz + 0.5f)) {
 				if (!player->abilities.instabuild) {
 					--item->count;
 				}

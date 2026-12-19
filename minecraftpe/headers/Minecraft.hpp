@@ -57,8 +57,8 @@ struct Minecraft : App{
 	float field_C90;
 	HitResult selectedObject;
 	int32_t field_CBC;
-	std::string dataPathMaybe;
-	std::string field_CC4;
+	std::string dataPath;
+	std::string tempDataPath;
 	std::shared_ptr<struct ExternalServerFile> externalServerFile;
 	Timer timer;
 	bool field_CF4, levelGenerated, field_CF6, field_CF7;

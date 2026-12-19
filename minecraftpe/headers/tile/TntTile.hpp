@@ -59,7 +59,7 @@ struct TntTile : Tile{
 	}
 	virtual bool_t use(Level* level, int32_t x, int32_t y, int32_t z, Player* player) {
 		ItemInstance* item = player->getSelectedItem();
-		if (!item || Item::flintAndSteel != item->itemClass || !Item::flintAndSteel) {
+		if (!item || !item->isItem(Item::flintAndSteel)) {
 			return Tile::use(level, x, y, z, player);
 		}
 		if (!player->abilities.instabuild) {

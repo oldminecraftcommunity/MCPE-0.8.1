@@ -15,8 +15,8 @@ OptionsScreen::OptionsScreen(bool_t a2) {
 	this->headerOptions = 0;
 	this->buttonBack = 0;
 	this->highlightedCategory = 0;
-	this->field_7C = 0;
-	this->field_80 = 0;
+	this->inactiveCategoryBg = 0;
+	this->activeCategoryBg = 0;
 	this->field_84 = 0;
 }
 
@@ -29,7 +29,7 @@ void OptionsScreen::closeScreen() {
 	}
 }
 int32_t OptionsScreen::createCategoryButton(int32_t a2, int32_t a3, struct ImageDef& a4, int32_t a5, int32_t a6, int32_t a7, int32_t a8) {
-	ImageButton* v12 = new CategoryButton(a2, this->field_7C, this->field_80, (Button**)&this->highlightedCategory);
+	ImageButton* v12 = new CategoryButton(a2, this->inactiveCategoryBg, this->activeCategoryBg, (Button**)&this->highlightedCategory);
 	a4.initialized = 1;
 	a4.tex.minX = a5;
 	a4.tex.minY = a6;
@@ -40,13 +40,13 @@ int32_t OptionsScreen::createCategoryButton(int32_t a2, int32_t a3, struct Image
 	v12->setImageDef(a4, 1);
 	v12->height = a3;
 	v12->width = a3;
-	this->field_60.push_back(v12);
+	this->categories.push_back(v12);
 	return a2 + 1;
 }
 void OptionsScreen::createCategoryButtons(void) {
 	NinePatchFactory a1(this->minecraft->texturesPtr, "gui/spritesheet.png");
-	this->field_7C = a1.createSymmetrical({8, 32, 8, 8}, 2, 2, this->field_88, this->field_88);
-	this->field_80 = a1.createSymmetrical({0, 32, 8, 8}, 2, 2, this->field_88, this->field_88);
+	this->inactiveCategoryBg = a1.createSymmetrical({8, 32, 8, 8}, 2, 2, this->field_88, this->field_88);
+	this->activeCategoryBg = a1.createSymmetrical({0, 32, 8, 8}, 2, 2, this->field_88, this->field_88);
 	ImageDef v11;
 	v11.texture = "gui/touchgui2.png";
 	v11.width = v11.height = this->field_88;
@@ -73,7 +73,7 @@ void OptionsScreen::generateOptionScreens(void) {
 }
 void OptionsScreen::selectCategory(int32_t a2) {
 	int32_t v2 = 0;
-	for(auto&& p: this->field_60) {
+	for(auto&& p: this->categories) {
 		if(a2 == v2) {
 			this->highlightedCategory = p;
 			p->highlight = 1;
@@ -96,9 +96,9 @@ OptionsScreen::~OptionsScreen() {
 		delete this->headerOptions;
 		this->headerOptions = 0;
 	}
-	safeRemove<NinePatchLayer>(this->field_7C);
-	safeRemove<NinePatchLayer>(this->field_80);
-	for(auto&& p: this->field_60) {
+	safeRemove<NinePatchLayer>(this->inactiveCategoryBg);
+	safeRemove<NinePatchLayer>(this->activeCategoryBg);
+	for(auto&& p: this->categories) {
 		if(p) {
 			delete p;
 			p = 0;
@@ -110,7 +110,7 @@ OptionsScreen::~OptionsScreen() {
 			p = 0;
 		}
 	}
-	this->field_60.clear();
+	this->categories.clear();
 	this->optionPanes.clear();
 }
 void OptionsScreen::render(int32_t a2, int32_t a3, float a4) {
@@ -153,19 +153,19 @@ void OptionsScreen::init() {
 	this->buttons.push_back(this->headerOptions);
 	this->buttons.push_back(this->buttonBack);
 	this->createCategoryButtons();
-	for(auto&& i = this->field_60.begin(); i != this->field_60.end(); ++i) {
+	for(auto&& i = this->categories.begin(); i != this->categories.end(); ++i) {
 		this->buttons.push_back(*i);
 		this->field_2C.push_back(*i);
 	}
 	this->generateOptionScreens();
 }
 void OptionsScreen::setupPositions() {
-	int32_t v2 = this->field_60.size();
+	int32_t v2 = this->categories.size();
 	int32_t v3 = (this->height - this->headerOptions->height - 3 - (v2 * this->field_88 + 2 * (v2 + 0x7FFFFFFF))) / 2;
 
-	for(int32_t i = 0; i < this->field_60.size(); ++i) {
-		this->field_60[i]->posY = this->headerOptions->height + 3 + v3 + 29 * i;
-		this->field_60[i]->posX = 5;
+	for(int32_t i = 0; i < this->categories.size(); ++i) {
+		this->categories[i]->posY = this->headerOptions->height + 3 + v3 + 29 * i;
+		this->categories[i]->posX = 5;
 	}
 	this->buttonBack->posX = 4;
 	this->buttonBack->posY = 4;
@@ -174,10 +174,10 @@ void OptionsScreen::setupPositions() {
 	this->headerOptions->width = this->width;
 	this->headerOptions->height = this->buttonBack->height + 8;
 	for(auto&& p: this->optionPanes) {
-		if(this->field_60.size()) {
-			p->posX = this->field_60[0]->width + 20;
+		if(this->categories.size()) {
+			p->posX = this->categories[0]->width + 20;
 			p->posY = this->headerOptions->height + 3;
-			p->width = this->width - this->field_60[0]->width - 20;
+			p->width = this->width - this->categories[0]->width - 20;
 			p->height = this->height - this->headerOptions->height - 3;
 			p->setupPositions();
 		}
@@ -211,7 +211,7 @@ void OptionsScreen::buttonClicked(Button* a2) {
 	} else {
 		int32_t buttonID = a2->buttonID;
 		if((uint32_t)(buttonID - 2) <= 4) {
-			this->selectCategory(buttonID - this->field_60[0]->buttonID);
+			this->selectCategory(buttonID - this->categories[0]->buttonID);
 		}
 	}
 }

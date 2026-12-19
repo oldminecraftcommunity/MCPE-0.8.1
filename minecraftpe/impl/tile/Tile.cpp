@@ -554,6 +554,7 @@ bool_t Tile::shouldRenderFace(LevelSource* level, int32_t x, int32_t y, int32_t 
 	} else if(face == 5) {
 		if(this->maxX < 1) return 1;
 	}
+
 	Tile* tile = Tile::tiles[level->getTile(x, y, z)];
 	if(tile) {
 		if(face != 1 || tile->blockID != Tile::topSnow->blockID) {

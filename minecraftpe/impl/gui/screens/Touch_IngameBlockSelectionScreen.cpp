@@ -8,6 +8,7 @@
 #include <inventory/Inventory.hpp>
 #include <rendering/Textures.hpp>
 #include <sound/SoundEngine.hpp>
+#include <crafting/Recipe.hpp>
 
 Touch::IngameBlockSelectionScreen::IngameBlockSelectionScreen()
 	: selectBlocksHeader(0, "Select blocks")
@@ -17,7 +18,7 @@ Touch::IngameBlockSelectionScreen::IngameBlockSelectionScreen()
 	, menuButton(2, "Menu", 0), field_58(0), field_5C(0), field_60(0), field_178() {
 };
 int32_t Touch::IngameBlockSelectionScreen::getSlotPosX(int32_t a2) {
-	return -10 * this->field_190 + this->width / 2 + 20 * a2 + 2;
+	return this->width / 2 + -10 * this->field_190 + 20 * a2 + 2;
 }
 int32_t Touch::IngameBlockSelectionScreen::getSlotPosY(int32_t a2) {
 	return this->height - 63 - 22 * a2;
@@ -98,26 +99,14 @@ void Touch::IngameBlockSelectionScreen::init() {
 	}
 }
 void Touch::IngameBlockSelectionScreen::setupPositions() {
-	int32_t width;		  // r4
-	int32_t v2;			  // r2
-	int32_t v3;			  // r2
-	int32_t v4;			  // r4
-
-	width = this->width;
-	this->armorButton.posY = 4;
-	this->craftButton.posY = 4;
-	this->backButton.posY = 4;
-	this->backButton.posX = 4;
-	v2 = this->armorButton.width;
-	this->selectBlocksHeader.width = width;
-	v3 = width - v2;
-	v4 = this->craftButton.width;
-	v3 -= 4;
+	this->craftButton.posY = this->armorButton.posY = 4;
+	this->backButton.posX = this->backButton.posY = 4;
+	this->selectBlocksHeader.width = this->width;
+	int v3 = this->width - this->armorButton.width - 4;
 	this->armorButton.posX = v3;
-	this->craftButton.posX = v3 - v4 - 4;
-	this->selectBlocksHeader.posY = 0;
-	this->selectBlocksHeader.posX = 0;
-	this->field_178 = IntRectangle(0, 0, this->minecraft->width, (int32_t)(float)(Gui::GuiScale * 24.0));
+	this->craftButton.posX = v3 - this->craftButton.width - 4;
+	this->selectBlocksHeader.posX = this->selectBlocksHeader.posY = 0;
+	this->field_178 = IntRectangle(0, 0, this->minecraft->width, (int)(Gui::GuiScale * 24));
 }
 void Touch::IngameBlockSelectionScreen::tick() {
 	this->field_60->tick();
@@ -138,9 +127,9 @@ void Touch::IngameBlockSelectionScreen::buttonClicked(Button* a2) {
 		this->minecraft->screenChooser.setScreen(PAUSE_SCREEN_0);
 	}
 	if(a2->buttonID == this->craftButton.buttonID) {
-		this->minecraft->setScreen(new WorkbenchScreen(0));
+		this->minecraft->setScreen(new WorkbenchScreen(Recipe::SIZE_2X2));
 	}
-	if(a2 == (Button*)&this->armorButton) {
+	if(a2 == &this->armorButton) {
 		this->minecraft->setScreen(new ArmorScreen());
 	}
 }

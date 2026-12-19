@@ -3,10 +3,10 @@
 
 struct ExternalFileLevelStorageSource: LevelStorageSource
 {
-	std::string field_4, field_8, folderName;
-	int8_t field_10, field_11, field_12, field_13;
+	std::string worldsFolder, tempWorldsFolder, folderName;
+	bool separateFolders;
 
-	ExternalFileLevelStorageSource(const std::string&, const std::string&);
+	ExternalFileLevelStorageSource(const std::string& path, const std::string& tempPath);
 	void addLevelSummaryIfExists(std::vector<LevelSummary>&, const char_t*);
 	std::string getFullPath(const std::string&);
 
