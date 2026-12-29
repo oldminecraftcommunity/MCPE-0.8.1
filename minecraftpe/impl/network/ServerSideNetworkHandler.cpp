@@ -131,7 +131,7 @@ void ServerSideNetworkHandler::onReady_ClientGeneration(const RakNet::RakNetGUID
 		for(int32_t v8 = 0; v8 < this->level->players.size(); ++v8) {
 			Player* v9 = this->level->players[v8];
 			stream.Reset();
-			AddPlayerPacket(v9).write(&stream);
+			AddPlayerPacket(v9, false).write(&stream);
 			this->rakPeer->Send(&stream, PacketPriority::HIGH_PRIORITY, PacketReliability::RELIABLE_ORDERED, 0, RakNet::AddressOrGUID(a2), 0, 0);
 			if(v9->getArmorTypeHash()) {
 				stream.Reset();
@@ -141,7 +141,7 @@ void ServerSideNetworkHandler::onReady_ClientGeneration(const RakNet::RakNetGUID
 		}
 
 		this->level->addEntity(p);
-		this->minecraft->gui.addMessage("server", p->username + " joined the game", 200);
+		this->minecraft->gui.addMessage("server", p->username + " joined the game.", 200);
 		for(int32_t v21 = 0; v21 < this->level->entities.size(); ++v21) {
 			Packet* v22 = this->getAddPacketFromEntity(this->level->entities[v21]);
 			if(v22) {
@@ -177,7 +177,7 @@ void ServerSideNetworkHandler::onReady_ClientGeneration(const RakNet::RakNetGUID
 		}
 
 		stream.Reset();
-		AddPlayerPacket(p).write(&stream);
+		AddPlayerPacket(p, true).write(&stream);
 		this->rakPeer->Send(&stream, PacketPriority::HIGH_PRIORITY, PacketReliability::RELIABLE_ORDERED, 0, RakNet::AddressOrGUID(a2), 1, 0);
 	}
 }

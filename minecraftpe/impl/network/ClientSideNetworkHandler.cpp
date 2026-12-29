@@ -331,7 +331,7 @@ void ClientSideNetworkHandler::handle(const RakNet::RakNetGUID&, struct AddPlaye
 			p->inventory->clearSlot(9);
 		}
 		p->inventory->moveToSelectedSlot(9);
-		this->minecraft->gui.addMessage("server", std::string(pk->username.C_String()) + " joined the game", 200);
+		if (pk->isNewPlayer) { this->minecraft->gui.addMessage("server", std::string(pk->username.C_String()) + " joined the game.", 200); }
 	}
 }
 void ClientSideNetworkHandler::handle(const RakNet::RakNetGUID& a2, struct RemovePlayerPacket* a3) {

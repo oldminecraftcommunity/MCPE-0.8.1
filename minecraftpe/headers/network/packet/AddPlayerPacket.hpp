@@ -19,6 +19,7 @@ struct AddPlayerPacket : Packet{
 	int16_t itemId, itemAuxValue;
 	std::vector<DataItem*> entityData;
 	const struct SynchedEntityData* dataToSend;
+	bool isNewPlayer = false;
 
 	AddPlayerPacket() {
 		this->dataToSend = 0;
@@ -40,6 +41,10 @@ struct AddPlayerPacket : Packet{
 			this->itemAuxValue = sel->getAuxValue();
 		}
 	}
+    AddPlayerPacket(const Player* a2, bool newPlayer)
+        : AddPlayerPacket(a2) {
+        this->isNewPlayer = newPlayer;
+    }
 
 	virtual ~AddPlayerPacket() {
 		for(int32_t i = 0; i < this->entityData.size(); ++i) {
@@ -63,6 +68,7 @@ struct AddPlayerPacket : Packet{
 		stream->Write<int16_t>(this->itemAuxValue);
 		RakDataOutput v7(stream);
 		this->dataToSend->packAll(&v7);
+		stream->Write<bool>(this->isNewPlayer);
 	}
 	virtual void read(RakNet::BitStream* stream) {
 		stream->Read<RakNet::RakNetGUID>(this->clientId); //TODO check
@@ -81,6 +87,7 @@ struct AddPlayerPacket : Packet{
 		this->entityData = SynchedEntityData::unpack(&v7);
 		this->yaw = PacketUtil::Rot_degreesToChar(yaw); //XXX possible mcpe bug here
 		this->pitch = PacketUtil::Rot_charToDegrees(pitch);
+		stream->Read<bool>(this->isNewPlayer);
 
 	}
 	virtual void handle(const RakNet::RakNetGUID& a2, NetEventCallback* a3) {
